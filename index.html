@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#101a35">
 <title>DREAM IT | Digital Service Center</title>
 <link rel="icon" id="siteFavicon" href="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --accent:#356dff;
@@ -55,7 +58,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);transition:background .25s,color .25s;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;font-family:Inter,'Hind Siliguri',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);transition:background .25s,color .25s;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1;display:flex;flex-direction:column}
 a{text-decoration:none;color:inherit}
 button,input,select,textarea{font:inherit}
@@ -92,6 +95,8 @@ header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-fil
 .dot-amber{background:linear-gradient(135deg,#ea580c,#f59e0b)}
 .mode-btn{background:transparent;border:0;color:var(--ink);cursor:pointer;font-size:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;transition:.2s}
 .mode-btn:hover{background:var(--accent-soft)}
+.lang-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink);cursor:pointer;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;transition:.2s;white-space:nowrap}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
 
 .btn{border:0;border-radius:11px;padding:11px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s;font-size:13px}
 .btn:hover{transform:translateY(-2px)}
@@ -129,7 +134,7 @@ header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-fil
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative;z-index:1}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff30;background:#ffffff12;padding:8px 13px;border-radius:30px;color:#e2e8f0;font-size:12px;font-weight:800;letter-spacing:.7px}
 .dot{width:7px;height:7px;background:#48e0c1;border-radius:50%}
-.hero h1{font-size:clamp(34px,4.6vw,56px);line-height:1.06;margin:18px 0 16px;letter-spacing:-1.4px}
+.hero h1{font-size:clamp(34px,4.6vw,56px);line-height:1.08;margin:18px 0 16px;letter-spacing:-1.2px}
 .hero h1 span{color:#7dd3fc}
 .hero p{color:#d1d5db;line-height:1.8;font-size:15.5px;max-width:600px}
 .hero-buttons{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
@@ -211,7 +216,7 @@ header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-fil
 .tool-panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
 .tool-pane{display:none}
 .tool-pane.active{display:block}
-.preview-paper{background:#fff;color:#17223b;border:1px solid #cbd5e1;border-radius:12px;padding:26px;margin-top:20px;line-height:1.65;font-family:Arial,sans-serif}
+.preview-paper{background:#fff;color:#17223b;border:1px solid #cbd5e1;border-radius:12px;padding:26px;margin-top:20px;line-height:1.65;font-family:Arial,'Hind Siliguri',sans-serif}
 .invoice-row{display:grid;grid-template-columns:1.6fr .7fr .9fr auto;gap:8px;margin-bottom:8px;align-items:center}
 
 .order-wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:28px;align-items:start}
@@ -287,7 +292,6 @@ header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-fil
 .badge-completed{background:#e7faf2;color:#087a56}
 .badge-cancelled{background:#fdecec;color:#c62828}
 
-/* Admin Chat Split View */
 .admin-chat-grid{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}
 .chat-thread-list{border:1px solid var(--line);border-radius:16px;background:var(--surface);max-height:520px;overflow-y:auto;padding:10px;display:grid;gap:8px}
 .chat-thread-item{border:1px solid var(--line);border-radius:12px;padding:11px;cursor:pointer;text-align:left;background:var(--surface2);color:var(--ink);transition:.15s}
@@ -302,7 +306,6 @@ header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-fil
 .chat-input-bar{padding:10px;border-top:1px solid var(--line);display:flex;gap:8px;background:var(--surface)}
 .chat-input-bar input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface2);color:var(--ink);outline:none;font-size:13px}
 
-/* Floating WhatsApp + Live Chat Widget */
 .floating-actions{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .float-row{display:flex;gap:10px;align-items:center}
 .float-wa-btn{background:#25D366;color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:800;font-size:13px;box-shadow:0 10px 26px rgba(37,211,102,.35);display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:.2s}
@@ -363,6 +366,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     </button>
 
     <div class="nav-actions">
+      <button type="button" class="lang-btn" id="langToggle" title="Switch Language (English / বাংলা)">🌐 বাংলা</button>
       <div class="theme-controls" title="Theme & Color Settings">
         <div class="color-dots">
           <button type="button" class="color-dot dot-blue" data-accent-btn="blue" title="Ocean Blue"></button>
@@ -373,21 +377,21 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
         <button type="button" class="mode-btn" id="modeToggle" title="Toggle Dark/Light Mode">🌙</button>
       </div>
       <button type="button" class="btn outline btn-sm" id="headerAuthBtn" onclick="openPage('track')">👤 Account</button>
-      <button type="button" class="btn primary btn-sm" onclick="openPage('order')">📝 Order Now</button>
+      <button type="button" class="btn primary btn-sm" data-i18n="nav_order_now" onclick="openPage('order')">📝 Order Now</button>
     </div>
   </div>
 
   <div class="page-bar-wrap">
     <div class="container page-bar" id="pageBar">
-      <button type="button" class="page-btn active" data-page="home">🏠 Home</button>
-      <button type="button" class="page-btn" data-page="services">⚡ Services</button>
-      <button type="button" class="page-btn" data-page="jobs">📢 Job Circular</button>
-      <button type="button" class="page-btn" data-page="tools">🛠️ CV & Tools</button>
-      <button type="button" class="page-btn" data-page="pricing">💎 Pricing</button>
-      <button type="button" class="page-btn" data-page="order">📝 Order Form</button>
-      <button type="button" class="page-btn" data-page="track">👤 Profile & Orders</button>
-      <button type="button" class="page-btn" data-page="contact">📞 Contact</button>
-      <button type="button" class="page-btn" data-page="admin">⚙️ Admin</button>
+      <button type="button" class="page-btn active" data-page="home" data-i18n="page_home">🏠 Home</button>
+      <button type="button" class="page-btn" data-page="services" data-i18n="page_services">⚡ Services</button>
+      <button type="button" class="page-btn" data-page="jobs" data-i18n="page_jobs">📢 Job Circular</button>
+      <button type="button" class="page-btn" data-page="tools" data-i18n="page_tools">🛠️ CV & Tools</button>
+      <button type="button" class="page-btn" data-page="pricing" data-i18n="page_pricing">💎 Pricing</button>
+      <button type="button" class="page-btn" data-page="order" data-i18n="page_order">📝 Order Form</button>
+      <button type="button" class="page-btn" data-page="track" data-i18n="page_track">👤 Profile & Orders</button>
+      <button type="button" class="page-btn" data-page="contact" data-i18n="page_contact">📞 Contact</button>
+      <button type="button" class="page-btn" data-page="admin" data-i18n="page_admin">⚙️ Admin</button>
     </div>
   </div>
 </header>
@@ -411,55 +415,55 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <h1><span id="heroTitleMain">Make Your Digital Work</span> <span id="heroTitleHighlight">Simple & Smart.</span></h1>
           <p id="heroDescText">Computer Operator, Professional Graphics Design and Online Application services — connected to a live Cloud Database with real File Upload, Payment Verification, Live Chat and Admin Management.</p>
           <div class="hero-buttons">
-            <button type="button" class="btn primary" onclick="openPage('order')">Place an Order →</button>
-            <button type="button" class="btn outline" onclick="openPage('services')">Explore Services</button>
-            <button type="button" class="btn outline" onclick="openPage('tools')">Free Document Tools</button>
+            <button type="button" class="btn primary" data-i18n="hero_btn_order" onclick="openPage('order')">Place an Order →</button>
+            <button type="button" class="btn outline" data-i18n="hero_btn_services" onclick="openPage('services')">Explore Services</button>
+            <button type="button" class="btn outline" data-i18n="hero_btn_tools" onclick="openPage('tools')">Free Document Tools</button>
           </div>
           <div class="hero-stats">
-            <div class="stat"><strong>Live Cloud</strong><span>Firebase + Cloudinary</span></div>
-            <div class="stat"><strong>Live Chat</strong><span>WhatsApp + Direct Chat</span></div>
-            <div class="stat"><strong>Payments</strong><span>bKash / Nagad / Rocket</span></div>
+            <div class="stat"><strong data-i18n="stat1_t">Live Cloud</strong><span data-i18n="stat1_s">Firebase + Cloudinary</span></div>
+            <div class="stat"><strong data-i18n="stat2_t">Live Chat</strong><span data-i18n="stat2_s">WhatsApp + Direct Chat</span></div>
+            <div class="stat"><strong data-i18n="stat3_t">Payments</strong><span data-i18n="stat3_s">bKash / Nagad / Rocket</span></div>
           </div>
         </div>
         <div class="hero-card">
           <div class="hero-card-head">
-            <b>Jump To Any Page</b>
-            <span class="live">● ONLINE LIVE</span>
+            <b data-i18n="hero_card_title">Jump To Any Page</b>
+            <span class="live" data-i18n="hero_live_badge">● ONLINE LIVE</span>
           </div>
           <div class="service-preview">
-            <button type="button" class="preview" onclick="openPage('services')"><i>⚡</i><b>Services Page</b><small>Typing, PDF, Design</small></button>
-            <button type="button" class="preview" onclick="openPage('tools')"><i>🛠️</i><b>CV & Tools Page</b><small>CV, Invoice, Receipt</small></button>
-            <button type="button" class="preview" onclick="openPage('order')"><i>📤</i><b>Order & Pay</b><small>Upload & Payment</small></button>
-            <button type="button" class="preview" onclick="openPage('track')"><i>👤</i><b>Customer Profile</b><small>Login, Track & Download</small></button>
+            <button type="button" class="preview" onclick="openPage('services')"><i>⚡</i><b data-i18n="prev_srv_t">Services Page</b><small data-i18n="prev_srv_s">Typing, PDF, Design</small></button>
+            <button type="button" class="preview" onclick="openPage('tools')"><i>🛠️</i><b data-i18n="prev_tool_t">CV & Tools Page</b><small data-i18n="prev_tool_s">CV, Invoice, Receipt</small></button>
+            <button type="button" class="preview" onclick="openPage('order')"><i>📤</i><b data-i18n="prev_ord_t">Order & Pay</b><small data-i18n="prev_ord_s">Upload & Payment</small></button>
+            <button type="button" class="preview" onclick="openPage('track')"><i>👤</i><b data-i18n="prev_prof_t">Customer Profile</b><small data-i18n="prev_prof_s">Login, Track & Download</small></button>
           </div>
-          <div class="hero-note">✓ Live Chat Support · ✓ Payment Verification · ✓ Secure File Delivery</div>
+          <div class="hero-note" data-i18n="hero_note">✓ Live Chat Support · ✓ Payment Verification · ✓ Secure File Delivery</div>
         </div>
       </div>
     </div>
 
     <div class="trustbar">
       <div class="container trust">
-        <span>✓ Cloud Order Storage</span>
-        <span>💳 bKash / Nagad / Rocket Payment</span>
-        <span>💬 Real-time Live Chat</span>
-        <span>👤 Customer Profile System</span>
+        <span data-i18n="trust1">✓ Cloud Order Storage</span>
+        <span data-i18n="trust2">💳 bKash / Nagad / Rocket Payment</span>
+        <span data-i18n="trust3">💬 Real-time Live Chat</span>
+        <span data-i18n="trust4">👤 Customer Profile System</span>
       </div>
     </div>
 
     <div class="page-section">
       <div class="container">
-        <span class="kicker">ALL PAGES DIRECTORY</span>
-        <h2 style="margin:8px 0 4px">Select a Feature Page</h2>
-        <p style="color:var(--muted);font-size:13.5px;margin:0">Click any button below to open its dedicated page:</p>
+        <span class="kicker" data-i18n="dir_kicker">ALL PAGES DIRECTORY</span>
+        <h2 style="margin:8px 0 4px" data-i18n="dir_title">Select a Feature Page</h2>
+        <p style="color:var(--muted);font-size:13.5px;margin:0" data-i18n="dir_sub">Click any button below to open its dedicated page:</p>
         <div class="hub-grid">
-          <button type="button" class="hub-btn" onclick="openPage('services')"><span>⚡</span><b>Services</b><small>Browse & filter all digital services</small></button>
-          <button type="button" class="hub-btn" onclick="openPage('jobs')"><span>📢</span><b>Job Circulars</b><small>Live Govt, Private & Admission notices</small></button>
-          <button type="button" class="hub-btn" onclick="openPage('tools')"><span>🛠️</span><b>CV & Doc Tools</b><small>Create CV, Application, Receipt, Invoice</small></button>
-          <button type="button" class="hub-btn" onclick="openPage('pricing')"><span>💎</span><b>Pricing</b><small>Packages & custom quotation info</small></button>
-          <button type="button" class="hub-btn" onclick="openPage('order')"><span>📝</span><b>Place Order & Pay</b><small>Submit work, upload files & pay online</small></button>
-          <button type="button" class="hub-btn" onclick="openPage('track')"><span>👤</span><b>Profile & Orders</b><small>Customer Login, Track, Pay & Download</small></button>
-          <button type="button" class="hub-btn" onclick="openPage('contact')"><span>📞</span><b>Contact Us</b><small>WhatsApp, Live Chat, Phone & Email</small></button>
-          <button type="button" class="hub-btn" onclick="openPage('admin')"><span>⚙️</span><b>Admin Panel</b><small>Orders, Chat, Visitors & Site Setup</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('services')"><span>⚡</span><b data-i18n="hub_srv_t">Services</b><small data-i18n="hub_srv_s">Browse & filter all digital services</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('jobs')"><span>📢</span><b data-i18n="hub_job_t">Job Circulars</b><small data-i18n="hub_job_s">Live Govt, Private & Admission notices</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('tools')"><span>🛠️</span><b data-i18n="hub_tool_t">CV & Doc Tools</b><small data-i18n="hub_tool_s">Create CV, Application, Receipt, Invoice</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('pricing')"><span>💎</span><b data-i18n="hub_prc_t">Pricing</b><small data-i18n="hub_prc_s">Packages & custom quotation info</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('order')"><span>📝</span><b data-i18n="hub_ord_t">Place Order & Pay</b><small data-i18n="hub_ord_s">Submit work, upload files & pay online</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('track')"><span>👤</span><b data-i18n="hub_trk_t">Profile & Orders</b><small data-i18n="hub_trk_s">Customer Login, Track, Pay & Download</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('contact')"><span>📞</span><b data-i18n="hub_cnt_t">Contact Us</b><small data-i18n="hub_cnt_s">WhatsApp, Live Chat, Phone & Email</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('admin')"><span>⚙️</span><b data-i18n="hub_adm_t">Admin Panel</b><small data-i18n="hub_adm_s">Orders, Chat, Visitors & Site Setup</small></button>
         </div>
       </div>
     </div>
@@ -467,27 +471,27 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="soft-section">
       <div class="container two-col">
         <div class="feature-panel">
-          <span class="eyebrow">WHY <span id="whyBrandName">DREAM IT</span>?</span>
-          <h3>Your work deserves care, accuracy and attention.</h3>
-          <p>Submit your requirements and reference files from anywhere, pay securely via bKash/Nagad/Rocket, chat live with us, and download finished files directly from your profile.</p>
+          <span class="eyebrow"><span data-i18n="why_prefix">WHY</span>&nbsp;<span id="whyBrandName">DREAM IT</span>?</span>
+          <h3 data-i18n="why_title">Your work deserves care, accuracy and attention.</h3>
+          <p data-i18n="why_desc">Submit your requirements and reference files from anywhere, pay securely via bKash/Nagad/Rocket, chat live with us, and download finished files directly from your profile.</p>
           <div class="feature-points">
-            <span><b class="check">✓</b> Cloud order sync</span>
-            <span><b class="check">✓</b> Verified payments</span>
-            <span><b class="check">✓</b> Real-time live chat</span>
-            <span><b class="check">✓</b> Customer profile</span>
+            <span><b class="check">✓</b> <span data-i18n="why_p1">Cloud order sync</span></span>
+            <span><b class="check">✓</b> <span data-i18n="why_p2">Verified payments</span></span>
+            <span><b class="check">✓</b> <span data-i18n="why_p3">Real-time live chat</span></span>
+            <span><b class="check">✓</b> <span data-i18n="why_p4">Customer profile</span></span>
           </div>
         </div>
         <div class="feature-copy">
-          <span class="kicker">SIMPLE PROCESS</span>
-          <h2>How It Works</h2>
-          <p>Place your order in a few easy steps using our Order Form page.</p>
+          <span class="kicker" data-i18n="how_kicker">SIMPLE PROCESS</span>
+          <h2 data-i18n="how_title">How It Works</h2>
+          <p data-i18n="how_sub">Place your order in a few easy steps using our Order Form page.</p>
           <ul class="feature-list">
-            <li>Create your Customer Profile (or order quickly as a guest)</li>
-            <li>Upload reference photos, PDFs or documents safely</li>
-            <li>Check quotation and submit payment via bKash / Nagad / Rocket</li>
-            <li>Download your completed work once status is Completed</li>
+            <li data-i18n="how_l1">Create your Customer Profile (or order quickly as a guest)</li>
+            <li data-i18n="how_l2">Upload reference photos, PDFs or documents safely</li>
+            <li data-i18n="how_l3">Check quotation and submit payment via bKash / Nagad / Rocket</li>
+            <li data-i18n="how_l4">Download your completed work once status is Completed</li>
           </ul>
-          <button type="button" class="btn primary" onclick="openPage('order')">Start Your Order →</button>
+          <button type="button" class="btn primary" data-i18n="how_btn" onclick="openPage('order')">Start Your Order →</button>
         </div>
       </div>
     </div>
@@ -498,11 +502,11 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="page-banner">
       <div class="container">
         <div class="banner-top">
-          <button type="button" class="back-home-btn" onclick="openPage('home')">← Back to Home</button>
-          <div class="breadcrumb">Home / Services</div>
+          <button type="button" class="back-home-btn" data-i18n="back_home" onclick="openPage('home')">← Back to Home</button>
+          <div class="breadcrumb" data-i18n="bc_services">Home / Services</div>
         </div>
-        <h1>Our Digital Services</h1>
-        <p>Filter by category below and click any card to go directly to the Order Form page.</p>
+        <h1 data-i18n="srv_banner_t">Our Digital Services</h1>
+        <p data-i18n="srv_banner_p">Filter by category below and click any card to go directly to the Order Form page.</p>
       </div>
     </div>
 
@@ -510,50 +514,50 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
       <div class="container">
         <div class="filter-bar">
           <div class="tabs" id="serviceTabs">
-            <button type="button" class="tab-btn active" data-filter="all">All Services</button>
-            <button type="button" class="tab-btn" data-filter="computer">Computer & Office</button>
-            <button type="button" class="tab-btn" data-filter="design">Graphics & Photo</button>
-            <button type="button" class="tab-btn" data-filter="online">Online & Govt</button>
+            <button type="button" class="tab-btn active" data-filter="all" data-i18n="srv_tab_all">All Services</button>
+            <button type="button" class="tab-btn" data-filter="computer" data-i18n="srv_tab_comp">Computer & Office</button>
+            <button type="button" class="tab-btn" data-filter="design" data-i18n="srv_tab_des">Graphics & Photo</button>
+            <button type="button" class="tab-btn" data-filter="online" data-i18n="srv_tab_onl">Online & Govt</button>
           </div>
-          <input type="text" id="serviceSearch" class="search-input" placeholder="Search services...">
+          <input type="text" id="serviceSearch" class="search-input" data-i18n-ph="srv_search_ph" placeholder="Search services...">
         </div>
 
         <div class="service-grid" id="serviceGrid">
           <div class="service-card" data-cat="computer">
-            <div><div class="service-icon">⌨️</div><h3>Typing & Document</h3><p>Bangla and English typing, CV, applications, reports, assignments and data entry.</p></div>
-            <button type="button" class="btn outline btn-sm" onclick="orderService('Typing & Document')">Order this service →</button>
+            <div><div class="service-icon">⌨️</div><h3 data-i18n="sc1_t">Typing & Document</h3><p data-i18n="sc1_p">Bangla and English typing, CV, applications, reports, assignments and data entry.</p></div>
+            <button type="button" class="btn outline btn-sm" data-i18n="btn_order_srv" onclick="orderService('Typing & Document')">Order this service →</button>
           </div>
           <div class="service-card" data-cat="computer">
-            <div><div class="service-icon">📑</div><h3>PDF & Document Tools</h3><p>PDF conversion, merge, split, compress, page setup and document formatting.</p></div>
-            <button type="button" class="btn outline btn-sm" onclick="orderService('PDF & Document')">Order this service →</button>
+            <div><div class="service-icon">📑</div><h3 data-i18n="sc2_t">PDF & Document Tools</h3><p data-i18n="sc2_p">PDF conversion, merge, split, compress, page setup and document formatting.</p></div>
+            <button type="button" class="btn outline btn-sm" data-i18n="btn_order_srv" onclick="orderService('PDF & Document')">Order this service →</button>
           </div>
           <div class="service-card" data-cat="design">
-            <div><div class="service-icon">🖼️</div><h3>Photo Editing</h3><p>Passport photo, background change, resize, retouch and image enhancement.</p></div>
-            <button type="button" class="btn outline btn-sm" onclick="orderService('Photo Editing')">Order this service →</button>
+            <div><div class="service-icon">🖼️</div><h3 data-i18n="sc3_t">Photo Editing</h3><p data-i18n="sc3_p">Passport photo, background change, resize, retouch and image enhancement.</p></div>
+            <button type="button" class="btn outline btn-sm" data-i18n="btn_order_srv" onclick="orderService('Photo Editing')">Order this service →</button>
           </div>
           <div class="service-card" data-cat="design">
-            <div><div class="service-icon">🎨</div><h3>Graphics Design</h3><p>Logo, banner, poster, social media post, visiting card and brand identity.</p></div>
-            <button type="button" class="btn outline btn-sm" onclick="orderService('Graphics Design')">Order this service →</button>
+            <div><div class="service-icon">🎨</div><h3 data-i18n="sc4_t">Graphics Design</h3><p data-i18n="sc4_p">Logo, banner, poster, social media post, visiting card and brand identity.</p></div>
+            <button type="button" class="btn outline btn-sm" data-i18n="btn_order_srv" onclick="orderService('Graphics Design')">Order this service →</button>
           </div>
           <div class="service-card" data-cat="computer">
-            <div><div class="service-icon">💻</div><h3>Microsoft Office</h3><p>Word documents, Excel sheets, PowerPoint presentations and office reports.</p></div>
-            <button type="button" class="btn outline btn-sm" onclick="orderService('Microsoft Office')">Order this service →</button>
+            <div><div class="service-icon">💻</div><h3 data-i18n="sc5_t">Microsoft Office</h3><p data-i18n="sc5_p">Word documents, Excel sheets, PowerPoint presentations and office reports.</p></div>
+            <button type="button" class="btn outline btn-sm" data-i18n="btn_order_srv" onclick="orderService('Microsoft Office')">Order this service →</button>
           </div>
           <div class="service-card" data-cat="online">
-            <div><div class="service-icon">📝</div><h3>Online Application</h3><p>Job application, admission forms and assistance with authorized online services.</p></div>
-            <button type="button" class="btn outline btn-sm" onclick="orderService('Online Application')">Order this service →</button>
+            <div><div class="service-icon">📝</div><h3 data-i18n="sc6_t">Online Application</h3><p data-i18n="sc6_p">Job application, admission forms and assistance with authorized online services.</p></div>
+            <button type="button" class="btn outline btn-sm" data-i18n="btn_order_srv" onclick="orderService('Online Application')">Order this service →</button>
           </div>
           <div class="service-card" data-cat="online">
-            <div><div class="service-icon">📢</div><h3>Job Circular Support</h3><p>Browse job notices, eligibility details, deadlines and application support.</p></div>
-            <button type="button" class="btn outline btn-sm" onclick="openPage('jobs')">Open Job Circulars →</button>
+            <div><div class="service-icon">📢</div><h3 data-i18n="sc7_t">Job Circular Support</h3><p data-i18n="sc7_p">Browse job notices, eligibility details, deadlines and application support.</p></div>
+            <button type="button" class="btn outline btn-sm" data-i18n="sc7_btn" onclick="openPage('jobs')">Open Job Circulars →</button>
           </div>
           <div class="service-card" data-cat="computer">
-            <div><div class="service-icon">📄</div><h3>CV & Document Maker</h3><p>Prepare a professional CV, application, receipt or invoice instantly online.</p></div>
-            <button type="button" class="btn outline btn-sm" onclick="openPage('tools')">Open Tools Page →</button>
+            <div><div class="service-icon">📄</div><h3 data-i18n="sc8_t">CV & Document Maker</h3><p data-i18n="sc8_p">Prepare a professional CV, application, receipt or invoice instantly online.</p></div>
+            <button type="button" class="btn outline btn-sm" data-i18n="sc8_btn" onclick="openPage('tools')">Open Tools Page →</button>
           </div>
           <div class="service-card" data-cat="online">
-            <div><div class="service-icon">🏛️</div><h3>Government Service Help</h3><p>Guidance for birth registration, NID, passport, e-TIN and other official processes.</p></div>
-            <button type="button" class="btn outline btn-sm" onclick="orderService('Government Service Assistance')">Get assistance →</button>
+            <div><div class="service-icon">🏛️</div><h3 data-i18n="sc9_t">Government Service Help</h3><p data-i18n="sc9_p">Guidance for birth registration, NID, passport, e-TIN and other official processes.</p></div>
+            <button type="button" class="btn outline btn-sm" data-i18n="sc9_btn" onclick="orderService('Government Service Assistance')">Get assistance →</button>
           </div>
         </div>
       </div>
@@ -565,11 +569,11 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="page-banner">
       <div class="container">
         <div class="banner-top">
-          <button type="button" class="back-home-btn" onclick="openPage('home')">← Back to Home</button>
-          <div class="breadcrumb">Home / Job Circular</div>
+          <button type="button" class="back-home-btn" data-i18n="back_home" onclick="openPage('home')">← Back to Home</button>
+          <div class="breadcrumb" data-i18n="bc_jobs">Home / Job Circular</div>
         </div>
-        <h1>Career Corner & Job Circulars</h1>
-        <p>Live recruitment notices & application support for Government, Private and Admission portals.</p>
+        <h1 data-i18n="job_banner_t">Career Corner & Job Circulars</h1>
+        <p data-i18n="job_banner_p">Live recruitment notices & application support for Government, Private and Admission portals.</p>
       </div>
     </div>
 
@@ -577,12 +581,12 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
       <div class="container">
         <div class="filter-bar">
           <div class="tabs" id="jobTabs">
-            <button type="button" class="tab-btn active" data-jfilter="all">All Categories</button>
-            <button type="button" class="tab-btn" data-jfilter="government">Government</button>
-            <button type="button" class="tab-btn" data-jfilter="private">Private</button>
-            <button type="button" class="tab-btn" data-jfilter="admission">Admission</button>
+            <button type="button" class="tab-btn active" data-jfilter="all" data-i18n="job_tab_all">All Categories</button>
+            <button type="button" class="tab-btn" data-jfilter="government" data-i18n="job_tab_gov">Government</button>
+            <button type="button" class="tab-btn" data-jfilter="private" data-i18n="job_tab_prv">Private</button>
+            <button type="button" class="tab-btn" data-jfilter="admission" data-i18n="job_tab_adm">Admission</button>
           </div>
-          <input type="text" id="jobSearch" class="search-input" placeholder="Search circulars...">
+          <input type="text" id="jobSearch" class="search-input" data-i18n-ph="job_search_ph" placeholder="Search circulars...">
         </div>
 
         <div class="jobs" id="jobGrid"></div>
@@ -595,85 +599,85 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="page-banner">
       <div class="container">
         <div class="banner-top">
-          <button type="button" class="back-home-btn" onclick="openPage('home')">← Back to Home</button>
-          <div class="breadcrumb">Home / CV & Tools</div>
+          <button type="button" class="back-home-btn" data-i18n="back_home" onclick="openPage('home')">← Back to Home</button>
+          <div class="breadcrumb" data-i18n="bc_tools">Home / CV & Tools</div>
         </div>
-        <h1>CV & Document Maker Studio</h1>
-        <p>Select any tool button on the left to create, preview and print/save PDFs right inside your browser.</p>
+        <h1 data-i18n="tool_banner_t">CV & Document Maker Studio</h1>
+        <p data-i18n="tool_banner_p">Select any tool button on the left to create, preview and print/save PDFs right inside your browser.</p>
       </div>
     </div>
 
     <div class="page-section">
       <div class="container tools-workspace">
         <div class="tool-menu">
-          <button type="button" class="tool-item active" data-tool="cv"><span>📄</span><div><b>CV Maker</b><small>Printable Resume Builder</small></div></button>
-          <button type="button" class="tool-item" data-tool="app"><span>✉️</span><div><b>Application Maker</b><small>Formal Letter Draft</small></div></button>
-          <button type="button" class="tool-item" data-tool="receipt"><span>🧾</span><div><b>Money Receipt</b><small>Quick Payment Slip</small></div></button>
-          <button type="button" class="tool-item" data-tool="invoice"><span>📊</span><div><b>Invoice Maker</b><small>Bill with Auto Total</small></div></button>
+          <button type="button" class="tool-item active" data-tool="cv"><span>📄</span><div><b data-i18n="tm_cv_t">CV Maker</b><small data-i18n="tm_cv_s">Printable Resume Builder</small></div></button>
+          <button type="button" class="tool-item" data-tool="app"><span>✉️</span><div><b data-i18n="tm_app_t">Application Maker</b><small data-i18n="tm_app_s">Formal Letter Draft</small></div></button>
+          <button type="button" class="tool-item" data-tool="receipt"><span>🧾</span><div><b data-i18n="tm_rec_t">Money Receipt</b><small data-i18n="tm_rec_s">Quick Payment Slip</small></div></button>
+          <button type="button" class="tool-item" data-tool="invoice"><span>📊</span><div><b data-i18n="tm_inv_t">Invoice Maker</b><small data-i18n="tm_inv_s">Bill with Auto Total</small></div></button>
         </div>
 
         <div class="tool-panel">
           <div class="tool-pane active" id="pane-cv">
-            <h2 style="margin-top:0">Quick CV Maker</h2>
+            <h2 style="margin-top:0" data-i18n="cv_h2">Quick CV Maker</h2>
             <form id="cvForm" class="form-grid">
-              <div class="field"><label>Full Name *</label><input name="cvname" required placeholder="e.g. Md. Rafiqul Islam"></div>
-              <div class="field"><label>Phone</label><input name="cvphone" placeholder="01XXXXXXXXX"></div>
-              <div class="field"><label>Email</label><input name="cvemail" placeholder="name@example.com"></div>
-              <div class="field"><label>Address</label><input name="cvaddress" placeholder="Dhaka, Bangladesh"></div>
-              <div class="field full"><label>Career Objective</label><textarea name="objective" placeholder="Write your career objective..."></textarea></div>
-              <div class="field full"><label>Education</label><textarea name="education" placeholder="Degree, Institution, Passing Year, GPA/CGPA"></textarea></div>
-              <div class="field full"><label>Skills & Experience</label><textarea name="skills" placeholder="MS Office, Graphics Design, Typing Speed, etc."></textarea></div>
-              <div class="field full"><button class="btn primary" type="submit">Generate CV Preview</button></div>
+              <div class="field"><label data-i18n="lbl_full_name">Full Name *</label><input name="cvname" required placeholder="e.g. Md. Rafiqul Islam"></div>
+              <div class="field"><label data-i18n="lbl_phone">Phone</label><input name="cvphone" placeholder="01XXXXXXXXX"></div>
+              <div class="field"><label data-i18n="lbl_email">Email</label><input name="cvemail" placeholder="name@example.com"></div>
+              <div class="field"><label data-i18n="lbl_address">Address</label><input name="cvaddress" placeholder="Dhaka, Bangladesh"></div>
+              <div class="field full"><label data-i18n="lbl_cv_obj">Career Objective</label><textarea name="objective"></textarea></div>
+              <div class="field full"><label data-i18n="lbl_cv_edu">Education</label><textarea name="education"></textarea></div>
+              <div class="field full"><label data-i18n="lbl_cv_skl">Skills & Experience</label><textarea name="skills"></textarea></div>
+              <div class="field full"><button class="btn primary" type="submit" data-i18n="btn_gen_cv">Generate CV Preview</button></div>
             </form>
             <div id="cvPreviewWrap" style="display:none">
               <div id="cvPreview" class="preview-paper"></div>
-              <button type="button" class="btn outline" style="margin-top:12px" onclick="printPaper('cvPreview','Curriculum Vitae')">🖨️ Print / Save PDF</button>
+              <button type="button" class="btn outline" style="margin-top:12px" data-i18n="btn_print_pdf" onclick="printPaper('cvPreview','Curriculum Vitae')">🖨️ Print / Save PDF</button>
             </div>
           </div>
 
           <div class="tool-pane" id="pane-app">
-            <h2 style="margin-top:0">Formal Application Maker</h2>
+            <h2 style="margin-top:0" data-i18n="app_h2">Formal Application Maker</h2>
             <form id="appForm" class="form-grid">
-              <div class="field"><label>Date</label><input name="appdate" type="date"></div>
-              <div class="field"><label>Recipient Title *</label><input name="appto" required placeholder="e.g. The Principal / HR Manager"></div>
-              <div class="field full"><label>Organization / Institution *</label><input name="apporg" required placeholder="Organization name & address"></div>
-              <div class="field full"><label>Subject *</label><input name="appsub" required placeholder="Application for..."></div>
-              <div class="field full"><label>Application Body *</label><textarea name="appbody" required placeholder="Write the main body of your application..."></textarea></div>
-              <div class="field full"><label>Applicant Name & Info *</label><input name="appfrom" required placeholder="Your Name, Roll/ID or Phone"></div>
-              <div class="field full"><button class="btn primary" type="submit">Generate Application</button></div>
+              <div class="field"><label data-i18n="lbl_date">Date</label><input name="appdate" type="date"></div>
+              <div class="field"><label data-i18n="lbl_app_to">Recipient Title *</label><input name="appto" required placeholder="e.g. The Principal / HR Manager"></div>
+              <div class="field full"><label data-i18n="lbl_app_org">Organization / Institution *</label><input name="apporg" required></div>
+              <div class="field full"><label data-i18n="lbl_app_sub">Subject *</label><input name="appsub" required></div>
+              <div class="field full"><label data-i18n="lbl_app_body">Application Body *</label><textarea name="appbody" required></textarea></div>
+              <div class="field full"><label data-i18n="lbl_app_from">Applicant Name & Info *</label><input name="appfrom" required></div>
+              <div class="field full"><button class="btn primary" type="submit" data-i18n="btn_gen_app">Generate Application</button></div>
             </form>
             <div id="appPreviewWrap" style="display:none">
               <div id="appPreview" class="preview-paper"></div>
-              <button type="button" class="btn outline" style="margin-top:12px" onclick="printPaper('appPreview','Application')">🖨️ Print / Save PDF</button>
+              <button type="button" class="btn outline" style="margin-top:12px" data-i18n="btn_print_pdf" onclick="printPaper('appPreview','Application')">🖨️ Print / Save PDF</button>
             </div>
           </div>
 
           <div class="tool-pane" id="pane-receipt">
-            <h2 style="margin-top:0">Money Receipt Maker</h2>
+            <h2 style="margin-top:0" data-i18n="rec_h2">Money Receipt Maker</h2>
             <form id="receiptForm" class="form-grid">
-              <div class="field"><label>Receipt No.</label><input name="rno" value="MR-1001"></div>
-              <div class="field"><label>Date</label><input name="rdate" type="date"></div>
-              <div class="field"><label>Received From *</label><input name="rfrom" required placeholder="Customer / Payer Name"></div>
-              <div class="field"><label>Amount (BDT) *</label><input name="ramount" type="number" required placeholder="500"></div>
-              <div class="field"><label>Payment Method</label><select name="rmethod"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank Transfer</option></select></div>
-              <div class="field"><label>Purpose / For *</label><input name="rfor" required placeholder="e.g. Graphics Design Service"></div>
-              <div class="field full"><button class="btn primary" type="submit">Generate Money Receipt</button></div>
+              <div class="field"><label data-i18n="lbl_rec_no">Receipt No.</label><input name="rno" value="MR-1001"></div>
+              <div class="field"><label data-i18n="lbl_date">Date</label><input name="rdate" type="date"></div>
+              <div class="field"><label data-i18n="lbl_rec_from">Received From *</label><input name="rfrom" required></div>
+              <div class="field"><label data-i18n="lbl_amt_bdt">Amount (BDT) *</label><input name="ramount" type="number" required placeholder="500"></div>
+              <div class="field"><label data-i18n="lbl_pay_method">Payment Method</label><select name="rmethod"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank Transfer</option></select></div>
+              <div class="field"><label data-i18n="lbl_rec_for">Purpose / For *</label><input name="rfor" required></div>
+              <div class="field full"><button class="btn primary" type="submit" data-i18n="btn_gen_rec">Generate Money Receipt</button></div>
             </form>
             <div id="receiptPreviewWrap" style="display:none">
               <div id="receiptPreview" class="preview-paper"></div>
-              <button type="button" class="btn outline" style="margin-top:12px" onclick="printPaper('receiptPreview','Money Receipt')">🖨️ Print / Save PDF</button>
+              <button type="button" class="btn outline" style="margin-top:12px" data-i18n="btn_print_pdf" onclick="printPaper('receiptPreview','Money Receipt')">🖨️ Print / Save PDF</button>
             </div>
           </div>
 
           <div class="tool-pane" id="pane-invoice">
-            <h2 style="margin-top:0">Invoice Maker</h2>
+            <h2 style="margin-top:0" data-i18n="inv_h2">Invoice Maker</h2>
             <form id="invoiceForm" class="form-grid">
-              <div class="field"><label>Invoice No.</label><input name="ino" value="INV-2026-01"></div>
-              <div class="field"><label>Date</label><input name="idate" type="date"></div>
-              <div class="field"><label>Bill To (Customer) *</label><input name="ito" required placeholder="Customer Name"></div>
-              <div class="field"><label>Customer Phone</label><input name="iphone" placeholder="01XXXXXXXXX"></div>
+              <div class="field"><label data-i18n="lbl_inv_no">Invoice No.</label><input name="ino" value="INV-2026-01"></div>
+              <div class="field"><label data-i18n="lbl_date">Date</label><input name="idate" type="date"></div>
+              <div class="field"><label data-i18n="lbl_inv_to">Bill To (Customer) *</label><input name="ito" required></div>
+              <div class="field"><label data-i18n="lbl_cust_phone">Customer Phone</label><input name="iphone" placeholder="01XXXXXXXXX"></div>
               <div class="field full">
-                <label>Items / Services</label>
+                <label data-i18n="lbl_inv_items">Items / Services</label>
                 <div id="invoiceItems">
                   <div class="invoice-row">
                     <input type="text" class="inv-desc" placeholder="Item / Service name" required>
@@ -683,11 +687,11 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
                   </div>
                 </div>
               </div>
-              <div class="field full"><button class="btn primary" type="submit">Generate Invoice</button></div>
+              <div class="field full"><button class="btn primary" type="submit" data-i18n="btn_gen_inv">Generate Invoice</button></div>
             </form>
             <div id="invoicePreviewWrap" style="display:none">
               <div id="invoicePreview" class="preview-paper"></div>
-              <button type="button" class="btn outline" style="margin-top:12px" onclick="printPaper('invoicePreview','Invoice')">🖨️ Print / Save PDF</button>
+              <button type="button" class="btn outline" style="margin-top:12px" data-i18n="btn_print_pdf" onclick="printPaper('invoicePreview','Invoice')">🖨️ Print / Save PDF</button>
             </div>
           </div>
         </div>
@@ -700,11 +704,11 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="page-banner">
       <div class="container">
         <div class="banner-top">
-          <button type="button" class="back-home-btn" onclick="openPage('home')">← Back to Home</button>
-          <div class="breadcrumb">Home / Pricing</div>
+          <button type="button" class="back-home-btn" data-i18n="back_home" onclick="openPage('home')">← Back to Home</button>
+          <div class="breadcrumb" data-i18n="bc_pricing">Home / Pricing</div>
         </div>
-        <h1>Transparent Pricing & Packages</h1>
-        <p>Final prices depend on document length, complexity, urgency and output format. Request a free quotation before paying.</p>
+        <h1 data-i18n="prc_banner_t">Transparent Pricing & Packages</h1>
+        <p data-i18n="prc_banner_p">Final prices depend on document length, complexity, urgency and output format. Request a free quotation before paying.</p>
       </div>
     </div>
 
@@ -712,16 +716,16 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
       <div class="container">
         <div class="pricing-grid">
           <div class="price-card">
-            <div><h3>Basic Work</h3><p>For simple typing, formatting and PDF tasks.</p><strong>Custom Quote</strong><ul><li>Bangla & English typing</li><li>PDF merge / split / convert</li><li>Standard delivery</li></ul></div>
-            <button type="button" class="btn outline" onclick="orderService('Typing & Document')">Request Price →</button>
+            <div><h3 data-i18n="pr1_t">Basic Work</h3><p data-i18n="pr1_p">For simple typing, formatting and PDF tasks.</p><strong data-i18n="pr_quote">Custom Quote</strong><ul><li data-i18n="pr1_l1">Bangla & English typing</li><li data-i18n="pr1_l2">PDF merge / split / convert</li><li data-i18n="pr1_l3">Standard delivery</li></ul></div>
+            <button type="button" class="btn outline" data-i18n="btn_req_price" onclick="orderService('Typing & Document')">Request Price →</button>
           </div>
           <div class="price-card featured">
-            <div><span class="job-tag">POPULAR</span><h3>Creative Design</h3><p>For custom graphics, posters and business branding.</p><strong>Custom Quote</strong><ul><li>Logo, banner & social media post</li><li>Reference-based custom design</li><li>Revision support included</li></ul></div>
-            <button type="button" class="btn primary" onclick="orderService('Graphics Design')">Request Price →</button>
+            <div><span class="job-tag" data-i18n="pr_popular">POPULAR</span><h3 data-i18n="pr2_t">Creative Design</h3><p data-i18n="pr2_p">For custom graphics, posters and business branding.</p><strong data-i18n="pr_quote">Custom Quote</strong><ul><li data-i18n="pr2_l1">Logo, banner & social media post</li><li data-i18n="pr2_l2">Reference-based custom design</li><li data-i18n="pr2_l3">Revision support included</li></ul></div>
+            <button type="button" class="btn primary" data-i18n="btn_req_price" onclick="orderService('Graphics Design')">Request Price →</button>
           </div>
           <div class="price-card">
-            <div><h3>Application Support</h3><p>For job applications, admission and online forms.</p><strong>Custom Quote</strong><ul><li>Information verification</li><li>Photo & signature resize</li><li>Applicant confirmation copy</li></ul></div>
-            <button type="button" class="btn outline" onclick="orderService('Online Application')">Request Price →</button>
+            <div><h3 data-i18n="pr3_t">Application Support</h3><p data-i18n="pr3_p">For job applications, admission and online forms.</p><strong data-i18n="pr_quote">Custom Quote</strong><ul><li data-i18n="pr3_l1">Information verification</li><li data-i18n="pr3_l2">Photo & signature resize</li><li data-i18n="pr3_l3">Applicant confirmation copy</li></ul></div>
+            <button type="button" class="btn outline" data-i18n="btn_req_price" onclick="orderService('Online Application')">Request Price →</button>
           </div>
         </div>
       </div>
@@ -733,40 +737,40 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="page-banner">
       <div class="container">
         <div class="banner-top">
-          <button type="button" class="back-home-btn" onclick="openPage('home')">← Back to Home</button>
-          <div class="breadcrumb">Home / Order Form</div>
+          <button type="button" class="back-home-btn" data-i18n="back_home" onclick="openPage('home')">← Back to Home</button>
+          <div class="breadcrumb" data-i18n="bc_order">Home / Order Form</div>
         </div>
-        <h1>Place Your Order Online</h1>
-        <p>Submit your work details, upload reference files, and optionally submit advance payment right here or later via Order Tracking.</p>
+        <h1 data-i18n="ord_banner_t">Place Your Order Online</h1>
+        <p data-i18n="ord_banner_p">Submit your work details, upload reference files, and optionally submit advance payment right here or later via Order Tracking.</p>
       </div>
     </div>
 
     <div class="page-section">
       <div class="container order-wrap">
         <aside class="order-info">
-          <h3>Let's work together.</h3>
-          <p>Share your requirements and upload any sample/photo/PDF. We will review your order and confirm the quotation.</p>
+          <h3 data-i18n="ord_side_t">Let's work together.</h3>
+          <p data-i18n="ord_side_p">Share your requirements and upload any sample/photo/PDF. We will review your order and confirm the quotation.</p>
           <div class="contact-line">☎ &nbsp; <span id="orderPhoneText">+880 1954-315686</span></div>
           <div class="contact-line">✉ &nbsp; <span id="orderEmailText">dreamit.service@gmail.com</span></div>
           <div class="contact-line">◷ &nbsp; <span id="orderHoursText">Online order submission: 24/7</span></div>
           <div class="contact-line" id="orderPaymentNumbersSidebar"></div>
-          <div id="orderUserNotice" style="font-size:12px;margin-top:14px;background:#ffffff18;padding:10px 12px;border-radius:10px">
-            Tip: Sign in on the <b>Profile & Orders</b> page to automatically save all your orders in your Customer Profile!
+          <div id="orderUserNotice" style="font-size:12px;margin-top:14px;background:#ffffff18;padding:10px 12px;border-radius:10px" data-i18n="ord_user_tip">
+            Tip: Sign in on the Profile & Orders page to automatically save all your orders in your Customer Profile!
           </div>
         </aside>
 
         <div class="form-card">
-          <h3>Customer Order Form</h3>
-          <p>Fields marked * are required. Files up to 10MB each are uploaded securely.</p>
+          <h3 data-i18n="ord_form_t">Customer Order Form</h3>
+          <p data-i18n="ord_form_p">Fields marked * are required. Files up to 10MB each are uploaded securely.</p>
           <form id="orderForm">
             <div class="form-grid">
-              <div class="field"><label>Full Name *</label><input name="name" id="orderName" required placeholder="Your full name"></div>
-              <div class="field"><label>Mobile Number *</label><input name="phone" id="orderPhone" required type="tel" placeholder="01XXXXXXXXX"></div>
-              <div class="field"><label>Email Address</label><input name="email" id="orderEmail" type="email" placeholder="name@example.com"></div>
+              <div class="field"><label data-i18n="lbl_full_name">Full Name *</label><input name="name" id="orderName" required placeholder="Your full name"></div>
+              <div class="field"><label data-i18n="lbl_mobile">Mobile Number *</label><input name="phone" id="orderPhone" required type="tel" placeholder="01XXXXXXXXX"></div>
+              <div class="field"><label data-i18n="lbl_email_addr">Email Address</label><input name="email" id="orderEmail" type="email" placeholder="name@example.com"></div>
               <div class="field">
-                <label>Service Category *</label>
+                <label data-i18n="lbl_srv_cat">Service Category *</label>
                 <select name="service" id="serviceSelect" required>
-                  <option value="">Select service</option>
+                  <option value="" data-i18n="opt_select_srv">Select service</option>
                   <option>Typing & Document</option>
                   <option>PDF & Document</option>
                   <option>Photo Editing</option>
@@ -778,30 +782,30 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
                   <option>Other</option>
                 </select>
               </div>
-              <div class="field full"><label>Service Details *</label><textarea name="details" required placeholder="Describe your work, text, design idea, required format, etc."></textarea></div>
-              <div class="field"><label>Preferred Delivery Date</label><input name="date" type="date"></div>
-              <div class="field"><label>Upload Reference Files (Optional)</label><input name="file" id="orderFiles" type="file" multiple><small>Supports Images, PDF, DOC, ZIP (Max 10MB/file).</small></div>
+              <div class="field full"><label data-i18n="lbl_srv_det">Service Details *</label><textarea name="details" required data-i18n-ph="ph_srv_det" placeholder="Describe your work, text, design idea, required format, etc."></textarea></div>
+              <div class="field"><label data-i18n="lbl_del_date">Preferred Delivery Date</label><input name="date" type="date"></div>
+              <div class="field"><label data-i18n="lbl_ref_files">Upload Reference Files (Optional)</label><input name="file" id="orderFiles" type="file" multiple><small data-i18n="lbl_file_hint">Supports Images, PDF, DOC, ZIP (Max 10MB/file).</small></div>
 
               <div class="field full">
                 <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;color:var(--accent)">
                   <input type="checkbox" id="includeOrderPayment" style="width:auto">
-                  💳 I want to submit advance payment now (bKash / Nagad / Rocket / Bank)
+                  <span data-i18n="ord_pay_chk">💳 I want to submit advance payment now (bKash / Nagad / Rocket / Bank)</span>
                 </label>
                 <div id="orderPaymentFields" class="pay-inline-box" style="display:none">
                   <div class="payment-guide-box" id="orderPayGuide"></div>
                   <div class="form-grid">
-                    <div class="field"><label>Payment Method</label><select id="ordPayMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option><option value="Bank Transfer">Bank Transfer</option></select></div>
-                    <div class="field"><label>Amount Paid (BDT)</label><input id="ordPayAmount" type="number" min="1" placeholder="e.g. 500"></div>
-                    <div class="field"><label>Sender Number</label><input id="ordPaySender" placeholder="01XXXXXXXXX"></div>
-                    <div class="field"><label>Transaction ID (TrxID)</label><input id="ordPayTrx" placeholder="e.g. 9A7B6C5D4E"></div>
-                    <div class="field full"><label>Payment Screenshot (Optional)</label><input id="ordPayShot" type="file" accept="image/*"></div>
+                    <div class="field"><label data-i18n="lbl_pay_method">Payment Method</label><select id="ordPayMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option><option value="Bank Transfer">Bank Transfer</option></select></div>
+                    <div class="field"><label data-i18n="lbl_amt_paid">Amount Paid (BDT)</label><input id="ordPayAmount" type="number" min="1" placeholder="e.g. 500"></div>
+                    <div class="field"><label data-i18n="lbl_sender_num">Sender Number</label><input id="ordPaySender" placeholder="01XXXXXXXXX"></div>
+                    <div class="field"><label data-i18n="lbl_trx_id">Transaction ID (TrxID)</label><input id="ordPayTrx" placeholder="e.g. 9A7B6C5D4E"></div>
+                    <div class="field full"><label data-i18n="lbl_pay_shot">Payment Screenshot (Optional)</label><input id="ordPayShot" type="file" accept="image/*"></div>
                   </div>
                 </div>
               </div>
 
-              <div class="field full"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" required style="width:auto"> I confirm that the information provided is correct and agree to be contacted.</label></div>
+              <div class="field full"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" required style="width:auto"> <span data-i18n="ord_confirm_chk">I confirm that the information provided is correct and agree to be contacted.</span></label></div>
             </div>
-            <button class="btn primary" id="orderSubmitBtn" type="submit" style="margin-top:10px">Submit Live Order →</button>
+            <button class="btn primary" id="orderSubmitBtn" type="submit" style="margin-top:10px" data-i18n="ord_submit_btn">Submit Live Order →</button>
             <div class="msg-box msg-success" id="orderSuccess"></div>
             <div class="msg-box msg-error" id="orderError"></div>
           </form>
@@ -815,44 +819,42 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="page-banner">
       <div class="container">
         <div class="banner-top">
-          <button type="button" class="back-home-btn" onclick="openPage('home')">← Back to Home</button>
-          <div class="breadcrumb">Home / Profile & Orders</div>
+          <button type="button" class="back-home-btn" data-i18n="back_home" onclick="openPage('home')">← Back to Home</button>
+          <div class="breadcrumb" data-i18n="bc_track">Home / Profile & Orders</div>
         </div>
-        <h1>Customer Profile, Orders & Payment</h1>
-        <p>Track any order by ID, pay via bKash/Nagad/Rocket, or sign in to manage your Customer Profile and downloads.</p>
+        <h1 data-i18n="trk_banner_t">Customer Profile, Orders & Payment</h1>
+        <p data-i18n="trk_banner_p">Track any order by ID, pay via bKash/Nagad/Rocket, or sign in to manage your Customer Profile and downloads.</p>
       </div>
     </div>
 
     <div class="page-section">
       <div class="container track-grid">
-        <!-- Left: Track by Order ID + Payment -->
         <div class="track-card">
-          <h3 style="margin-top:0">Track & Pay by Order ID</h3>
-          <p style="font-size:12px;color:var(--muted)">Enter your Order ID (e.g. <b>DI-49201K7</b>) to check status, submit payment or download finished files.</p>
+          <h3 style="margin-top:0" data-i18n="trk_card_t">Track & Pay by Order ID</h3>
+          <p style="font-size:12px;color:var(--muted)" data-i18n="trk_card_p">Enter your Order ID (e.g. DI-49201K7) to check status, submit payment or download finished files.</p>
           <form id="trackForm" class="track-search">
-            <input id="trackInput" required placeholder="Enter Order ID (e.g. DI-...)">
-            <button type="submit" class="btn primary">Check</button>
+            <input id="trackInput" required data-i18n-ph="trk_input_ph" placeholder="Enter Order ID (e.g. DI-...)">
+            <button type="submit" class="btn primary" data-i18n="trk_check_btn">Check</button>
           </form>
-          <div id="trackResult"><p style="font-size:13px;color:var(--muted)">Order details & payment option will appear here.</p></div>
+          <div id="trackResult"><p style="font-size:13px;color:var(--muted)" data-i18n="trk_empty">Order details & payment option will appear here.</p></div>
         </div>
 
-        <!-- Right: Full Customer Profile & Auth -->
         <div class="auth-card" id="customerAccountCard">
           <div id="customerLoggedOut">
-            <h3>Customer Login & Profile</h3>
-            <p>Sign in or create your customer profile to manage personal details, orders, payments and downloads.</p>
+            <h3 data-i18n="auth_t">Customer Login & Profile</h3>
+            <p data-i18n="auth_p">Sign in or create your customer profile to manage personal details, orders, payments and downloads.</p>
             <div class="tabs" style="margin-bottom:16px">
-              <button type="button" class="tab-btn active" id="custLoginTab" onclick="switchCustomerAuth('login')">Login</button>
-              <button type="button" class="tab-btn" id="custSignupTab" onclick="switchCustomerAuth('signup')">Create Account</button>
-              <button type="button" class="tab-btn" id="custResetTab" onclick="switchCustomerAuth('reset')">Forgot Password</button>
+              <button type="button" class="tab-btn active" id="custLoginTab" data-i18n="tab_login" onclick="switchCustomerAuth('login')">Login</button>
+              <button type="button" class="tab-btn" id="custSignupTab" data-i18n="tab_signup" onclick="switchCustomerAuth('signup')">Create Account</button>
+              <button type="button" class="tab-btn" id="custResetTab" data-i18n="tab_reset" onclick="switchCustomerAuth('reset')">Forgot Password</button>
             </div>
 
             <form id="customerAuthForm" class="form-grid">
-              <div class="field full cust-signup-only" style="display:none"><label>Full Name *</label><input id="custName" placeholder="Your full name"></div>
-              <div class="field full cust-signup-only" style="display:none"><label>Mobile Number *</label><input id="custPhone" type="tel" placeholder="01XXXXXXXXX"></div>
-              <div class="field full cust-signup-only" style="display:none"><label>Address (Optional)</label><input id="custAddress" placeholder="City / Area"></div>
-              <div class="field full"><label>Email *</label><input id="custEmail" type="email" required placeholder="name@example.com"></div>
-              <div class="field full cust-pass-row"><label>Password *</label><input id="custPass" type="password" required minlength="6" placeholder="Minimum 6 characters"></div>
+              <div class="field full cust-signup-only" style="display:none"><label data-i18n="lbl_full_name">Full Name *</label><input id="custName" placeholder="Your full name"></div>
+              <div class="field full cust-signup-only" style="display:none"><label data-i18n="lbl_mobile">Mobile Number *</label><input id="custPhone" type="tel" placeholder="01XXXXXXXXX"></div>
+              <div class="field full cust-signup-only" style="display:none"><label data-i18n="lbl_addr_opt">Address (Optional)</label><input id="custAddress" placeholder="City / Area"></div>
+              <div class="field full"><label data-i18n="lbl_email">Email *</label><input id="custEmail" type="email" required placeholder="name@example.com"></div>
+              <div class="field full cust-pass-row"><label data-i18n="lbl_pass">Password *</label><input id="custPass" type="password" required minlength="6" placeholder="Minimum 6 characters"></div>
               <div class="field full"><button type="submit" class="btn primary" id="custAuthSubmitBtn">Sign In →</button></div>
             </form>
             <div class="msg-box msg-success" id="custAuthSuccess"></div>
@@ -869,8 +871,8 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
                 </div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button type="button" class="btn outline btn-sm" onclick="toggleEditProfile()">✏️ Edit Profile</button>
-                <button type="button" class="btn danger btn-sm" onclick="logoutUser()">Sign Out</button>
+                <button type="button" class="btn outline btn-sm" data-i18n="btn_edit_prof" onclick="toggleEditProfile()">✏️ Edit Profile</button>
+                <button type="button" class="btn danger btn-sm" data-i18n="btn_sign_out" onclick="logoutUser()">Sign Out</button>
               </div>
             </div>
 
@@ -879,26 +881,25 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
               <span>📍 <b id="custMetaAddress">Not set</b></span>
             </div>
 
-            <!-- Edit Profile Form -->
             <form id="editProfileForm" class="pay-inline-box form-grid" style="display:none">
-              <div class="field"><label>Full Name *</label><input id="profEditName" required></div>
-              <div class="field"><label>Mobile Number *</label><input id="profEditPhone" required></div>
-              <div class="field full"><label>Address</label><input id="profEditAddress" placeholder="Your address"></div>
+              <div class="field"><label data-i18n="lbl_full_name">Full Name *</label><input id="profEditName" required></div>
+              <div class="field"><label data-i18n="lbl_mobile">Mobile Number *</label><input id="profEditPhone" required></div>
+              <div class="field full"><label data-i18n="lbl_address">Address</label><input id="profEditAddress" placeholder="Your address"></div>
               <div class="field full">
-                <label>Profile Photo (Optional)</label>
+                <label data-i18n="lbl_prof_photo">Profile Photo (Optional)</label>
                 <input id="profEditPhotoFile" type="file" accept="image/*">
               </div>
               <div class="field full" style="display:flex;flex-direction:row;gap:8px">
-                <button type="submit" class="btn primary btn-sm" id="saveProfileBtn">💾 Save Profile</button>
-                <button type="button" class="btn outline btn-sm" onclick="toggleEditProfile()">Cancel</button>
+                <button type="submit" class="btn primary btn-sm" id="saveProfileBtn" data-i18n="btn_save_prof">💾 Save Profile</button>
+                <button type="button" class="btn outline btn-sm" data-i18n="btn_cancel" onclick="toggleEditProfile()">Cancel</button>
               </div>
             </form>
             <div class="msg-box msg-success" id="profSaveMsg"></div>
 
             <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <h4 style="margin:0">My Order History</h4>
-              <button type="button" class="btn outline btn-sm" onclick="loadCustomerOrders()">↻ Refresh</button>
+              <h4 style="margin:0" data-i18n="my_ord_hist">My Order History</h4>
+              <button type="button" class="btn outline btn-sm" data-i18n="btn_refresh" onclick="loadCustomerOrders()">↻ Refresh</button>
             </div>
             <div id="customerOrdersList" style="margin-top:10px"><p style="font-size:13px;color:var(--muted)">Loading your orders...</p></div>
           </div>
@@ -912,36 +913,36 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="page-banner">
       <div class="container">
         <div class="banner-top">
-          <button type="button" class="back-home-btn" onclick="openPage('home')">← Back to Home</button>
-          <div class="breadcrumb">Home / Contact</div>
+          <button type="button" class="back-home-btn" data-i18n="back_home" onclick="openPage('home')">← Back to Home</button>
+          <div class="breadcrumb" data-i18n="bc_contact">Home / Contact</div>
         </div>
-        <h1>Contact <span id="contactBrandHeading">DREAM IT</span></h1>
-        <p>Have questions before placing an order? Reach out to us via WhatsApp, Live Chat, Phone or Email.</p>
+        <h1><span data-i18n="cnt_heading_pre">Contact</span> <span id="contactBrandHeading">DREAM IT</span></h1>
+        <p data-i18n="cnt_banner_p">Have questions before placing an order? Reach out to us via WhatsApp, Live Chat, Phone or Email.</p>
       </div>
     </div>
 
     <div class="page-section">
       <div class="container contact-grid">
         <div class="contact-box">
-          <h3>Contact Information</h3>
+          <h3 data-i18n="cnt_info_t">Contact Information</h3>
           <p>
-            <b>Phone / WhatsApp:</b> <span id="contactPhoneText">+880 1954-315686</span><br>
-            <b>Email:</b> <span id="contactEmailText">dreamit.service@gmail.com</span><br>
-            <b>Business / Address:</b> <span id="contactAddressText">Computer Operator, Graphics Designer & Online Application Center</span><br>
-            <b>Service Hours:</b> <span id="contactHoursText">Online Orders 24/7</span>
+            <b data-i18n="cnt_lbl_phone">Phone / WhatsApp:</b> <span id="contactPhoneText">+880 1954-315686</span><br>
+            <b data-i18n="cnt_lbl_email">Email:</b> <span id="contactEmailText">dreamit.service@gmail.com</span><br>
+            <b data-i18n="cnt_lbl_addr">Business / Address:</b> <span id="contactAddressText">Computer Operator, Graphics Designer & Online Application Center</span><br>
+            <b data-i18n="cnt_lbl_hrs">Service Hours:</b> <span id="contactHoursText">Online Orders 24/7</span>
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn primary" id="contactWaBtn" href="https://wa.me/8801954315686" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
-            <button type="button" class="btn outline" onclick="toggleLiveChat(true)">💬 Open Live Chat</button>
+            <a class="btn primary" id="contactWaBtn" href="https://wa.me/8801954315686" target="_blank" rel="noopener" data-i18n="btn_wa_chat">Chat on WhatsApp ↗</a>
+            <button type="button" class="btn outline" data-i18n="btn_open_chat" onclick="toggleLiveChat(true)">💬 Open Live Chat</button>
           </div>
         </div>
         <div class="contact-box">
-          <h3>Payment & Quick Links</h3>
+          <h3 data-i18n="cnt_pay_t">Payment & Quick Links</h3>
           <div class="payment-guide-box" id="contactPayInfo"></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button type="button" class="btn outline" onclick="openPage('services')">Services Page</button>
-            <button type="button" class="btn outline" onclick="openPage('order')">Order Form Page</button>
-            <button type="button" class="btn outline" onclick="openPage('track')">Profile & Orders</button>
+            <button type="button" class="btn outline" data-i18n="page_services" onclick="openPage('services')">Services</button>
+            <button type="button" class="btn outline" data-i18n="page_order" onclick="openPage('order')">Order Form</button>
+            <button type="button" class="btn outline" data-i18n="page_track" onclick="openPage('track')">Profile & Orders</button>
           </div>
         </div>
       </div>
@@ -953,38 +954,35 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="page-banner">
       <div class="container">
         <div class="banner-top">
-          <button type="button" class="back-home-btn" onclick="openPage('home')">← Back to Home</button>
-          <div class="breadcrumb">Home / Admin Panel</div>
+          <button type="button" class="back-home-btn" data-i18n="back_home" onclick="openPage('home')">← Back to Home</button>
+          <div class="breadcrumb" data-i18n="bc_admin">Home / Admin Panel</div>
         </div>
-        <h1>Admin & Super Admin Panel</h1>
-        <p>Manage Orders & Payments, Reply to Live Chat, View Visitors & Customers, Post Jobs, and Edit Logo/Banner/All Site Settings.</p>
+        <h1 data-i18n="adm_banner_t">Admin & Super Admin Panel</h1>
+        <p data-i18n="adm_banner_p">Manage Orders & Payments, Reply to Live Chat, View Visitors & Customers, Post Jobs, and Edit Logo/Banner/All Site Settings.</p>
       </div>
     </div>
 
     <div class="page-section">
       <div class="container">
 
-        <!-- Admin Login Box -->
         <div id="adminLoginBox" class="auth-card" style="max-width:460px;margin:auto">
-          <h3>Admin Login</h3>
-          <p>Protected by Firebase Authentication & Firestore Security Rules.</p>
+          <h3 data-i18n="adm_login_t">Admin Login</h3>
+          <p data-i18n="adm_login_p">Protected by Firebase Authentication & Firestore Security Rules.</p>
           <form id="adminLoginForm" class="form-grid">
-            <div class="field full"><label>Admin Email *</label><input id="adminEmailInput" type="email" required placeholder="admin@example.com"></div>
-            <div class="field full"><label>Password *</label><input id="adminPassInput" type="password" required placeholder="Password"></div>
-            <div class="field full"><button type="submit" class="btn primary" id="adminLoginBtn">Sign In to Admin →</button></div>
+            <div class="field full"><label data-i18n="lbl_adm_email">Admin Email *</label><input id="adminEmailInput" type="email" required placeholder="admin@example.com"></div>
+            <div class="field full"><label data-i18n="lbl_pass">Password *</label><input id="adminPassInput" type="password" required placeholder="Password"></div>
+            <div class="field full"><button type="submit" class="btn primary" id="adminLoginBtn" data-i18n="adm_login_btn">Sign In to Admin →</button></div>
           </form>
           <div class="msg-box msg-error" id="adminAuthError"></div>
         </div>
 
-        <!-- Access Denied Box -->
         <div id="adminDeniedBox" class="auth-card" style="display:none;max-width:540px;margin:auto">
-          <h3 style="color:var(--danger)">Access Denied</h3>
-          <p>You are currently signed in as <b id="deniedEmail"></b>, which does not have Admin permissions in Firestore (<code>admins/{uid}</code>).</p>
-          <p style="font-size:12px;background:var(--bg-soft);padding:10px;border-radius:8px;word-break:break-all">Your User UID: <b id="deniedUid"></b></p>
-          <button type="button" class="btn primary" onclick="logoutUser()">Sign Out & Login as Admin</button>
+          <h3 style="color:var(--danger)" data-i18n="adm_denied_t">Access Denied</h3>
+          <p>Signed in as <b id="deniedEmail"></b> (No Admin permission in <code>admins/{uid}</code>).</p>
+          <p style="font-size:12px;background:var(--bg-soft);padding:10px;border-radius:8px;word-break:break-all">UID: <b id="deniedUid"></b></p>
+          <button type="button" class="btn primary" data-i18n="btn_sign_out" onclick="logoutUser()">Sign Out</button>
         </div>
 
-        <!-- Live Admin Dashboard -->
         <div id="adminDashboard" style="display:none">
           <div class="filter-bar">
             <div>
@@ -992,43 +990,41 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
               <span style="font-size:13px;margin-left:8px;color:var(--muted)" id="adminUserEmail"></span>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn outline btn-sm" onclick="loadAdminOrders()">↻ Refresh Orders</button>
-              <button type="button" class="btn danger btn-sm" onclick="logoutUser()">Logout</button>
+              <button type="button" class="btn outline btn-sm" data-i18n="btn_refresh_ord" onclick="loadAdminOrders()">↻ Refresh Orders</button>
+              <button type="button" class="btn danger btn-sm" data-i18n="btn_logout" onclick="logoutUser()">Logout</button>
             </div>
           </div>
 
           <div class="admin-stats">
-            <div class="admin-stat"><b id="totalOrders">0</b><small>Total Orders</small></div>
-            <div class="admin-stat"><b id="pendingOrders">0</b><small>Pending / Active</small></div>
-            <div class="admin-stat"><b id="verifiedPayCount">0</b><small>Verified Payments</small></div>
-            <div class="admin-stat"><b id="visitorTotalCount">0</b><small>Website Visits Logged</small></div>
+            <div class="admin-stat"><b id="totalOrders">0</b><small data-i18n="st_tot_ord">Total Orders</small></div>
+            <div class="admin-stat"><b id="pendingOrders">0</b><small data-i18n="st_pen_ord">Pending / Active</small></div>
+            <div class="admin-stat"><b id="verifiedPayCount">0</b><small data-i18n="st_ver_pay">Verified Payments</small></div>
+            <div class="admin-stat"><b id="visitorTotalCount">0</b><small data-i18n="st_vis_cnt">Website Visits Logged</small></div>
           </div>
 
           <div class="tabs" style="margin-bottom:18px" id="adminSectionTabs">
-            <button type="button" class="tab-btn active" onclick="switchAdminTab('orders', this)">📦 Orders & Payments</button>
-            <button type="button" class="tab-btn" onclick="switchAdminTab('chats', this)">💬 Live Chat <span id="adminChatUnreadBadge"></span></button>
-            <button type="button" class="tab-btn" onclick="switchAdminTab('visitors', this)">👥 Visitors & Customers</button>
-            <button type="button" class="tab-btn" onclick="switchAdminTab('jobs', this)">📢 Job Circulars</button>
-            <button type="button" class="tab-btn" onclick="switchAdminTab('settings', this)">🎨 Site Settings</button>
-            <button type="button" class="tab-btn" id="superAdminTabBtn" style="display:none" onclick="switchAdminTab('superadmin', this)">🛡️ Super Admin</button>
+            <button type="button" class="tab-btn active" data-i18n="atab_orders" onclick="switchAdminTab('orders', this)">📦 Orders & Payments</button>
+            <button type="button" class="tab-btn" onclick="switchAdminTab('chats', this)"><span data-i18n="atab_chats">💬 Live Chat</span> <span id="adminChatUnreadBadge"></span></button>
+            <button type="button" class="tab-btn" data-i18n="atab_visitors" onclick="switchAdminTab('visitors', this)">👥 Visitors & Customers</button>
+            <button type="button" class="tab-btn" data-i18n="atab_jobs" onclick="switchAdminTab('jobs', this)">📢 Job Circulars</button>
+            <button type="button" class="tab-btn" data-i18n="atab_settings" onclick="switchAdminTab('settings', this)">🎨 Site Settings</button>
+            <button type="button" class="tab-btn" id="superAdminTabBtn" style="display:none" data-i18n="atab_super" onclick="switchAdminTab('superadmin', this)">🛡️ Super Admin</button>
           </div>
 
-          <!-- Tab 1: Orders & Payments -->
           <div id="adminTab-orders">
             <div class="filter-bar">
               <div class="tabs" id="adminOrderFilterTabs">
-                <button type="button" class="tab-btn active" data-ostatus="all">All</button>
-                <button type="button" class="tab-btn" data-ostatus="Pending">Pending</button>
-                <button type="button" class="tab-btn" data-ostatus="In Progress">In Progress</button>
-                <button type="button" class="tab-btn" data-ostatus="Completed">Completed</button>
-                <button type="button" class="tab-btn" data-ostatus="pay_pending">💳 Verify Payment</button>
+                <button type="button" class="tab-btn active" data-ostatus="all" data-i18n="flt_all">All</button>
+                <button type="button" class="tab-btn" data-ostatus="Pending" data-i18n="flt_pen">Pending</button>
+                <button type="button" class="tab-btn" data-ostatus="In Progress" data-i18n="flt_prg">In Progress</button>
+                <button type="button" class="tab-btn" data-ostatus="Completed" data-i18n="flt_cmp">Completed</button>
+                <button type="button" class="tab-btn" data-ostatus="pay_pending" data-i18n="flt_pay">💳 Verify Payment</button>
               </div>
               <input type="text" id="adminOrderSearch" class="search-input" placeholder="Search ID, name, TrxID or phone...">
             </div>
             <div id="adminOrders"><p style="font-size:13px;color:var(--muted)">Loading orders...</p></div>
           </div>
 
-          <!-- Tab 2: Live Chat Inbox -->
           <div id="adminTab-chats" style="display:none">
             <div class="admin-chat-grid">
               <div class="chat-thread-list" id="adminChatThreadList">
@@ -1053,15 +1049,14 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
             </div>
           </div>
 
-          <!-- Tab 3: Visitors & Registered Customers -->
           <div id="adminTab-visitors" style="display:none">
             <div class="admin-box">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
                 <div>
-                  <h3 style="margin:0">Registered Customers (<span id="regCustomersCount">0</span>)</h3>
-                  <small style="color:var(--muted)">All customers who created an account on your website.</small>
+                  <h3 style="margin:0"><span data-i18n="adm_cust_t">Registered Customers</span> (<span id="regCustomersCount">0</span>)</h3>
+                  <small style="color:var(--muted)" data-i18n="adm_cust_s">All customers who created an account on your website.</small>
                 </div>
-                <button type="button" class="btn outline btn-sm" onclick="loadAdminVisitorsAndCustomers()">↻ Refresh Data</button>
+                <button type="button" class="btn outline btn-sm" data-i18n="btn_refresh" onclick="loadAdminVisitorsAndCustomers()">↻ Refresh</button>
               </div>
               <div id="adminCustomersList" style="margin-top:12px"></div>
             </div>
@@ -1069,8 +1064,8 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
             <div class="admin-box">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
                 <div>
-                  <h3 style="margin:0">Website Visitor Logs (<span id="visitorsListCount">0</span>)</h3>
-                  <small style="color:var(--muted)">Tracks visitor session, device, timezone, pages viewed & logged-in customer details.</small>
+                  <h3 style="margin:0"><span data-i18n="adm_vis_t">Website Visitor Logs</span> (<span id="visitorsListCount">0</span>)</h3>
+                  <small style="color:var(--muted)" data-i18n="adm_vis_s">Tracks visitor session, device, timezone, pages viewed & logged-in customer details.</small>
                 </div>
                 <input type="text" id="adminVisitorSearch" class="search-input" placeholder="Filter visitors..." style="min-width:180px">
               </div>
@@ -1078,38 +1073,43 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
             </div>
           </div>
 
-          <!-- Tab 4: Job Circular Manager -->
           <div id="adminTab-jobs" style="display:none">
             <div class="admin-box">
-              <h3 style="margin-top:0">Post New Job Circular</h3>
+              <h3 style="margin-top:0" data-i18n="adm_job_t">Post New Job Circular</h3>
               <form id="adminJobForm" class="form-grid">
                 <div class="field"><label>Title *</label><input name="title" required placeholder="e.g. Primary Assistant Teacher Circular"></div>
                 <div class="field"><label>Category *</label><select name="category"><option value="government">Government</option><option value="private">Private</option><option value="admission">Admission</option></select></div>
                 <div class="field"><label>Deadline / Tag</label><input name="deadline" placeholder="e.g. 30 Dec 2026"></div>
                 <div class="field"><label>Official Link (Optional)</label><input name="link" type="url" placeholder="https://..."></div>
                 <div class="field full"><label>Description *</label><textarea name="description" required placeholder="Requirements & details..."></textarea></div>
-                <div class="field full"><button type="submit" class="btn primary btn-sm">Publish Circular →</button></div>
+                <div class="field full"><button type="submit" class="btn primary btn-sm" data-i18n="adm_job_btn">Publish Circular →</button></div>
               </form>
             </div>
             <div id="adminJobsList" style="margin-top:16px"></div>
           </div>
 
-          <!-- Tab 5: Site Settings (Logo, Banner, Contact, Payment Setup) -->
           <div id="adminTab-settings" style="display:none">
             <div class="admin-box">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
                 <div>
-                  <h3 style="margin:0">Website Setup — Logo, Banner, Contact & Payments</h3>
-                  <small style="color:var(--muted)">Upload Logo & Banner to Cloudinary and edit your Business Name, Number, Email & Payment Numbers live.</small>
+                  <h3 style="margin:0" data-i18n="adm_set_t">Website Setup — Logo, Banner, Language & Contact Info</h3>
+                  <small style="color:var(--muted)" data-i18n="adm_set_s">Upload Logo & Banner to Cloudinary and edit your Business Name, Number, Email, Language & Payment Numbers live.</small>
                 </div>
                 <button type="button" class="btn outline btn-sm" onclick="resetSiteSettingsToDefault()">↺ Reset Default</button>
               </div>
 
               <form id="siteSettingsForm" class="form-grid">
-                <div class="settings-divider">1. Brand & Logo Setup</div>
+                <div class="settings-divider">1. Brand, Language & Logo Setup</div>
                 <div class="field"><label>Brand Name *</label><input id="setBrandName" required placeholder="DREAM IT"></div>
                 <div class="field"><label>Brand Subtitle</label><input id="setBrandSubtitle" placeholder="DIGITAL SERVICE CENTER"></div>
-                <div class="field full"><label>Topbar Tagline</label><input id="setTopbarText" placeholder="✦ Your Trusted Digital Service Partner · Live Cloud Edition"></div>
+                <div class="field">
+                  <label>Default Website Language</label>
+                  <select id="setDefaultLang">
+                    <option value="en">English (Default)</option>
+                    <option value="bn">বাংলা (Bangla)</option>
+                  </select>
+                </div>
+                <div class="field"><label>Topbar Tagline (Optional Custom)</label><input id="setTopbarText" placeholder="Leave default or write custom tagline"></div>
 
                 <div class="field full">
                   <label>Site Logo (Upload Image or Paste URL)</label>
@@ -1175,7 +1175,6 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
             </div>
           </div>
 
-          <!-- Tab 6: Super Admin -->
           <div id="adminTab-superadmin" style="display:none">
             <div class="admin-box">
               <h3 style="margin-top:0">Super Admin — Manage Staff Admins</h3>
@@ -1207,35 +1206,35 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="live-chat-header">
       <div>
         <b style="font-size:14px" id="chatHeaderBrand">DREAM IT Live Support</b>
-        <small style="display:block;font-size:11px;color:#a7f3d0">● Online · Instant Cloud Chat</small>
+        <small style="display:block;font-size:11px;color:#a7f3d0" data-i18n="chat_online">● Online · Instant Cloud Chat</small>
       </div>
       <button type="button" class="live-chat-close" onclick="toggleLiveChat(false)">✕</button>
     </div>
 
     <div id="liveChatStartPane" style="padding:18px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center">
-      <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.6">Start a live chat with our support team. Enter your name below to begin:</p>
+      <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.6" data-i18n="chat_intro">Start a live chat with our support team. Enter your name below to begin:</p>
       <form id="liveChatStartForm" style="display:grid;gap:10px">
-        <div class="field"><label>Your Name *</label><input id="chatGuestName" required placeholder="e.g. Rahim"></div>
-        <div class="field"><label>Phone / Email (Optional)</label><input id="chatGuestPhone" placeholder="01XXXXXXXXX"></div>
-        <button type="submit" class="btn primary">Start Live Chat →</button>
+        <div class="field"><label data-i18n="chat_name_lbl">Your Name *</label><input id="chatGuestName" required placeholder="e.g. Rahim"></div>
+        <div class="field"><label data-i18n="chat_phone_lbl">Phone / Email (Optional)</label><input id="chatGuestPhone" placeholder="01XXXXXXXXX"></div>
+        <button type="submit" class="btn primary" data-i18n="chat_start_btn">Start Live Chat →</button>
       </form>
     </div>
 
     <div id="liveChatRoomPane" style="display:none;flex-direction:column;flex:1;overflow:hidden">
       <div class="chat-messages" id="liveChatMessages"></div>
       <form id="liveChatSendForm" class="chat-input-bar">
-        <input id="liveChatInput" required placeholder="Write a message...">
-        <button type="submit" class="btn primary btn-sm">Send</button>
+        <input id="liveChatInput" required data-i18n-ph="chat_msg_ph" placeholder="Write a message...">
+        <button type="submit" class="btn primary btn-sm" data-i18n="chat_send_btn">Send</button>
       </form>
     </div>
   </div>
 
   <div class="float-row">
     <a class="float-wa-btn" id="floatingWaBtn" href="https://wa.me/8801954315686" target="_blank" rel="noopener" title="Chat on WhatsApp">
-      📲 <span>WhatsApp</span>
+      📲 <span data-i18n="flt_wa">WhatsApp</span>
     </a>
     <button type="button" class="float-chat-btn" onclick="toggleLiveChat()">
-      💬 <span>Live Chat</span>
+      💬 <span data-i18n="flt_chat">Live Chat</span>
     </button>
   </div>
 </div>
@@ -1250,28 +1249,28 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
         <p id="footerDescText">Your trusted partner for computer operation, creative design and online application assistance.</p>
       </div>
       <div>
-        <h4>Pages</h4>
-        <button type="button" class="footer-link-btn" onclick="openPage('home')">Home</button>
-        <button type="button" class="footer-link-btn" onclick="openPage('services')">All Services</button>
-        <button type="button" class="footer-link-btn" onclick="openPage('jobs')">Job Circular</button>
-        <button type="button" class="footer-link-btn" onclick="openPage('pricing')">Pricing</button>
+        <h4 data-i18n="ftr_pages">Pages</h4>
+        <button type="button" class="footer-link-btn" data-i18n="page_home_plain" onclick="openPage('home')">Home</button>
+        <button type="button" class="footer-link-btn" data-i18n="ftr_all_srv" onclick="openPage('services')">All Services</button>
+        <button type="button" class="footer-link-btn" data-i18n="page_jobs_plain" onclick="openPage('jobs')">Job Circular</button>
+        <button type="button" class="footer-link-btn" data-i18n="page_pricing_plain" onclick="openPage('pricing')">Pricing</button>
       </div>
       <div>
-        <h4>Utilities</h4>
-        <button type="button" class="footer-link-btn" onclick="openPage('tools')">CV & Document Maker</button>
-        <button type="button" class="footer-link-btn" onclick="openPage('order')">Place an Order</button>
-        <button type="button" class="footer-link-btn" onclick="openPage('track')">Profile & Orders</button>
+        <h4 data-i18n="ftr_utils">Utilities</h4>
+        <button type="button" class="footer-link-btn" data-i18n="ftr_cv_maker" onclick="openPage('tools')">CV & Document Maker</button>
+        <button type="button" class="footer-link-btn" data-i18n="ftr_place_ord" onclick="openPage('order')">Place an Order</button>
+        <button type="button" class="footer-link-btn" data-i18n="page_track_plain" onclick="openPage('track')">Profile & Orders</button>
       </div>
       <div>
-        <h4>Support</h4>
-        <button type="button" class="footer-link-btn" onclick="openPage('contact')">Contact Us</button>
-        <a id="footerWaLink" href="https://wa.me/8801954315686" target="_blank" rel="noopener">WhatsApp Support</a>
-        <button type="button" class="footer-link-btn" onclick="openPage('admin')">Admin Login</button>
+        <h4 data-i18n="ftr_support">Support</h4>
+        <button type="button" class="footer-link-btn" data-i18n="ftr_contact" onclick="openPage('contact')">Contact Us</button>
+        <a id="footerWaLink" href="https://wa.me/8801954315686" target="_blank" rel="noopener" data-i18n="ftr_wa">WhatsApp Support</a>
+        <button type="button" class="footer-link-btn" data-i18n="ftr_admin" onclick="openPage('admin')">Admin Login</button>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year"></span> <span id="footerBrandCopy">DREAM IT</span>. All rights reserved.</span>
-      <span>Powered by Firebase & Cloudinary · Live Chat & Payment Edition</span>
+      <span>© <span id="year"></span> <span id="footerBrandCopy">DREAM IT</span>. <span data-i18n="ftr_rights">All rights reserved.</span></span>
+      <span>Powered by Firebase & Cloudinary · Bangla / English Live Edition</span>
     </div>
   </div>
 </footer>
@@ -1307,24 +1306,354 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 $('#year').textContent = new Date().getFullYear();
 
+/* ==================== BILINGUAL TRANSLATION ENGINE (EN & BN) ==================== */
+const I18N = {
+  en: {
+    nav_account: '👤 Account',
+    nav_order_now: '📝 Order Now',
+    page_home: '🏠 Home',
+    page_services: '⚡ Services',
+    page_jobs: '📢 Job Circular',
+    page_tools: '🛠️ CV & Tools',
+    page_pricing: '💎 Pricing',
+    page_order: '📝 Order Form',
+    page_track: '👤 Profile & Orders',
+    page_contact: '📞 Contact',
+    page_admin: '⚙️ Admin',
+    page_home_plain: 'Home',
+    page_jobs_plain: 'Job Circular',
+    page_pricing_plain: 'Pricing',
+    page_track_plain: 'Profile & Orders',
+    back_home: '← Back to Home',
+    def_topbar: '✦ Your Trusted Digital Service Partner · Live Cloud Edition',
+    def_eyebrow: 'DIGITAL SERVICE CENTER',
+    def_hero_t1: 'Make Your Digital Work',
+    def_hero_t2: 'Simple & Smart.',
+    def_hero_desc: 'Computer Operator, Professional Graphics Design and Online Application services — connected to a live Cloud Database with real File Upload, Payment Verification, Live Chat and Admin Management.',
+    def_footer_desc: 'Your trusted partner for computer operation, creative design and online application assistance.',
+    hero_btn_order: 'Place an Order →',
+    hero_btn_services: 'Explore Services',
+    hero_btn_tools: 'Free Document Tools',
+    stat1_t: 'Live Cloud', stat1_s: 'Firebase + Cloudinary',
+    stat2_t: 'Live Chat', stat2_s: 'WhatsApp + Direct Chat',
+    stat3_t: 'Payments', stat3_s: 'bKash / Nagad / Rocket',
+    hero_card_title: 'Jump To Any Page',
+    hero_live_badge: '● ONLINE LIVE',
+    prev_srv_t: 'Services Page', prev_srv_s: 'Typing, PDF, Design',
+    prev_tool_t: 'CV & Tools Page', prev_tool_s: 'CV, Invoice, Receipt',
+    prev_ord_t: 'Order & Pay', prev_ord_s: 'Upload & Payment',
+    prev_prof_t: 'Customer Profile', prev_prof_s: 'Login, Track & Download',
+    hero_note: '✓ Live Chat Support · ✓ Payment Verification · ✓ Secure File Delivery',
+    trust1: '✓ Cloud Order Storage',
+    trust2: '💳 bKash / Nagad / Rocket Payment',
+    trust3: '💬 Real-time Live Chat',
+    trust4: '👤 Customer Profile System',
+    dir_kicker: 'ALL PAGES DIRECTORY',
+    dir_title: 'Select a Feature Page',
+    dir_sub: 'Click any button below to open its dedicated page:',
+    hub_srv_t: 'Services', hub_srv_s: 'Browse & filter all digital services',
+    hub_job_t: 'Job Circulars', hub_job_s: 'Live Govt, Private & Admission notices',
+    hub_tool_t: 'CV & Doc Tools', hub_tool_s: 'Create CV, Application, Receipt, Invoice',
+    hub_prc_t: 'Pricing', hub_prc_s: 'Packages & custom quotation info',
+    hub_ord_t: 'Place Order & Pay', hub_ord_s: 'Submit work, upload files & pay online',
+    hub_trk_t: 'Profile & Orders', hub_trk_s: 'Customer Login, Track, Pay & Download',
+    hub_cnt_t: 'Contact Us', hub_cnt_s: 'WhatsApp, Live Chat, Phone & Email',
+    hub_adm_t: 'Admin Panel', hub_adm_s: 'Orders, Chat, Visitors & Site Setup',
+    why_prefix: 'WHY',
+    why_title: 'Your work deserves care, accuracy and attention.',
+    why_desc: 'Submit your requirements and reference files from anywhere, pay securely via bKash/Nagad/Rocket, chat live with us, and download finished files directly from your profile.',
+    why_p1: 'Cloud order sync', why_p2: 'Verified payments', why_p3: 'Real-time live chat', why_p4: 'Customer profile',
+    how_kicker: 'SIMPLE PROCESS', how_title: 'How It Works', how_sub: 'Place your order in a few easy steps using our Order Form page.',
+    how_l1: 'Create your Customer Profile (or order quickly as a guest)',
+    how_l2: 'Upload reference photos, PDFs or documents safely',
+    how_l3: 'Check quotation and submit payment via bKash / Nagad / Rocket',
+    how_l4: 'Download your completed work once status is Completed',
+    how_btn: 'Start Your Order →',
+    bc_services: 'Home / Services', bc_jobs: 'Home / Job Circular', bc_tools: 'Home / CV & Tools',
+    bc_pricing: 'Home / Pricing', bc_order: 'Home / Order Form', bc_track: 'Home / Profile & Orders',
+    bc_contact: 'Home / Contact', bc_admin: 'Home / Admin Panel',
+    srv_banner_t: 'Our Digital Services', srv_banner_p: 'Filter by category below and click any card to go directly to the Order Form page.',
+    srv_tab_all: 'All Services', srv_tab_comp: 'Computer & Office', srv_tab_des: 'Graphics & Photo', srv_tab_onl: 'Online & Govt',
+    srv_search_ph: 'Search services...',
+    btn_order_srv: 'Order this service →',
+    sc1_t: 'Typing & Document', sc1_p: 'Bangla and English typing, CV, applications, reports, assignments and data entry.',
+    sc2_t: 'PDF & Document Tools', sc2_p: 'PDF conversion, merge, split, compress, page setup and document formatting.',
+    sc3_t: 'Photo Editing', sc3_p: 'Passport photo, background change, resize, retouch and image enhancement.',
+    sc4_t: 'Graphics Design', sc4_p: 'Logo, banner, poster, social media post, visiting card and brand identity.',
+    sc5_t: 'Microsoft Office', sc5_p: 'Word documents, Excel sheets, PowerPoint presentations and office reports.',
+    sc6_t: 'Online Application', sc6_p: 'Job application, admission forms and assistance with authorized online services.',
+    sc7_t: 'Job Circular Support', sc7_p: 'Browse job notices, eligibility details, deadlines and application support.', sc7_btn: 'Open Job Circulars →',
+    sc8_t: 'CV & Document Maker', sc8_p: 'Prepare a professional CV, application, receipt or invoice instantly online.', sc8_btn: 'Open Tools Page →',
+    sc9_t: 'Government Service Help', sc9_p: 'Guidance for birth registration, NID, passport, e-TIN and other official processes.', sc9_btn: 'Get assistance →',
+    job_banner_t: 'Career Corner & Job Circulars', job_banner_p: 'Live recruitment notices & application support for Government, Private and Admission portals.',
+    job_tab_all: 'All Categories', job_tab_gov: 'Government', job_tab_prv: 'Private', job_tab_adm: 'Admission',
+    job_search_ph: 'Search circulars...',
+    tool_banner_t: 'CV & Document Maker Studio', tool_banner_p: 'Select any tool button on the left to create, preview and print/save PDFs right inside your browser.',
+    tm_cv_t: 'CV Maker', tm_cv_s: 'Printable Resume Builder',
+    tm_app_t: 'Application Maker', tm_app_s: 'Formal Letter Draft',
+    tm_rec_t: 'Money Receipt', tm_rec_s: 'Quick Payment Slip',
+    tm_inv_t: 'Invoice Maker', tm_inv_s: 'Bill with Auto Total',
+    cv_h2: 'Quick CV Maker', app_h2: 'Formal Application Maker', rec_h2: 'Money Receipt Maker', inv_h2: 'Invoice Maker',
+    lbl_full_name: 'Full Name *', lbl_phone: 'Phone', lbl_mobile: 'Mobile Number *', lbl_email: 'Email *',
+    lbl_email_addr: 'Email Address', lbl_address: 'Address', lbl_addr_opt: 'Address (Optional)',
+    lbl_pass: 'Password *', lbl_date: 'Date',
+    lbl_cv_obj: 'Career Objective', lbl_cv_edu: 'Education', lbl_cv_skl: 'Skills & Experience',
+    lbl_app_to: 'Recipient Title *', lbl_app_org: 'Organization / Institution *', lbl_app_sub: 'Subject *',
+    lbl_app_body: 'Application Body *', lbl_app_from: 'Applicant Name & Info *',
+    lbl_rec_no: 'Receipt No.', lbl_rec_from: 'Received From *', lbl_amt_bdt: 'Amount (BDT) *',
+    lbl_pay_method: 'Payment Method', lbl_rec_for: 'Purpose / For *',
+    lbl_inv_no: 'Invoice No.', lbl_inv_to: 'Bill To (Customer) *', lbl_cust_phone: 'Customer Phone', lbl_inv_items: 'Items / Services',
+    btn_gen_cv: 'Generate CV Preview', btn_gen_app: 'Generate Application', btn_gen_rec: 'Generate Money Receipt', btn_gen_inv: 'Generate Invoice',
+    btn_print_pdf: '🖨️ Print / Save PDF',
+    prc_banner_t: 'Transparent Pricing & Packages', prc_banner_p: 'Final prices depend on document length, complexity, urgency and output format. Request a free quotation before paying.',
+    pr_quote: 'Custom Quote', pr_popular: 'POPULAR', btn_req_price: 'Request Price →',
+    pr1_t: 'Basic Work', pr1_p: 'For simple typing, formatting and PDF tasks.', pr1_l1: 'Bangla & English typing', pr1_l2: 'PDF merge / split / convert', pr1_l3: 'Standard delivery',
+    pr2_t: 'Creative Design', pr2_p: 'For custom graphics, posters and business branding.', pr2_l1: 'Logo, banner & social media post', pr2_l2: 'Reference-based custom design', pr2_l3: 'Revision support included',
+    pr3_t: 'Application Support', pr3_p: 'For job applications, admission and online forms.', pr3_l1: 'Information verification', pr3_l2: 'Photo & signature resize', pr3_l3: 'Applicant confirmation copy',
+    ord_banner_t: 'Place Your Order Online', ord_banner_p: 'Submit your work details, upload reference files, and optionally submit advance payment right here or later via Order Tracking.',
+    ord_side_t: "Let's work together.", ord_side_p: 'Share your requirements and upload any sample/photo/PDF. We will review your order and confirm the quotation.',
+    ord_user_tip: 'Tip: Sign in on the Profile & Orders page to automatically save all your orders in your Customer Profile!',
+    ord_form_t: 'Customer Order Form', ord_form_p: 'Fields marked * are required. Files up to 10MB each are uploaded securely.',
+    lbl_srv_cat: 'Service Category *', opt_select_srv: 'Select service', lbl_srv_det: 'Service Details *',
+    ph_srv_det: 'Describe your work, text, design idea, required format, etc.',
+    lbl_del_date: 'Preferred Delivery Date', lbl_ref_files: 'Upload Reference Files (Optional)', lbl_file_hint: 'Supports Images, PDF, DOC, ZIP (Max 10MB/file).',
+    ord_pay_chk: '💳 I want to submit advance payment now (bKash / Nagad / Rocket / Bank)',
+    lbl_amt_paid: 'Amount Paid (BDT)', lbl_sender_num: 'Sender Number', lbl_trx_id: 'Transaction ID (TrxID)', lbl_pay_shot: 'Payment Screenshot (Optional)',
+    ord_confirm_chk: 'I confirm that the information provided is correct and agree to be contacted.',
+    ord_submit_btn: 'Submit Live Order →',
+    trk_banner_t: 'Customer Profile, Orders & Payment', trk_banner_p: 'Track any order by ID, pay via bKash/Nagad/Rocket, or sign in to manage your Customer Profile and downloads.',
+    trk_card_t: 'Track & Pay by Order ID', trk_card_p: 'Enter your Order ID (e.g. DI-49201K7) to check status, submit payment or download finished files.',
+    trk_input_ph: 'Enter Order ID (e.g. DI-...)', trk_check_btn: 'Check', trk_empty: 'Order details & payment option will appear here.',
+    auth_t: 'Customer Login & Profile', auth_p: 'Sign in or create your customer profile to manage personal details, orders, payments and downloads.',
+    tab_login: 'Login', tab_signup: 'Create Account', tab_reset: 'Forgot Password',
+    btn_edit_prof: '✏️ Edit Profile', btn_sign_out: 'Sign Out', lbl_prof_photo: 'Profile Photo (Optional)',
+    btn_save_prof: '💾 Save Profile', btn_cancel: 'Cancel', my_ord_hist: 'My Order History', btn_refresh: '↻ Refresh',
+    cnt_heading_pre: 'Contact', cnt_banner_p: 'Have questions before placing an order? Reach out to us via WhatsApp, Live Chat, Phone or Email.',
+    cnt_info_t: 'Contact Information', cnt_lbl_phone: 'Phone / WhatsApp:', cnt_lbl_email: 'Email:', cnt_lbl_addr: 'Business / Address:', cnt_lbl_hrs: 'Service Hours:',
+    btn_wa_chat: 'Chat on WhatsApp ↗', btn_open_chat: '💬 Open Live Chat', cnt_pay_t: 'Payment & Quick Links',
+    adm_banner_t: 'Admin & Super Admin Panel', adm_banner_p: 'Manage Orders & Payments, Reply to Live Chat, View Visitors & Customers, Post Jobs, and Edit Logo/Banner/All Site Settings.',
+    adm_login_t: 'Admin Login', adm_login_p: 'Protected by Firebase Authentication & Firestore Security Rules.', lbl_adm_email: 'Admin Email *', adm_login_btn: 'Sign In to Admin →',
+    adm_denied_t: 'Access Denied', btn_refresh_ord: '↻ Refresh Orders', btn_logout: 'Logout',
+    st_tot_ord: 'Total Orders', st_pen_ord: 'Pending / Active', st_ver_pay: 'Verified Payments', st_vis_cnt: 'Website Visits Logged',
+    atab_orders: '📦 Orders & Payments', atab_chats: '💬 Live Chat', atab_visitors: '👥 Visitors & Customers',
+    atab_jobs: '📢 Job Circulars', atab_settings: '🎨 Site Settings', atab_super: '🛡️ Super Admin',
+    flt_all: 'All', flt_pen: 'Pending', flt_prg: 'In Progress', flt_cmp: 'Completed', flt_pay: '💳 Verify Payment',
+    adm_cust_t: 'Registered Customers', adm_cust_s: 'All customers who created an account on your website.',
+    adm_vis_t: 'Website Visitor Logs', adm_vis_s: 'Tracks visitor session, device, timezone, pages viewed & logged-in customer details.',
+    adm_job_t: 'Post New Job Circular', adm_job_btn: 'Publish Circular →',
+    adm_set_t: 'Website Setup — Logo, Banner, Language & Contact Info',
+    adm_set_s: 'Upload Logo & Banner to Cloudinary and edit your Business Name, Number, Email, Language & Payment Numbers live.',
+    chat_online: '● Online · Instant Cloud Chat', chat_intro: 'Start a live chat with our support team. Enter your name below to begin:',
+    chat_name_lbl: 'Your Name *', chat_phone_lbl: 'Phone / Email (Optional)', chat_start_btn: 'Start Live Chat →',
+    chat_msg_ph: 'Write a message...', chat_send_btn: 'Send', flt_wa: 'WhatsApp', flt_chat: 'Live Chat',
+    ftr_pages: 'Pages', ftr_all_srv: 'All Services', ftr_utils: 'Utilities', ftr_cv_maker: 'CV & Document Maker',
+    ftr_place_ord: 'Place an Order', ftr_support: 'Support', ftr_contact: 'Contact Us', ftr_wa: 'WhatsApp Support',
+    ftr_admin: 'Admin Login', ftr_rights: 'All rights reserved.',
+    pgr_prev: '← Previous:', pgr_next: 'Next:', pgr_start: '← Start', pgr_home: 'Back to Home 🏠', pgr_of: 'of', pgr_page: 'Page',
+    btn_pay_now: '💳 Pay Now / Submit TrxID', btn_apply_assist: 'Apply Assistance →'
+  },
+  bn: {
+    nav_account: '👤 অ্যাকাউন্ট',
+    nav_order_now: '📝 অর্ডার করুন',
+    page_home: '🏠 হোম',
+    page_services: '⚡ সার্ভিসসমূহ',
+    page_jobs: '📢 চাকরির বিজ্ঞপ্তি',
+    page_tools: '🛠️ সিভি ও টুলস',
+    page_pricing: '💎 মূল্য তালিকা',
+    page_order: '📝 অর্ডার ফর্ম',
+    page_track: '👤 প্রোফাইল ও অর্ডার',
+    page_contact: '📞 যোগাযোগ',
+    page_admin: '⚙️ অ্যাডমিন',
+    page_home_plain: 'হোম',
+    page_jobs_plain: 'চাকরির বিজ্ঞপ্তি',
+    page_pricing_plain: 'মূল্য তালিকা',
+    page_track_plain: 'প্রোফাইল ও অর্ডার',
+    back_home: '← হোমে ফিরে যান',
+    def_topbar: '✦ আপনার বিশ্বস্ত ডিজিটাল সার্ভিস পার্টনার · লাইভ ক্লাউড সংস্করণ',
+    def_eyebrow: 'ডিজিটাল সার্ভিস সেন্টার',
+    def_hero_t1: 'আপনার ডিজিটাল কাজ হোক',
+    def_hero_t2: 'সহজ ও স্মার্ট।',
+    def_hero_desc: 'কম্পিউটার অপারেটর, প্রফেশনাল গ্রাফিক্স ডিজাইন এবং অনলাইন আবেদন সেবা — সরাসরি ফাইল আপলোড, পেমেন্ট ভেরিফিকেশন, লাইভ চ্যাট ও অ্যাডমিন ম্যানেজমেন্ট সুবিধাসহ।',
+    def_footer_desc: 'কম্পিউটার অপারেশন, ক্রিয়েটিভ ডিজাইন এবং অনলাইন আবেদন সহায়তায় আপনার বিশ্বস্ত প্রতিষ্ঠান।',
+    hero_btn_order: 'অর্ডার করুন →',
+    hero_btn_services: 'সার্ভিসসমূহ দেখুন',
+    hero_btn_tools: 'ফ্রি ডকুমেন্ট টুলস',
+    stat1_t: 'লাইভ ক্লাউড', stat1_s: 'ফায়ারবেস + ক্লাউডিনারি',
+    stat2_t: 'লাইভ চ্যাট', stat2_s: 'হোয়াটসঅ্যাপ + ডাইরেক্ট চ্যাট',
+    stat3_t: 'পেমেন্ট সিস্টেম', stat3_s: 'বিকাশ / নগদ / রকেট',
+    hero_card_title: 'যেকোনো পেজে যান',
+    hero_live_badge: '● অনলাইন লাইভ',
+    prev_srv_t: 'সার্ভিস পেজ', prev_srv_s: 'টাইপিং, পিডিএফ, ডিজাইন',
+    prev_tool_t: 'সিভি ও টুলস', prev_tool_s: 'সিভি, ইনভয়েস, রসিদ',
+    prev_ord_t: 'অর্ডার ও পেমেন্ট', prev_ord_s: 'ফাইল আপলোড ও পেমেন্ট',
+    prev_prof_t: 'কাস্টমার প্রোফাইল', prev_prof_s: 'লগইন, ট্র্যাক ও ডাউনলোড',
+    hero_note: '✓ লাইভ চ্যাট সাপোর্ট · ✓ পেমেন্ট ভেরিফিকেশন · ✓ নিরাপদ ফাইল ডেলিভারি',
+    trust1: '✓ ক্লাউডে অর্ডার সংরক্ষণ',
+    trust2: '💳 বিকাশ / নগদ / রকেট পেমেন্ট',
+    trust3: '💬 রিয়েল-টাইম লাইভ চ্যাট',
+    trust4: '👤 কাস্টমার প্রোফাইল সিস্টেম',
+    dir_kicker: 'সকল পেজের ডিরেক্টরি',
+    dir_title: 'যেকোনো ফিচার পেজ বেছে নিন',
+    dir_sub: 'নির্দিষ্ট পেজ খুলতে নিচের যেকোনো বাটনে ক্লিক করুন:',
+    hub_srv_t: 'সার্ভিসসমূহ', hub_srv_s: 'সকল ডিজিটাল সার্ভিস দেখুন ও বাছাই করুন',
+    hub_job_t: 'চাকরির বিজ্ঞপ্তি', hub_job_s: 'সরকারি, বেসরকারি ও ভর্তি বিজ্ঞপ্তি',
+    hub_tool_t: 'সিভি ও ডকুমেন্ট টুলস', hub_tool_s: 'সিভি, আবেদনপত্র, রসিদ ও ইনভয়েস তৈরি করুন',
+    hub_prc_t: 'মূল্য তালিকা', hub_prc_s: 'প্যাকেজ ও কাস্টম কোটেশন তথ্য',
+    hub_ord_t: 'অর্ডার ও পেমেন্ট', hub_ord_s: 'কাজ জমা দিন, ফাইল আপলোড ও পেমেন্ট করুন',
+    hub_trk_t: 'প্রোফাইল ও অর্ডার', hub_trk_s: 'কাস্টমার লগইন, ট্র্যাক, পেমেন্ট ও ডাউনলোড',
+    hub_cnt_t: 'যোগাযোগ করুন', hub_cnt_s: 'হোয়াটসঅ্যাপ, লাইভ চ্যাট, ফোন ও ইমেইল',
+    hub_adm_t: 'অ্যাডমিন প্যানেল', hub_adm_s: 'অর্ডার, চ্যাট, ভিজিটর ও সাইট সেটিংস',
+    why_prefix: 'কেন',
+    why_title: 'আপনার কাজের জন্য প্রয়োজন সঠিক যত্ন ও নির্ভুলতা।',
+    why_desc: 'যেকোনো স্থান থেকে আপনার কাজের তথ্য ও ফাইল জমা দিন, বিকাশ/নগদ/রকেটে নিরাপদে পেমেন্ট করুন, লাইভ চ্যাট করুন এবং আপনার প্রোফাইল থেকেই প্রস্তুত ফাইল ডাউনলোড করুন।',
+    why_p1: 'ক্লাউড অর্ডার সিঙ্ক', why_p2: 'ভেরিফায়েড পেমেন্ট', why_p3: 'রিয়েল-টাইম লাইভ চ্যাট', why_p4: 'কাস্টমার প্রোফাইল',
+    how_kicker: 'সহজ প্রক্রিয়া', how_title: 'কীভাবে কাজ করে', how_sub: 'অর্ডার ফর্ম পেজ ব্যবহার করে কয়েকটি সহজ ধাপে আপনার অর্ডার দিন।',
+    how_l1: 'আপনার কাস্টমার প্রোফাইল তৈরি করুন (অথবা গেস্ট হিসেবে অর্ডার দিন)',
+    how_l2: 'নিরাপদে রেফারেন্স ছবি, পিডিএফ বা ডকুমেন্ট আপলোড করুন',
+    how_l3: 'কোটেশন দেখে বিকাশ / নগদ / রকেটের মাধ্যমে পেমেন্ট করুন',
+    how_l4: 'কাজ সম্পন্ন হলে আপনার প্রোফাইল থেকে ডাউনলোড করুন',
+    how_btn: 'আপনার অর্ডার শুরু করুন →',
+    bc_services: 'হোম / সার্ভিসসমূহ', bc_jobs: 'হোম / চাকরির বিজ্ঞপ্তি', bc_tools: 'হোম / সিভি ও টুলস',
+    bc_pricing: 'হোম / মূল্য তালিকা', bc_order: 'হোম / অর্ডার ফর্ম', bc_track: 'হোম / প্রোফাইল ও অর্ডার',
+    bc_contact: 'হোম / যোগাযোগ', bc_admin: 'হোম / অ্যাডমিন প্যানেল',
+    srv_banner_t: 'আমাদের ডিজিটাল সার্ভিসসমূহ', srv_banner_p: 'ক্যাটাগরি অনুযায়ী ফিল্টার করুন এবং অর্ডার করতে যেকোনো কার্ডে ক্লিক করুন।',
+    srv_tab_all: 'সকল সার্ভিস', srv_tab_comp: 'কম্পিউটার ও অফিস', srv_tab_des: 'গ্রাফিক্স ও ফটো', srv_tab_onl: 'অনলাইন ও সরকারি',
+    srv_search_ph: 'সার্ভিস খুঁজুন...',
+    btn_order_srv: 'এই সার্ভিস অর্ডার করুন →',
+    sc1_t: 'টাইপিং ও ডকুমেন্ট', sc1_p: 'বাংলা ও ইংরেজি টাইপিং, সিভি, আবেদনপত্র, রিপোর্ট, অ্যাসাইনমেন্ট ও ডাটা এন্ট্রি।',
+    sc2_t: 'পিডিএফ ও ডকুমেন্ট টুলস', sc2_p: 'পিডিএফ কনভার্সন, মার্জ, স্প্লিট, কমপ্রেস, পেজ সেটআপ ও ফরম্যাটিং।',
+    sc3_t: 'ফটো এডিটিং', sc3_p: 'পাসপোর্ট সাইজ ছবি, ব্যাকগ্রাউন্ড পরিবর্তন, রিসাইজ ও রিটাচিং।',
+    sc4_t: 'গ্রাফিক্স ডিজাইন', sc4_p: 'লোগো, ব্যানার, পোস্টার, সোশ্যাল মিডিয়া পোস্ট, ভিজিটিং কার্ড ও ব্র্যান্ডিং।',
+    sc5_t: 'মাইক্রোসফট অফিস', sc5_p: 'ওয়ার্ড ডকুমেন্ট, এক্সেল শিট, পাওয়ারপয়েন্ট প্রেজেন্টেশন ও অফিস রিপোর্ট।',
+    sc6_t: 'অনলাইন আবেদন', sc6_p: 'চাকরির আবেদন, ভর্তি ফরম পূরণ এবং অনুমোদিত অনলাইন সেবা সহায়তা।',
+    sc7_t: 'চাকরির বিজ্ঞপ্তি সহায়তা', sc7_p: 'চাকরির নোটিশ, যোগ্যতা, শেষ তারিখ ও আবেদন সংক্রান্ত সহায়তা।', sc7_btn: 'চাকরির বিজ্ঞপ্তি দেখুন →',
+    sc8_t: 'সিভি ও ডকুমেন্ট মেকার', sc8_p: 'মুহূর্তেই অনলাইনে প্রফেশনাল সিভি, আবেদনপত্র, রসিদ বা ইনভয়েস তৈরি করুন।', sc8_btn: 'টুলস পেজে যান →',
+    sc9_t: 'সরকারি সেবা সহায়তা', sc9_p: 'জন্ম নিবন্ধন, এনআইডি, পাসপোর্ট, ই-টিন ও অন্যান্য অফিসিয়াল প্রক্রিয়ায় সহায়তা।', sc9_btn: 'সহায়তা নিন →',
+    job_banner_t: 'ক্যারিয়ার কর্নার ও চাকরির বিজ্ঞপ্তি', job_banner_p: 'সরকারি, বেসরকারি ও ভর্তি পরীক্ষার লাইভ বিজ্ঞপ্তি ও আবেদন সহায়তা।',
+    job_tab_all: 'সকল ক্যাটাগরি', job_tab_gov: 'সরকারি', job_tab_prv: 'বেসরকারি', job_tab_adm: 'ভর্তি তথ্য',
+    job_search_ph: 'বিজ্ঞপ্তি খুঁজুন...',
+    tool_banner_t: 'সিভি ও ডকুমেন্ট মেকার স্টুডিও', tool_banner_p: 'বাম পাশ থেকে যেকোনো টুল বাছাই করে ব্রাউজারেই তৈরি, প্রিভিউ এবং প্রিন্ট/পিডিএফ সেভ করুন।',
+    tm_cv_t: 'সিভি মেকার', tm_cv_s: 'প্রিন্টযোগ্য বায়োডাটা',
+    tm_app_t: 'আবেদনপত্র মেকার', tm_app_s: 'অফিসিয়াল দরখাস্ত ড্রাফট',
+    tm_rec_t: 'মানি রসিদ', tm_rec_s: 'দ্রুত পেমেন্ট রসিদ',
+    tm_inv_t: 'ইনভয়েস মেকার', tm_inv_s: 'অটো টোটালসহ বিল',
+    cv_h2: 'দ্রুত সিভি তৈরি করুন', app_h2: 'আনুষ্ঠানিক আবেদনপত্র মেকার', rec_h2: 'মানি রসিদ মেকার', inv_h2: 'ইনভয়েস মেকার',
+    lbl_full_name: 'পূর্ণ নাম *', lbl_phone: 'ফোন নাম্বার', lbl_mobile: 'মোবাইল নাম্বার *', lbl_email: 'ইমেইল *',
+    lbl_email_addr: 'ইমেইল ঠিকানা', lbl_address: 'ঠিকানা', lbl_addr_opt: 'ঠিকানা (ঐচ্ছিক)',
+    lbl_pass: 'পাসওয়ার্ড *', lbl_date: 'তারিখ',
+    lbl_cv_obj: 'ক্যারিয়ার অবজেক্টিভ', lbl_cv_edu: 'শিক্ষাগত যোগ্যতা', lbl_cv_skl: 'দক্ষতা ও অভিজ্ঞতা',
+    lbl_app_to: 'প্রাপকের পদবি *', lbl_app_org: 'প্রতিষ্ঠানের নাম ও ঠিকানা *', lbl_app_sub: 'বিষয় *',
+    lbl_app_body: 'আবেদনের মূল অংশ *', lbl_app_from: 'আবেদনকারীর নাম ও তথ্য *',
+    lbl_rec_no: 'রসিদ নং', lbl_rec_from: 'প্রদানকারীর নাম *', lbl_amt_bdt: 'টাকার পরিমাণ (BDT) *',
+    lbl_pay_method: 'পেমেন্ট মাধ্যম', lbl_rec_for: 'বাবদ / উদ্দেশ্য *',
+    lbl_inv_no: 'ইনভয়েস নং', lbl_inv_to: 'কাস্টমারের নাম *', lbl_cust_phone: 'কাস্টমারের ফোন', lbl_inv_items: 'পণ্য / সার্ভিস তালিকা',
+    btn_gen_cv: 'সিভি প্রিভিউ দেখুন', btn_gen_app: 'আবেদনপত্র তৈরি করুন', btn_gen_rec: 'মানি রসিদ তৈরি করুন', btn_gen_inv: 'ইনভয়েস তৈরি করুন',
+    btn_print_pdf: '🖨️ প্রিন্ট / পিডিএফ সেভ করুন',
+    prc_banner_t: 'স্বচ্ছ মূল্য তালিকা ও প্যাকেজ', prc_banner_p: 'কাজের ধরন, পৃষ্ঠা সংখ্যা ও সময়ের ওপর ভিত্তি করে চূড়ান্ত মূল্য নির্ধারিত হয়। পেমেন্টের আগে ফ্রি কোটেশন নিন।',
+    pr_quote: 'কাস্টম কোটেশন', pr_popular: 'জনপ্রিয়', btn_req_price: 'মূল্য জানুন →',
+    pr1_t: 'বেসিক কাজ', pr1_p: 'সাধারণ টাইপিং, ফরম্যাটিং ও পিডিএফ কাজের জন্য।', pr1_l1: 'বাংলা ও ইংরেজি টাইপিং', pr1_l2: 'পিডিএফ মার্জ / স্প্লিট / কনভার্ট', pr1_l3: 'স্ট্যান্ডার্ড ডেলিভারি',
+    pr2_t: 'ক্রিয়েটিভ ডিজাইন', pr2_p: 'কাস্টম গ্রাফিক্স, পোস্টার ও বিজনেস ব্র্যান্ডিংয়ের জন্য।', pr2_l1: 'লোগো, ব্যানার ও সোশ্যাল মিডিয়া পোস্ট', pr2_l2: 'নমুনা অনুযায়ী কাস্টম ডিজাইন', pr2_l3: 'রিভিশন সাপোর্ট সুবিধা',
+    pr3_t: 'আবেদন সহায়তা', pr3_p: 'চাকরির আবেদন, ভর্তি ও অনলাইন ফরমের জন্য।', pr3_l1: 'তথ্য যাচাইকরণ', pr3_l2: 'ছবি ও স্বাক্ষর রিসাইজ', pr3_l3: 'আবেদন কনফার্মেশন কপি',
+    ord_banner_t: 'অনলাইনে অর্ডার দিন', ord_banner_p: 'আপনার কাজের বিবরণ ও ফাইল জমা দিন। চাইলে এখনই অথবা অর্ডার ট্র্যাকিং পেজ থেকে পেমেন্ট করতে পারবেন।',
+    ord_side_t: 'চলুন একসাথে কাজ করি।', ord_side_p: 'আপনার কাজের বিবরণ এবং যেকোনো স্যাম্পল/ছবি/পিডিএফ শেয়ার করুন। আমরা যাচাই করে কোটেশন জানাবো।',
+    ord_user_tip: 'টিপস: প্রোফাইল ও অর্ডার পেজে লগইন করলে আপনার সব অর্ডার অটোমেটিক আপনার প্রোফাইলে সেভ থাকবে!',
+    ord_form_t: 'কাস্টমার অর্ডার ফর্ম', ord_form_p: '* চিহ্নিত ঘরগুলো অবশ্যই পূরণ করুন। প্রতিটি ফাইল সর্বোচ্চ ১০ মেগাবাইট হতে পারবে।',
+    lbl_srv_cat: 'সার্ভিসের ধরন *', opt_select_srv: 'সার্ভিস বাছাই করুন', lbl_srv_det: 'কাজের বিস্তারিত বিবরণ *',
+    ph_srv_det: 'আপনার কাজের ধরন, লেখা, ডিজাইনের আইডিয়া ইত্যাদি বিস্তারিত লিখুন...',
+    lbl_del_date: 'সম্ভাব্য ডেলিভারির তারিখ', lbl_ref_files: 'রেফারেন্স ফাইল আপলোড (ঐচ্ছিক)', lbl_file_hint: 'ছবি, PDF, DOC, ZIP সাপোর্ট করে (সর্বোচ্চ ১০MB)।',
+    ord_pay_chk: '💳 আমি এখনই অগ্রিম পেমেন্ট জমা দিতে চাই (বিকাশ / নগদ / রকেট / ব্যাংক)',
+    lbl_amt_paid: 'প্রদত্ত টাকা (BDT)', lbl_sender_num: 'প্রেরকের নাম্বার', lbl_trx_id: 'ট্রানজেকশন আইডি (TrxID)', lbl_pay_shot: 'পেমেন্ট স্ক্রিনশট (ঐচ্ছিক)',
+    ord_confirm_chk: 'আমি নিশ্চিত করছি যে প্রদত্ত সকল তথ্য সঠিক এবং যোগাযোগের জন্য সম্মতি দিচ্ছি।',
+    ord_submit_btn: 'অর্ডার জমা দিন →',
+    trk_banner_t: 'কাস্টমার প্রোফাইল, অর্ডার ও পেমেন্ট', trk_banner_p: 'অর্ডার আইডি দিয়ে ট্র্যাক করুন, বিকাশ/নগদ/রকেটে পেমেন্ট করুন অথবা লগইন করে আপনার প্রোফাইল ও ডাউনলোড দেখুন।',
+    trk_card_t: 'অর্ডার আইডি দিয়ে ট্র্যাক ও পেমেন্ট', trk_card_p: 'অবস্থা জানতে, পেমেন্ট জমা দিতে বা প্রস্তুত ফাইল ডাউনলোড করতে আপনার Order ID (যেমন DI-49201K7) দিন।',
+    trk_input_ph: 'অর্ডার আইডি লিখুন (যেমন DI-...)', trk_check_btn: 'যাচাই করুন', trk_empty: 'অর্ডারের বিস্তারিত ও পেমেন্ট অপশন এখানে দেখাবে।',
+    auth_t: 'কাস্টমার লগইন ও প্রোফাইল', auth_p: 'আপনার ব্যক্তিগত তথ্য, অর্ডার, পেমেন্ট ও ডাউনলোড ম্যানেজ করতে লগইন বা নতুন অ্যাকাউন্ট তৈরি করুন।',
+    tab_login: 'লগইন', tab_signup: 'নতুন অ্যাকাউন্ট', tab_reset: 'পাসওয়ার্ড ভুলে গেছেন',
+    btn_edit_prof: '✏️ প্রোফাইল এডিট', btn_sign_out: 'লগ আউট', lbl_prof_photo: 'প্রোফাইল ছবি (ঐচ্ছিক)',
+    btn_save_prof: '💾 প্রোফাইল সেভ করুন', btn_cancel: 'বাতিল', my_ord_hist: 'আমার অর্ডারের তালিকা', btn_refresh: '↻ রিফ্রেশ',
+    cnt_heading_pre: 'যোগাযোগ -', cnt_banner_p: 'অর্ডার করার আগে কোনো প্রশ্ন থাকলে হোয়াটসঅ্যাপ, লাইভ চ্যাট, ফোন বা ইমেইলে যোগাযোগ করুন।',
+    cnt_info_t: 'যোগাযোগের তথ্য', cnt_lbl_phone: 'ফোন / হোয়াটসঅ্যাপ:', cnt_lbl_email: 'ইমেইল:', cnt_lbl_addr: 'ব্যবসা / ঠিকানা:', cnt_lbl_hrs: 'সার্ভিস সময়:',
+    btn_wa_chat: 'হোয়াটসঅ্যাপে চ্যাট করুন ↗', btn_open_chat: '💬 লাইভ চ্যাট খুলুন', cnt_pay_t: 'পেমেন্ট নাম্বার ও দ্রুত লিংক',
+    adm_banner_t: 'অ্যাডমিন ও সুপার অ্যাডমিন প্যানেল', adm_banner_p: 'অর্ডার ও পেমেন্ট পরিচালনা, লাইভ চ্যাটের উত্তর, ভিজিটর ও কাস্টমার তালিকা এবং লোগো/ব্যানার/সাইট সেটিংস পরিবর্তন করুন।',
+    adm_login_t: 'অ্যাডমিন লগইন', adm_login_p: 'ফায়ারবেস অথেনটিকেশন ও ফায়ারস্টোর সিকিউরিটি দ্বারা সুরক্ষিত।', lbl_adm_email: 'অ্যাডমিন ইমেইল *', adm_login_btn: 'অ্যাডমিনে প্রবেশ করুন →',
+    adm_denied_t: 'প্রবেশাধিকার নেই', btn_refresh_ord: '↻ অর্ডার রিফ্রেশ', btn_logout: 'লগআউট',
+    st_tot_ord: 'মোট অর্ডার', st_pen_ord: 'চলমান অর্ডার', st_ver_pay: 'ভেরিফায়েড পেমেন্ট', st_vis_cnt: 'মোট ভিজিটর লগ',
+    atab_orders: '📦 অর্ডার ও পেমেন্ট', atab_chats: '💬 লাইভ চ্যাট', atab_visitors: '👥 ভিজিটর ও কাস্টমার',
+    atab_jobs: '📢 চাকরির বিজ্ঞপ্তি', atab_settings: '🎨 সাইট সেটিংস', atab_super: '🛡️ সুপার অ্যাডমিন',
+    flt_all: 'সবগুলো', flt_pen: 'পেন্ডিং', flt_prg: 'চলমান', flt_cmp: 'সম্পন্ন', flt_pay: '💳 পেমেন্ট যাচাই',
+    adm_cust_t: 'রেজিস্টার্ড কাস্টমার', adm_cust_s: 'যারা আপনার ওয়েবসাইটে অ্যাকাউন্ট তৈরি করেছেন।',
+    adm_vis_t: 'ওয়েবসাইট ভিজিটর লগ', adm_vis_s: 'ভিজিটরের ডিভাইস, টাইমজোন, কোন কোন পেজ দেখেছে এবং লগইন তথ্য।',
+    adm_job_t: 'নতুন চাকরির বিজ্ঞপ্তি প্রকাশ করুন', adm_job_btn: 'বিজ্ঞপ্তি প্রকাশ করুন →',
+    adm_set_t: 'ওয়েবসাইট সেটআপ — লোগো, ব্যানার, ভাষা ও যোগাযোগ তথ্য',
+    adm_set_s: 'লোগো ও ব্যানার আপলোড করুন এবং প্রতিষ্ঠানের নাম, মোবাইল নাম্বার, ইমেইল, ভাষা ও পেমেন্ট নাম্বার পরিবর্তন করুন।',
+    chat_online: '● অনলাইন · তাৎক্ষণিক লাইভ চ্যাট', chat_intro: 'আমাদের সাপোর্ট টিমের সাথে সরাসরি কথা বলুন। শুরু করতে আপনার নাম লিখুন:',
+    chat_name_lbl: 'আপনার নাম *', chat_phone_lbl: 'ফোন / ইমেইল (ঐচ্ছিক)', chat_start_btn: 'লাইভ চ্যাট শুরু করুন →',
+    chat_msg_ph: 'মেসেজ লিখুন...', chat_send_btn: 'পাঠান', flt_wa: 'হোয়াটসঅ্যাপ', flt_chat: 'লাইভ চ্যাট',
+    ftr_pages: 'পেজসমূহ', ftr_all_srv: 'সকল সার্ভিস', ftr_utils: 'টুলস ও সুবিধা', ftr_cv_maker: 'সিভি ও ডকুমেন্ট মেকার',
+    ftr_place_ord: 'অর্ডার করুন', ftr_support: 'সাপোর্ট', ftr_contact: 'যোগাযোগ করুন', ftr_wa: 'হোয়াটসঅ্যাপ সাপোর্ট',
+    ftr_admin: 'অ্যাডমিন লগইন', ftr_rights: 'সর্বস্বত্ব সংরক্ষিত।',
+    pgr_prev: '← আগের পেজ:', pgr_next: 'পরের পেজ:', pgr_start: '← শুরু', pgr_home: 'হোমে ফিরে যান 🏠', pgr_of: 'এর মধ্যে', pgr_page: 'পেজ',
+    btn_pay_now: '💳 এখনই পেমেন্ট করুন / TrxID দিন', btn_apply_assist: 'আবেদন সহায়তা নিন →'
+  }
+};
+
+let currentLang = localStorage.getItem('dreamit_lang') || 'en';
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+}
+
+function applyLanguage(lang, saveUserChoice = true) {
+  currentLang = lang === 'bn' ? 'bn' : 'en';
+  document.documentElement.setAttribute('lang', currentLang);
+  if (saveUserChoice) localStorage.setItem('dreamit_lang', currentLang);
+
+  $('#langToggle').textContent = currentLang === 'bn' ? '🌐 EN' : '🌐 বাংলা';
+
+  $$('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+  });
+  $$('[data-i18n-ph]').forEach(el => {
+    const key = el.getAttribute('data-i18n-ph');
+    if (I18N[currentLang][key]) el.placeholder = I18N[currentLang][key];
+  });
+
+  // Update dynamic auth button if logged out
+  if (!auth.currentUser) {
+    $('#headerAuthBtn').textContent = t('nav_account');
+  }
+
+  // Re-render language-sensitive dynamic areas
+  applySiteSettings(currentSiteSettings);
+  renderJobsGrid();
+  updatePagePager(getCurrentActivePage());
+  switchCustomerAuth(custAuthMode);
+}
+
+$('#langToggle').addEventListener('click', () => {
+  applyLanguage(currentLang === 'en' ? 'bn' : 'en', true);
+});
+
 /* ==================== DEFAULT & LIVE SITE SETTINGS ==================== */
 const DEFAULT_SITE_SETTINGS = {
   brandName: 'DREAM IT',
   brandSubtitle: 'DIGITAL SERVICE CENTER',
-  topbarText: '✦ Your Trusted Digital Service Partner · Live Cloud Edition',
+  defaultLang: 'en',
+  topbarText: '',
   logoUrl: '',
   bannerUrl: '',
   bannerStyle: 'promo',
-  heroEyebrow: 'DIGITAL SERVICE CENTER',
-  heroTitle: 'Make Your Digital Work',
-  heroHighlight: 'Simple & Smart.',
-  heroDesc: 'Computer Operator, Professional Graphics Design and Online Application services — connected to a live Cloud Database with real File Upload, Payment Verification, Live Chat and Admin Management.',
+  heroEyebrow: '',
+  heroTitle: '',
+  heroHighlight: '',
+  heroDesc: '',
   phone: '+880 1954-315686',
   whatsapp: '8801954315686',
   email: 'dreamit.service@gmail.com',
   address: 'Computer Operator, Graphics Designer & Online Application Center',
   hours: 'Online Orders 24/7',
-  footerDesc: 'Your trusted partner for computer operation, creative design and online application assistance.',
+  footerDesc: '',
   bkash: '01954-315686 (Personal)',
   nagad: '01954-315686 (Personal)',
   rocket: '',
@@ -1360,7 +1689,7 @@ function applySiteSettings(raw = {}) {
 
   document.title = `${s.brandName} | ${s.brandSubtitle || 'Digital Service Center'}`;
 
-  $('#topTagline').textContent = s.topbarText;
+  $('#topTagline').textContent = s.topbarText || t('def_topbar');
   const telDigits = (s.phone || '').replace(/[^0-9+]/g, '');
   $('#topPhoneLink').href = 'tel:' + telDigits;
   $('#topPhoneLink').textContent = s.phone;
@@ -1373,10 +1702,10 @@ function applySiteSettings(raw = {}) {
   $('#footerBrandName').textContent = s.brandName;
   $('#footerBrandSub').textContent = s.brandSubtitle;
   $('#footerBrandCopy').textContent = s.brandName;
-  $('#footerDescText').textContent = s.footerDesc;
+  $('#footerDescText').textContent = s.footerDesc || t('def_footer_desc');
   $('#whyBrandName').textContent = s.brandName;
   $('#contactBrandHeading').textContent = s.brandName;
-  $('#chatHeaderBrand').textContent = `${s.brandName} Live Support`;
+  $('#chatHeaderBrand').textContent = `${s.brandName} ${currentLang === 'bn' ? 'লাইভ সাপোর্ট' : 'Live Support'}`;
 
   if ($('#siteFavicon')) $('#siteFavicon').href = s.logoUrl ? s.logoUrl.trim() : '';
 
@@ -1398,10 +1727,10 @@ function applySiteSettings(raw = {}) {
     promoImg.src = '';
   }
 
-  $('#heroEyebrowText').textContent = s.heroEyebrow;
-  $('#heroTitleMain').textContent = s.heroTitle;
-  $('#heroTitleHighlight').textContent = s.heroHighlight;
-  $('#heroDescText').textContent = s.heroDesc;
+  $('#heroEyebrowText').textContent = s.heroEyebrow || t('def_eyebrow');
+  $('#heroTitleMain').textContent = s.heroTitle || t('def_hero_t1');
+  $('#heroTitleHighlight').textContent = s.heroHighlight || t('def_hero_t2');
+  $('#heroDescText').textContent = s.heroDesc || t('def_hero_desc');
 
   const waClean = (s.whatsapp || s.phone || '').replace(/[^0-9]/g, '');
   const waFinal = waClean.startsWith('0') ? '88' + waClean : waClean;
@@ -1420,13 +1749,14 @@ function applySiteSettings(raw = {}) {
 
   const guideHtml = buildPaymentGuideHtml(s);
   $('#orderPayGuide').innerHTML = guideHtml;
-  $('#contactPayInfo').innerHTML = `<b>Payment Numbers:</b><br>${guideHtml}`;
-  $('#orderPaymentNumbersSidebar').innerHTML = `💳 &nbsp; <b>Payment:</b><br><span style="font-size:12px;color:#dbeafe">${guideHtml}</span>`;
+  $('#contactPayInfo').innerHTML = `<b>${currentLang === 'bn' ? 'পেমেন্ট নাম্বারসমূহ:' : 'Payment Numbers:'}</b><br>${guideHtml}`;
+  $('#orderPaymentNumbersSidebar').innerHTML = `💳 &nbsp; <b>${currentLang === 'bn' ? 'পেমেন্ট:' : 'Payment:'}</b><br><span style="font-size:12px;color:#dbeafe">${guideHtml}</span>`;
 }
 
 function populateSettingsForm(s) {
   $('#setBrandName').value = s.brandName || '';
   $('#setBrandSubtitle').value = s.brandSubtitle || '';
+  $('#setDefaultLang').value = s.defaultLang || 'en';
   $('#setTopbarText').value = s.topbarText || '';
   $('#setLogoUrl').value = s.logoUrl || '';
   $('#setBannerUrl').value = s.bannerUrl || '';
@@ -1483,6 +1813,9 @@ async function loadSiteSettings() {
     const snap = await getDoc(doc(db, 'settings', 'site'));
     if (snap.exists()) {
       const liveData = snap.data();
+      if (!localStorage.getItem('dreamit_lang') && liveData.defaultLang) {
+        applyLanguage(liveData.defaultLang, false);
+      }
       applySiteSettings(liveData);
       populateSettingsForm({ ...DEFAULT_SITE_SETTINGS, ...liveData });
       try { localStorage.setItem('dreamit_site_settings', JSON.stringify(liveData)); } catch {}
@@ -1525,7 +1858,7 @@ async function trackVisitorPage(pageId) {
       browser: detectBrowserName(),
       screen: `${window.screen.width}x${window.screen.height}`,
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
-      language: navigator.language || '',
+      language: currentLang.toUpperCase(),
       referrer: document.referrer || 'Direct',
       pagesViewed: arrayUnion(pageId),
       lastPage: pageId,
@@ -1562,16 +1895,38 @@ $$('[data-accent-btn]').forEach(btn => btn.addEventListener('click', () => apply
 
 /* ==================== MULTI-PAGE ROUTER ==================== */
 const PAGES = [
-  { id: 'home', label: 'Home' },
-  { id: 'services', label: 'Services' },
-  { id: 'jobs', label: 'Job Circular' },
-  { id: 'tools', label: 'CV & Tools' },
-  { id: 'pricing', label: 'Pricing' },
-  { id: 'order', label: 'Order Form' },
-  { id: 'track', label: 'Profile & Orders' },
-  { id: 'contact', label: 'Contact' },
-  { id: 'admin', label: 'Admin' }
+  { id: 'home', key: 'page_home_plain' },
+  { id: 'services', key: 'page_services' },
+  { id: 'jobs', key: 'page_jobs_plain' },
+  { id: 'tools', key: 'page_tools' },
+  { id: 'pricing', key: 'page_pricing_plain' },
+  { id: 'order', key: 'page_order' },
+  { id: 'track', key: 'page_track_plain' },
+  { id: 'contact', key: 'page_contact' },
+  { id: 'admin', key: 'page_admin' }
 ];
+
+function getCurrentActivePage() {
+  const activeEl = $('.page-view.active');
+  return activeEl ? activeEl.id.replace('page-', '') : 'home';
+}
+
+function updatePagePager(pageId) {
+  const idx = PAGES.findIndex(p => p.id === pageId);
+  if (idx < 0) return;
+  const prev = idx > 0 ? PAGES[idx - 1] : null;
+  const next = idx < PAGES.length - 1 ? PAGES[idx + 1] : null;
+  const stripEmoji = s => s.replace(/^[^\w\u0980-\u09FF]+/, '').trim();
+  const prevLbl = prev ? stripEmoji(t(prev.key)) : '';
+  const nextLbl = next ? stripEmoji(t(next.key)) : '';
+  const curLbl = stripEmoji(t(PAGES[idx].key));
+
+  $('#pagePager').innerHTML = `
+    <div>${prev ? `<button type="button" class="btn outline btn-sm" onclick="openPage('${prev.id}')">${t('pgr_prev')} ${prevLbl}</button>` : `<button type="button" class="btn outline btn-sm" disabled style="opacity:.45">${t('pgr_start')}</button>`}</div>
+    <div class="pager-info">${t('pgr_page')} ${idx + 1} ${t('pgr_of')} ${PAGES.length} · ${curLbl}</div>
+    <div>${next ? `<button type="button" class="btn primary btn-sm" onclick="openPage('${next.id}')">${t('pgr_next')} ${nextLbl} →</button>` : `<button type="button" class="btn primary btn-sm" onclick="openPage('home')">${t('pgr_home')}</button>`}</div>
+  `;
+}
 
 function openPage(pageId, shouldScroll = true) {
   if (!PAGES.some(p => p.id === pageId)) pageId = 'home';
@@ -1585,15 +1940,7 @@ function openPage(pageId, shouldScroll = true) {
     if (active) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   });
 
-  const idx = PAGES.findIndex(p => p.id === pageId);
-  const prev = idx > 0 ? PAGES[idx - 1] : null;
-  const next = idx < PAGES.length - 1 ? PAGES[idx + 1] : null;
-  $('#pagePager').innerHTML = `
-    <div>${prev ? `<button type="button" class="btn outline btn-sm" onclick="openPage('${prev.id}')">← Previous: ${prev.label}</button>` : `<button type="button" class="btn outline btn-sm" disabled style="opacity:.45">← Start</button>`}</div>
-    <div class="pager-info">Page ${idx + 1} of ${PAGES.length} · ${PAGES[idx].label}</div>
-    <div>${next ? `<button type="button" class="btn primary btn-sm" onclick="openPage('${next.id}')">Next: ${next.label} →</button>` : `<button type="button" class="btn primary btn-sm" onclick="openPage('home')">Back to Home 🏠</button>`}</div>
-  `;
-
+  updatePagePager(pageId);
   if (pageId === 'jobs') loadPublicJobs();
   trackVisitorPage(pageId);
   try { history.replaceState(null, '', '#' + pageId); } catch {}
@@ -1602,6 +1949,7 @@ function openPage(pageId, shouldScroll = true) {
 
 $$('#pageBar .page-btn').forEach(btn => btn.addEventListener('click', () => openPage(btn.dataset.page)));
 window.addEventListener('DOMContentLoaded', () => {
+  applyLanguage(currentLang, false);
   loadSiteSettings();
   const h = location.hash.replace('#', '').toLowerCase();
   openPage(PAGES.some(p => p.id === h) ? h : 'home', false);
@@ -1672,7 +2020,7 @@ function orderService(serviceName) {
 }
 function applyJob(name) {
   $('#serviceSelect').value = 'Online Application';
-  $('#orderForm').elements.details.value = 'I need assistance with: ' + name;
+  $('#orderForm').elements.details.value = (currentLang === 'bn' ? 'আবেদন সহায়তা প্রয়োজন: ' : 'I need assistance with: ') + name;
   openPage('order');
 }
 
@@ -1692,29 +2040,38 @@ $$('#serviceTabs .tab-btn').forEach(btn => btn.addEventListener('click', () => {
 }));
 $('#serviceSearch').addEventListener('input', filterServices);
 
-const DEFAULT_JOBS = [
-  { id: 'def1', category: 'government', title: 'Government Job Application Support', description: 'Get assistance preparing information, photo resize (300x300 / 300x80) and documents for eligible government applications.', deadline: 'Official notice required', link: '' },
-  { id: 'def2', category: 'private', title: 'Private Company Recruitment', description: 'Professional CV preparation, cover letter drafting and online job portal application support.', deadline: 'CV + Cover Letter', link: '' },
-  { id: 'def3', category: 'admission', title: 'University & College Admission', description: 'Online admission form fill-up, document scanning, PDF formatting and admit card download support.', deadline: 'Admission support', link: '' }
-];
+function getDefaultJobs() {
+  if (currentLang === 'bn') {
+    return [
+      { id: 'def1', category: 'government', title: 'সরকারি চাকরির আবেদন সহায়তা', description: 'যোগ্য প্রার্থীদের তথ্য প্রস্তুতি, ছবি রিসাইজ (300x300 / 300x80) এবং অনলাইন ফরম পূরণ সহায়তা।', deadline: 'অফিসিয়াল বিজ্ঞপ্তি অনুযায়ী', link: '' },
+      { id: 'def2', category: 'private', title: 'বেসরকারি চাকরির নিয়োগ ও সিভি', description: 'প্রফেশনাল সিভি তৈরি, কভার লেটার ড্রাফট এবং অনলাইন জব পোর্টালে আবেদন সহায়তা।', deadline: 'সিভি + কভার লেটার', link: '' },
+      { id: 'def3', category: 'admission', title: 'বিশ্ববিদ্যালয় ও কলেজ ভর্তি আবেদন', description: 'অনলাইন ভর্তি ফরম পূরণ, ডকুমেন্ট স্ক্যান, পিডিএফ ও অ্যাডমিট কার্ড ডাউনলোড সহায়তা।', deadline: 'ভর্তি সহায়তা', link: '' }
+    ];
+  }
+  return [
+    { id: 'def1', category: 'government', title: 'Government Job Application Support', description: 'Get assistance preparing information, photo resize (300x300 / 300x80) and documents for eligible government applications.', deadline: 'Official notice required', link: '' },
+    { id: 'def2', category: 'private', title: 'Private Company Recruitment', description: 'Professional CV preparation, cover letter drafting and online job portal application support.', deadline: 'CV + Cover Letter', link: '' },
+    { id: 'def3', category: 'admission', title: 'University & College Admission', description: 'Online admission form fill-up, document scanning, PDF formatting and admit card download support.', deadline: 'Admission support', link: '' }
+  ];
+}
 
-let cachedJobs = [...DEFAULT_JOBS];
+let liveJobsCache = [];
 let activeJobCat = 'all';
 
 async function loadPublicJobs() {
   try {
     const snap = await getDocs(collection(db, 'jobs'));
-    const liveJobs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    cachedJobs = liveJobs.length ? [...liveJobs, ...DEFAULT_JOBS] : [...DEFAULT_JOBS];
+    liveJobsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
   } catch {
-    cachedJobs = [...DEFAULT_JOBS];
+    liveJobsCache = [];
   }
   renderJobsGrid();
 }
 
 function renderJobsGrid() {
+  const combined = [...liveJobsCache, ...getDefaultJobs()];
   const q = $('#jobSearch').value.toLowerCase();
-  const list = cachedJobs.filter(j =>
+  const list = combined.filter(j =>
     (activeJobCat === 'all' || (j.category || '').toLowerCase() === activeJobCat) &&
     ((j.title || '') + ' ' + (j.description || '')).toLowerCase().includes(q)
   );
@@ -1728,12 +2085,12 @@ function renderJobsGrid() {
       <div>
         <div class="job-meta">
           <span>${escapeHtml(j.deadline || 'Verify deadline')}</span>
-          ${j.link ? `<a href="${escapeHtml(j.link)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">Official Notice ↗</a>` : '<span>Online Support</span>'}
+          ${j.link ? `<a href="${escapeHtml(j.link)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">Official Notice ↗</a>` : `<span>${currentLang === 'bn' ? 'অনলাইন সহায়তা' : 'Online Support'}</span>`}
         </div>
-        <button type="button" class="btn outline" style="width:100%" onclick="applyJob('${escapeHtml(j.title).replace(/'/g, "\\'")}')">Apply Assistance →</button>
+        <button type="button" class="btn outline" style="width:100%" onclick="applyJob('${escapeHtml(j.title).replace(/'/g, "\\'")}')">${t('btn_apply_assist')}</button>
       </div>
     </div>
-  `).join('') : '<p style="color:var(--muted);font-size:13px">No matching circulars found.</p>';
+  `).join('') : `<p style="color:var(--muted);font-size:13px">${currentLang === 'bn' ? 'কোনো বিজ্ঞপ্তি পাওয়া যায়নি।' : 'No matching circulars found.'}</p>`;
 }
 
 $$('#jobTabs .tab-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -1743,7 +2100,6 @@ $$('#jobTabs .tab-btn').forEach(btn => btn.addEventListener('click', () => {
   renderJobsGrid();
 }));
 $('#jobSearch').addEventListener('input', renderJobsGrid);
-renderJobsGrid();
 
 /* ==================== DOCUMENT TOOLS WORKSPACE ==================== */
 $$('.tool-item').forEach(item => item.addEventListener('click', () => {
@@ -1818,7 +2174,7 @@ $('#orderForm').addEventListener('submit', async e => {
   $('#orderError').style.display = 'none';
 
   btn.disabled = true;
-  btn.textContent = 'Submitting...';
+  btn.textContent = currentLang === 'bn' ? 'জমা হচ্ছে...' : 'Submitting...';
 
   try {
     const files = [...($('#orderFiles').files || [])];
@@ -1838,18 +2194,18 @@ $('#orderForm').addEventListener('submit', async e => {
       payTrxId = $('#ordPayTrx').value.trim();
       payAmount = $('#ordPayAmount').value.trim();
       if (!paySender || !payTrxId || !payAmount) {
-        throw new Error('Please fill in Amount, Sender Number and TrxID for payment.');
+        throw new Error(currentLang === 'bn' ? 'পেমেন্টের জন্য টাকার পরিমাণ, প্রেরকের নাম্বার এবং TrxID দিন।' : 'Please fill in Amount, Sender Number and TrxID for payment.');
       }
       const shotFile = $('#ordPayShot').files?.[0];
       if (shotFile) {
-        btn.textContent = 'Uploading payment screenshot...';
+        btn.textContent = 'Uploading screenshot...';
         const shotRes = await uploadToCloudinary(shotFile);
         payShotUrl = shotRes.url;
       }
       payStatus = 'Pending Verification';
     }
 
-    btn.textContent = 'Saving order...';
+    btn.textContent = currentLang === 'bn' ? 'সেভ হচ্ছে...' : 'Saving order...';
     const formData = Object.fromEntries(new FormData(f).entries());
     const orderId = generateOrderId();
     const user = auth.currentUser;
@@ -1884,11 +2240,11 @@ $('#orderForm').addEventListener('submit', async e => {
 
     $('#orderSuccess').style.display = 'block';
     $('#orderSuccess').innerHTML = `
-      <strong>Order placed successfully! 🎉</strong><br>
-      Your Order ID: <b style="font-size:15px">${escapeHtml(orderId)}</b> (Save this ID to track & pay)<br>
+      <strong>${currentLang === 'bn' ? 'অর্ডার সফলভাবে সম্পন্ন হয়েছে! 🎉' : 'Order placed successfully! 🎉'}</strong><br>
+      ${currentLang === 'bn' ? 'আপনার অর্ডার আইডি:' : 'Your Order ID:'} <b style="font-size:15px">${escapeHtml(orderId)}</b><br>
       ${uploadedFiles.length ? `Uploaded ${uploadedFiles.length} reference file(s).<br>` : ''}
       ${payStatus === 'Pending Verification' ? `Payment TrxID (${escapeHtml(payTrxId)}) submitted for verification.<br>` : ''}
-      <button type="button" class="btn primary btn-sm" style="margin-top:8px" onclick="trackThisOrder('${escapeHtml(orderId)}')">Track / Pay Order →</button>
+      <button type="button" class="btn primary btn-sm" style="margin-top:8px" onclick="trackThisOrder('${escapeHtml(orderId)}')">${currentLang === 'bn' ? 'অর্ডার ট্র্যাক / পেমেন্ট করুন →' : 'Track / Pay Order →'}</button>
     `;
     f.reset();
     $('#orderPaymentFields').style.display = 'none';
@@ -1901,7 +2257,7 @@ $('#orderForm').addEventListener('submit', async e => {
     $('#orderError').textContent = 'Error: ' + (err.message || 'Could not submit order.');
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Submit Live Order →';
+    btn.textContent = t('ord_submit_btn');
   }
 });
 
@@ -1929,16 +2285,16 @@ function renderOrderCardForCustomer(o, prefix = 'trk') {
 
       ${canPay ? `
         <div style="margin-top:10px">
-          <button type="button" class="btn primary btn-sm" onclick="toggleOrderPayBox('${prefix}-${safeId}')">💳 Pay Now / Submit TrxID</button>
+          <button type="button" class="btn primary btn-sm" onclick="toggleOrderPayBox('${prefix}-${safeId}')">${t('btn_pay_now')}</button>
           <div id="paybox-${prefix}-${safeId}" class="pay-inline-box" style="display:none">
             <div class="payment-guide-box">${buildPaymentGuideHtml(currentSiteSettings)}</div>
             <div class="form-grid">
-              <div class="field"><label>Method</label><select id="pm-${prefix}-${safeId}"><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option><option value="Bank Transfer">Bank Transfer</option></select></div>
-              <div class="field"><label>Amount (BDT) *</label><input id="pa-${prefix}-${safeId}" type="number" min="1" placeholder="e.g. 300"></div>
-              <div class="field"><label>Sender Number *</label><input id="ps-${prefix}-${safeId}" placeholder="01XXXXXXXXX"></div>
-              <div class="field"><label>TrxID *</label><input id="pt-${prefix}-${safeId}" placeholder="Transaction ID"></div>
-              <div class="field full"><label>Screenshot (Optional)</label><input id="pf-${prefix}-${safeId}" type="file" accept="image/*"></div>
-              <div class="field full"><button type="button" class="btn success-btn btn-sm" onclick="submitCustomerOrderPayment('${safeId}','${prefix}',this)">Submit Payment Proof →</button></div>
+              <div class="field"><label>${t('lbl_pay_method')}</label><select id="pm-${prefix}-${safeId}"><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option><option value="Bank Transfer">Bank Transfer</option></select></div>
+              <div class="field"><label>${t('lbl_amt_bdt')}</label><input id="pa-${prefix}-${safeId}" type="number" min="1" placeholder="e.g. 300"></div>
+              <div class="field"><label>${t('lbl_sender_num')} *</label><input id="ps-${prefix}-${safeId}" placeholder="01XXXXXXXXX"></div>
+              <div class="field"><label>${t('lbl_trx_id')} *</label><input id="pt-${prefix}-${safeId}" placeholder="Transaction ID"></div>
+              <div class="field full"><label>${t('lbl_pay_shot')}</label><input id="pf-${prefix}-${safeId}" type="file" accept="image/*"></div>
+              <div class="field full"><button type="button" class="btn success-btn btn-sm" onclick="submitCustomerOrderPayment('${safeId}','${prefix}',this)">${currentLang === 'bn' ? 'পেমেন্ট তথ্য জমা দিন →' : 'Submit Payment Proof →'}</button></div>
             </div>
           </div>
         </div>
@@ -1962,7 +2318,7 @@ async function submitCustomerOrderPayment(orderId, prefix, btnEl) {
   const file = $(`#pf-${prefix}-${orderId}`).files?.[0];
 
   if (!paymentAmount || !paymentSender || !paymentTrxId) {
-    alert('Please enter Amount, Sender Number and TrxID.');
+    alert(currentLang === 'bn' ? 'অনুগ্রহ করে টাকা, প্রেরকের নাম্বার এবং TrxID দিন।' : 'Please enter Amount, Sender Number and TrxID.');
     return;
   }
 
@@ -1984,14 +2340,14 @@ async function submitCustomerOrderPayment(orderId, prefix, btnEl) {
       paymentScreenshot,
       paymentSubmittedAt: new Date().toLocaleString()
     });
-    alert('Payment submitted! Admin will verify it shortly.');
+    alert(currentLang === 'bn' ? 'পেমেন্ট জমা হয়েছে! অ্যাডমিন যাচাই করে আপডেট দেবেন।' : 'Payment submitted! Admin will verify it shortly.');
     if ($('#trackInput').value.trim().toUpperCase() === orderId) runTrackSearch(orderId);
     if (auth.currentUser) loadCustomerOrders();
   } catch (err) {
     alert('Payment error: ' + err.message);
   } finally {
     btnEl.disabled = false;
-    btnEl.textContent = 'Submit Payment Proof →';
+    btnEl.textContent = currentLang === 'bn' ? 'পেমেন্ট তথ্য জমা দিন →' : 'Submit Payment Proof →';
   }
 }
 
@@ -2013,7 +2369,7 @@ async function runTrackSearch(orderId) {
   try {
     const snap = await getDoc(doc(db, 'orders', cleanId));
     if (!snap.exists()) {
-      $('#trackResult').innerHTML = `<div class="msg-box msg-error" style="display:block">No order found with ID <b>${escapeHtml(cleanId)}</b>. Please check your Order ID carefully.</div>`;
+      $('#trackResult').innerHTML = `<div class="msg-box msg-error" style="display:block">${currentLang === 'bn' ? 'এই আইডিতে কোনো অর্ডার পাওয়া যায়নি:' : 'No order found with ID'} <b>${escapeHtml(cleanId)}</b></div>`;
       return;
     }
     $('#trackResult').innerHTML = renderOrderCardForCustomer(snap.data(), 'trk');
@@ -2036,9 +2392,15 @@ window.switchCustomerAuth = function(mode) {
   $('#custPhone').required = mode === 'signup';
   $('#custPass').required = mode !== 'reset';
 
-  $('#custAuthSubmitBtn').textContent =
-    mode === 'signup' ? 'Create Customer Profile →' :
-    mode === 'reset' ? 'Send Password Reset Email →' : 'Sign In →';
+  if (currentLang === 'bn') {
+    $('#custAuthSubmitBtn').textContent =
+      mode === 'signup' ? 'নতুন প্রোফাইল তৈরি করুন →' :
+      mode === 'reset' ? 'পাসওয়ার্ড রিসেট ইমেইল পাঠান →' : 'লগইন করুন →';
+  } else {
+    $('#custAuthSubmitBtn').textContent =
+      mode === 'signup' ? 'Create Customer Profile →' :
+      mode === 'reset' ? 'Send Password Reset Email →' : 'Sign In →';
+  }
 
   $('#custAuthError').style.display = 'none';
   $('#custAuthSuccess').style.display = 'none';
@@ -2060,7 +2422,7 @@ $('#customerAuthForm').addEventListener('submit', async e => {
     if (custAuthMode === 'reset') {
       await sendPasswordResetEmail(auth, email);
       okBox.style.display = 'block';
-      okBox.textContent = 'Password reset link sent to ' + email + '. Check your Inbox/Spam.';
+      okBox.textContent = (currentLang === 'bn' ? 'পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে: ' : 'Password reset link sent to ') + email;
     } else if (custAuthMode === 'signup') {
       const name = $('#custName').value.trim();
       const phone = $('#custPhone').value.trim();
@@ -2139,13 +2501,13 @@ $('#editProfileForm').addEventListener('submit', async e => {
     $('#profEditPhotoFile').value = '';
     $('#editProfileForm').style.display = 'none';
     $('#profSaveMsg').style.display = 'block';
-    $('#profSaveMsg').textContent = 'Profile updated successfully! ✓';
+    $('#profSaveMsg').textContent = currentLang === 'bn' ? 'প্রোফাইল সফলভাবে আপডেট হয়েছে! ✓' : 'Profile updated successfully! ✓';
     await refreshCustomerProfileUI(user);
   } catch (err) {
     alert('Failed to update profile: ' + err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = '💾 Save Profile';
+    btn.textContent = t('btn_save_prof');
   }
 });
 
@@ -2182,7 +2544,7 @@ async function prefillCustomerForm(user, profData = null) {
     if (!$('#orderName').value) $('#orderName').value = prof.name || user.displayName || '';
     if (!$('#orderPhone').value) $('#orderPhone').value = prof.phone || '';
     if (!$('#orderEmail').value) $('#orderEmail').value = user.email || '';
-    $('#orderUserNotice').innerHTML = `Signed in as <b>${escapeHtml(prof.name || user.email)}</b> · Orders will link to your profile automatically.`;
+    $('#orderUserNotice').innerHTML = `${currentLang === 'bn' ? 'লগইন করা আছে:' : 'Signed in as'} <b>${escapeHtml(prof.name || user.email)}</b>`;
   } catch {}
 }
 
@@ -2190,14 +2552,14 @@ async function loadCustomerOrders() {
   const user = auth.currentUser;
   if (!user) return;
   const listEl = $('#customerOrdersList');
-  listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Loading your orders...</p>';
+  listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Loading...</p>';
   try {
     const q = query(collection(db, 'orders'), where('customerUid', '==', user.uid));
     const snap = await getDocs(q);
     const orders = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
     listEl.innerHTML = orders.length
       ? orders.map(o => renderOrderCardForCustomer(o, 'acc')).join('')
-      : '<p style="font-size:13px;color:var(--muted)">You have not placed any orders while logged in yet.</p>';
+      : `<p style="font-size:13px;color:var(--muted)">${currentLang === 'bn' ? 'আপনি লগইন অবস্থায় এখনো কোনো অর্ডার করেননি।' : 'You have not placed any orders while logged in yet.'}</p>`;
   } catch (err) {
     listEl.innerHTML = `<p style="font-size:12.5px;color:var(--danger)">Error loading orders: ${escapeHtml(err.message)}</p>`;
   }
@@ -2263,7 +2625,10 @@ function listenToClientMessages(chatId) {
   unsubClientChat = onSnapshot(q, snap => {
     const box = $('#liveChatMessages');
     if (!snap.docs.length) {
-      box.innerHTML = `<div class="chat-bubble them">Hello! Welcome to ${escapeHtml(currentSiteSettings.brandName)}. How can we help you today?<small>Support</small></div>`;
+      const welcome = currentLang === 'bn'
+        ? `হ্যালো! ${escapeHtml(currentSiteSettings.brandName)}-এ স্বাগতম। কীভাবে সাহায্য করতে পারি?`
+        : `Hello! Welcome to ${escapeHtml(currentSiteSettings.brandName)}. How can we help you today?`;
+      box.innerHTML = `<div class="chat-bubble them">${welcome}<small>Support</small></div>`;
       return;
     }
     box.innerHTML = snap.docs.map(d => {
@@ -2338,13 +2703,13 @@ onAuthStateChanged(auth, async user => {
     $('#customerLoggedIn').style.display = 'block';
     await refreshCustomerProfileUI(user);
     loadCustomerOrders();
-    trackVisitorPage(location.hash.replace('#', '') || 'home');
+    trackVisitorPage(getCurrentActivePage());
   } else {
     currentCustomerProfile = {};
-    $('#headerAuthBtn').textContent = '👤 Account';
+    $('#headerAuthBtn').textContent = t('nav_account');
     $('#customerLoggedOut').style.display = 'block';
     $('#customerLoggedIn').style.display = 'none';
-    $('#orderUserNotice').innerHTML = `Tip: Sign in on the <b>Profile & Orders</b> page to automatically save all your orders in your Customer Profile!`;
+    $('#orderUserNotice').innerHTML = t('ord_user_tip');
   }
 
   if (!user) {
@@ -2533,7 +2898,7 @@ function renderAdminVisitorsList() {
   $('#adminVisitorsList').innerHTML = filtered.length ? filtered.slice(0, 100).map(v => `
     <div class="order-row">
       <div class="order-row-top">
-        <span><b>${escapeHtml(v.device || 'Device')} (${escapeHtml(v.browser || '')})</b> · ${escapeHtml(v.screen || '')}</span>
+        <span><b>${escapeHtml(v.device || 'Device')} (${escapeHtml(v.browser || '')})</b> · ${escapeHtml(v.screen || '')} · Lang: ${escapeHtml(v.language || '')}</span>
         <div style="display:flex;gap:8px;align-items:center">
           <small style="color:var(--muted)">${escapeHtml(v.lastActiveText || '')}</small>
           <button type="button" class="btn danger btn-sm" onclick="deleteVisitorLog('${escapeHtml(v.visitId)}')">✕</button>
@@ -2556,7 +2921,7 @@ async function deleteVisitorLog(visitId) {
   }
 }
 
-/* ==================== ADMIN: SITE SETTINGS (LOGO, BANNER, INFO, PAYMENTS) ==================== */
+/* ==================== ADMIN: SITE SETTINGS (LOGO, BANNER, LANGUAGE, INFO, PAYMENTS) ==================== */
 async function uploadSettingImage(type, btnEl) {
   const fileInput = type === 'logo' ? $('#setLogoFile') : $('#setBannerFile');
   const urlInput = type === 'logo' ? $('#setLogoUrl') : $('#setBannerUrl');
@@ -2609,14 +2974,15 @@ $('#siteSettingsForm').addEventListener('submit', async e => {
   const newSettings = {
     brandName: $('#setBrandName').value.trim() || DEFAULT_SITE_SETTINGS.brandName,
     brandSubtitle: $('#setBrandSubtitle').value.trim(),
+    defaultLang: $('#setDefaultLang').value || 'en',
     topbarText: $('#setTopbarText').value.trim(),
     logoUrl: $('#setLogoUrl').value.trim(),
     bannerUrl: $('#setBannerUrl').value.trim(),
     bannerStyle: $('#setBannerStyle').value || 'promo',
-    heroEyebrow: $('#setHeroEyebrow').value.trim() || DEFAULT_SITE_SETTINGS.heroEyebrow,
-    heroTitle: $('#setHeroTitle').value.trim() || DEFAULT_SITE_SETTINGS.heroTitle,
+    heroEyebrow: $('#setHeroEyebrow').value.trim(),
+    heroTitle: $('#setHeroTitle').value.trim(),
     heroHighlight: $('#setHeroHighlight').value.trim(),
-    heroDesc: $('#setHeroDesc').value.trim() || DEFAULT_SITE_SETTINGS.heroDesc,
+    heroDesc: $('#setHeroDesc').value.trim(),
     phone: $('#setPhone').value.trim() || DEFAULT_SITE_SETTINGS.phone,
     whatsapp: $('#setWhatsapp').value.trim(),
     email: $('#setEmail').value.trim() || DEFAULT_SITE_SETTINGS.email,
