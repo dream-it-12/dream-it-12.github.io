@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101a35">
 <title>DREAM IT | Digital Service Center</title>
+<link rel="icon" id="siteFavicon" href="">
 <style>
 :root{
   --accent:#356dff;
@@ -67,7 +68,9 @@ button,input,select,textarea{font:inherit}
 header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background .25s,border-color .25s}
 .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px;flex-shrink:0;cursor:pointer;background:none;border:0;color:var(--ink);padding:0;text-align:left}
-.brandmark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 8px 20px var(--accent-shadow)}
+.brandmark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 8px 20px var(--accent-shadow);overflow:hidden;flex-shrink:0}
+.brandmark.has-logo{background:transparent;box-shadow:none}
+.brandmark img{width:100%;height:100%;object-fit:contain;display:block;border-radius:10px}
 .brand small{display:block;font-size:9px;color:var(--muted);font-weight:700;letter-spacing:1.1px;margin-top:2px}
 .nav-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
 
@@ -117,7 +120,11 @@ header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-fil
 .page-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .pager-info{font-size:12px;font-weight:800;color:var(--muted)}
 
-.hero{background:var(--hero-grad);color:white;position:relative;overflow:hidden;padding:64px 0 60px}
+.home-promo-wrap{background:var(--bg-soft);padding:16px 0;border-bottom:1px solid var(--line)}
+.home-promo-banner{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
+.home-promo-banner img{width:100%;height:auto;max-height:420px;object-fit:contain;display:block;margin:auto}
+
+.hero{background:var(--hero-grad);color:white;position:relative;overflow:hidden;padding:64px 0 60px;background-size:cover;background-position:center}
 .hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff18;border-radius:50%;right:-120px;bottom:-250px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative;z-index:1}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff30;background:#ffffff12;padding:8px 13px;border-radius:30px;color:#e2e8f0;font-size:12px;font-weight:800;letter-spacing:.7px}
@@ -259,6 +266,11 @@ header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-fil
 .admin-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .admin-controls select,.admin-controls input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12px;background:var(--surface2);color:var(--ink)}
 .admin-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:20px}
+.upload-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.upload-row input[type="file"]{flex:1;min-width:180px;padding:8px}
+.setting-preview-box{margin-top:8px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--bg-soft);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.setting-preview-box img{max-height:76px;max-width:260px;object-fit:contain;border-radius:8px;background:#fff;padding:3px}
+.settings-divider{grid-column:1/-1;border-top:1px solid var(--line);margin:8px 0 2px;padding-top:14px;font-size:13px;font-weight:900;color:var(--accent)}
 
 .badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10.5px;font-weight:900;text-transform:uppercase}
 .badge-pending{background:#fff4e5;color:#b86b00}
@@ -285,7 +297,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
   .nav-actions .primary{display:none}
   .service-grid,.jobs,.pricing-grid{grid-template-columns:1fr 1fr}
   .form-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
+  .field.full,.settings-divider{grid-column:auto}
   .footer-grid{grid-template-columns:1fr 1fr}
   .track-search{flex-direction:column}
   .invoice-row{grid-template-columns:1fr 1fr}
@@ -301,16 +313,16 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
 
 <div class="topbar">
   <div class="container toprow">
-    <span>✦ Your Trusted Digital Service Partner · Live Cloud Edition</span>
-    <span>☎ <a href="tel:+8801954315686">+880 1954-315686</a> &nbsp; | &nbsp; ✉ dreamit.service@gmail.com</span>
+    <span id="topTagline">✦ Your Trusted Digital Service Partner · Live Cloud Edition</span>
+    <span>☎ <a id="topPhoneLink" href="tel:+8801954315686">+880 1954-315686</a> &nbsp; | &nbsp; ✉ <span id="topEmailText">dreamit.service@gmail.com</span></span>
   </div>
 </div>
 
 <header>
   <div class="container nav">
     <button type="button" class="brand" onclick="openPage('home')">
-      <span class="brandmark">D</span>
-      <span>DREAM IT<small>DIGITAL SERVICE CENTER</small></span>
+      <span class="brandmark" id="headerBrandMark">D</span>
+      <span><span id="headerBrandName">DREAM IT</span><small id="headerBrandSub">DIGITAL SERVICE CENTER</small></span>
     </button>
 
     <div class="nav-actions">
@@ -347,12 +359,21 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
 
   <!-- ==================== 1. HOME PAGE ==================== -->
   <section class="page-view active" id="page-home">
-    <div class="hero">
+    <!-- Promo Banner Slot (Shown when Banner URL is set with Promo mode) -->
+    <div class="home-promo-wrap" id="homePromoWrap" style="display:none">
+      <div class="container">
+        <div class="home-promo-banner">
+          <img id="homePromoImg" src="" alt="Featured Banner">
+        </div>
+      </div>
+    </div>
+
+    <div class="hero" id="homeHeroSection">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow"><span class="dot"></span> DIGITAL SERVICE CENTER</span>
-          <h1>Make Your Digital Work <span>Simple & Smart.</span></h1>
-          <p>Computer Operator, Professional Graphics Design and Online Application services — connected to a live Cloud Database with real File Upload, Customer Accounts and Admin Management.</p>
+          <span class="eyebrow"><span class="dot"></span> <span id="heroEyebrowText">DIGITAL SERVICE CENTER</span></span>
+          <h1><span id="heroTitleMain">Make Your Digital Work</span> <span id="heroTitleHighlight">Simple & Smart.</span></h1>
+          <p id="heroDescText">Computer Operator, Professional Graphics Design and Online Application services — connected to a live Cloud Database with real File Upload, Customer Accounts and Admin Management.</p>
           <div class="hero-buttons">
             <button type="button" class="btn primary" onclick="openPage('order')">Place an Order →</button>
             <button type="button" class="btn outline" onclick="openPage('services')">Explore Services</button>
@@ -402,7 +423,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <button type="button" class="hub-btn" onclick="openPage('order')"><span>📝</span><b>Place Order</b><small>Submit work & upload files to cloud</small></button>
           <button type="button" class="hub-btn" onclick="openPage('track')"><span>🔍</span><b>My Order</b><small>Customer Account, Status & Download</small></button>
           <button type="button" class="hub-btn" onclick="openPage('contact')"><span>📞</span><b>Contact Us</b><small>WhatsApp, Phone & Email support</small></button>
-          <button type="button" class="hub-btn" onclick="openPage('admin')"><span>⚙️</span><b>Admin Panel</b><small>Secure Login, Orders & Delivery Upload</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('admin')"><span>⚙️</span><b>Admin Panel</b><small>Orders, Logo, Banner & Site Setup</small></button>
         </div>
       </div>
     </div>
@@ -410,7 +431,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="soft-section">
       <div class="container two-col">
         <div class="feature-panel">
-          <span class="eyebrow">WHY DREAM IT?</span>
+          <span class="eyebrow">WHY <span id="whyBrandName">DREAM IT</span>?</span>
           <h3>Your work deserves care, accuracy and attention.</h3>
           <p>Submit your requirements and reference files from anywhere, track progress online, and download finished files directly from your account.</p>
           <div class="feature-points">
@@ -689,9 +710,9 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
         <aside class="order-info">
           <h3>Let's work together.</h3>
           <p>Share your requirements and upload any sample/photo/PDF. We will review your order and confirm the quotation.</p>
-          <div class="contact-line">☎ &nbsp; +880 1954-315686</div>
-          <div class="contact-line">✉ &nbsp; dreamit.service@gmail.com</div>
-          <div class="contact-line">◷ &nbsp; Online order submission: 24/7</div>
+          <div class="contact-line">☎ &nbsp; <span id="orderPhoneText">+880 1954-315686</span></div>
+          <div class="contact-line">✉ &nbsp; <span id="orderEmailText">dreamit.service@gmail.com</span></div>
+          <div class="contact-line">◷ &nbsp; <span id="orderHoursText">Online order submission: 24/7</span></div>
           <div id="orderUserNotice" style="font-size:12px;margin-top:14px;background:#ffffff18;padding:10px 12px;border-radius:10px">
             Tip: Sign in on the <b>My Order</b> page to automatically save all your orders in your Customer Account!
           </div>
@@ -749,7 +770,6 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
 
     <div class="page-section">
       <div class="container track-grid">
-        <!-- Left: Track by Order ID -->
         <div class="track-card">
           <h3 style="margin-top:0">Track by Order ID</h3>
           <p style="font-size:12px;color:var(--muted)">Enter your Order ID (e.g. <b>DI-49201K7</b>) to check live status & download delivered files.</p>
@@ -760,7 +780,6 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <div id="trackResult"><p style="font-size:13px;color:var(--muted)">Order details will appear here.</p></div>
         </div>
 
-        <!-- Right: Customer Account -->
         <div class="auth-card" id="customerAccountCard">
           <div id="customerLoggedOut">
             <h3>Customer Account</h3>
@@ -808,7 +827,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <button type="button" class="back-home-btn" onclick="openPage('home')">← Back to Home</button>
           <div class="breadcrumb">Home / Contact</div>
         </div>
-        <h1>Contact DREAM IT</h1>
+        <h1>Contact <span id="contactBrandHeading">DREAM IT</span></h1>
         <p>Have questions before placing an order? Reach out to us via Phone, WhatsApp or Email.</p>
       </div>
     </div>
@@ -818,12 +837,12 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
         <div class="contact-box">
           <h3>Contact Information</h3>
           <p>
-            <b>Phone / WhatsApp:</b> +880 1954-315686<br>
-            <b>Email:</b> dreamit.service@gmail.com<br>
-            <b>Business:</b> Computer Operator, Graphics Designer & Online Application Center<br>
-            <b>Service Hours:</b> Online Orders 24/7
+            <b>Phone / WhatsApp:</b> <span id="contactPhoneText">+880 1954-315686</span><br>
+            <b>Email:</b> <span id="contactEmailText">dreamit.service@gmail.com</span><br>
+            <b>Business / Address:</b> <span id="contactAddressText">Computer Operator, Graphics Designer & Online Application Center</span><br>
+            <b>Service Hours:</b> <span id="contactHoursText">Online Orders 24/7</span>
           </p>
-          <a class="btn primary" href="https://wa.me/8801954315686" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+          <a class="btn primary" id="contactWaBtn" href="https://wa.me/8801954315686" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
         </div>
         <div class="contact-box">
           <h3>Quick Page Buttons</h3>
@@ -847,7 +866,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <div class="breadcrumb">Home / Admin Panel</div>
         </div>
         <h1>Admin & Super Admin Panel</h1>
-        <p>Sign in with your authorized Admin account to manage live orders, update status/quotes and upload final delivery files.</p>
+        <p>Manage live orders, job circulars, and edit your site Logo, Banner, Phone Number, Email & all branding setup.</p>
       </div>
     </div>
 
@@ -866,7 +885,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <div class="msg-box msg-error" id="adminAuthError"></div>
         </div>
 
-        <!-- Access Denied Box (if logged in as customer, not admin) -->
+        <!-- Access Denied Box -->
         <div id="adminDeniedBox" class="auth-card" style="display:none;max-width:540px;margin:auto">
           <h3 style="color:var(--danger)">Access Denied</h3>
           <p>You are currently signed in as <b id="deniedEmail"></b>, which does not have Admin permissions in Firestore (<code>admins/{uid}</code>).</p>
@@ -897,6 +916,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <div class="tabs" style="margin-bottom:18px" id="adminSectionTabs">
             <button type="button" class="tab-btn active" onclick="switchAdminTab('orders', this)">📦 Orders Management</button>
             <button type="button" class="tab-btn" onclick="switchAdminTab('jobs', this)">📢 Manage Job Circulars</button>
+            <button type="button" class="tab-btn" onclick="switchAdminTab('settings', this)">🎨 Site Settings (Logo, Banner & Info)</button>
             <button type="button" class="tab-btn" id="superAdminTabBtn" style="display:none" onclick="switchAdminTab('superadmin', this)">🛡️ Super Admin (Admins)</button>
           </div>
 
@@ -931,7 +951,121 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
             <div id="adminJobsList" style="margin-top:16px"></div>
           </div>
 
-          <!-- Tab 3: Super Admin (Manage Admins) -->
+          <!-- Tab 3: Site Settings (Logo, Banner, Contact, All Setup) -->
+          <div id="adminTab-settings" style="display:none">
+            <div class="admin-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+                <div>
+                  <h3 style="margin:0">Website Setup — Logo, Banner & Contact Info</h3>
+                  <small style="color:var(--muted)">Upload Logo & Banner to Cloudinary and edit your Business Name, Number, Email & Hero text live.</small>
+                </div>
+                <button type="button" class="btn outline btn-sm" onclick="resetSiteSettingsToDefault()">↺ Reset Default</button>
+              </div>
+
+              <form id="siteSettingsForm" class="form-grid">
+                <div class="settings-divider">1. Brand & Logo Setup</div>
+                <div class="field">
+                  <label>Brand Name *</label>
+                  <input id="setBrandName" required placeholder="DREAM IT">
+                </div>
+                <div class="field">
+                  <label>Brand Subtitle</label>
+                  <input id="setBrandSubtitle" placeholder="DIGITAL SERVICE CENTER">
+                </div>
+                <div class="field full">
+                  <label>Topbar Tagline</label>
+                  <input id="setTopbarText" placeholder="✦ Your Trusted Digital Service Partner · Live Cloud Edition">
+                </div>
+
+                <div class="field full">
+                  <label>Site Logo (Upload Image or Paste URL)</label>
+                  <input id="setLogoUrl" type="url" placeholder="https://... (Leave blank to use default letter icon)">
+                  <div class="upload-row">
+                    <input type="file" id="setLogoFile" accept="image/*">
+                    <button type="button" class="btn success-btn btn-sm" onclick="uploadSettingImage('logo', this)">📤 Upload Logo</button>
+                    <button type="button" class="btn danger btn-sm" onclick="clearSettingImage('logo')">✕ Remove Logo</button>
+                  </div>
+                  <div class="setting-preview-box" id="setLogoPreviewWrap" style="display:none">
+                    <img id="setLogoPreview" src="" alt="Logo Preview">
+                    <small style="color:var(--muted)">Logo Preview (Click Save below to publish live)</small>
+                  </div>
+                </div>
+
+                <div class="settings-divider">2. Home Banner & Hero Section</div>
+                <div class="field full">
+                  <label>Home Banner Image (Upload Image or Paste URL)</label>
+                  <input id="setBannerUrl" type="url" placeholder="https://... (Optional promotional banner image)">
+                  <div class="upload-row">
+                    <input type="file" id="setBannerFile" accept="image/*">
+                    <button type="button" class="btn success-btn btn-sm" onclick="uploadSettingImage('banner', this)">📤 Upload Banner</button>
+                    <button type="button" class="btn danger btn-sm" onclick="clearSettingImage('banner')">✕ Remove Banner</button>
+                  </div>
+                  <div class="setting-preview-box" id="setBannerPreviewWrap" style="display:none">
+                    <img id="setBannerPreview" src="" alt="Banner Preview">
+                    <small style="color:var(--muted)">Banner Preview (Click Save below to publish live)</small>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Banner Display Mode</label>
+                  <select id="setBannerStyle">
+                    <option value="promo">Promo Banner (Full Image at Top of Home)</option>
+                    <option value="hero_bg">Hero Background (Behind Hero Text)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Hero Badge / Eyebrow</label>
+                  <input id="setHeroEyebrow" placeholder="DIGITAL SERVICE CENTER">
+                </div>
+                <div class="field">
+                  <label>Hero Headline (Part 1)</label>
+                  <input id="setHeroTitle" placeholder="Make Your Digital Work">
+                </div>
+                <div class="field">
+                  <label>Hero Headline (Highlighted Part 2)</label>
+                  <input id="setHeroHighlight" placeholder="Simple & Smart.">
+                </div>
+                <div class="field full">
+                  <label>Hero Description</label>
+                  <textarea id="setHeroDesc" placeholder="Describe your digital services..."></textarea>
+                </div>
+
+                <div class="settings-divider">3. Contact Numbers, Email & Footer</div>
+                <div class="field">
+                  <label>Display Phone Number *</label>
+                  <input id="setPhone" required placeholder="+880 1954-315686">
+                </div>
+                <div class="field">
+                  <label>WhatsApp Number (Country code, digits only)</label>
+                  <input id="setWhatsapp" placeholder="8801954315686">
+                </div>
+                <div class="field">
+                  <label>Contact Email *</label>
+                  <input id="setEmail" type="email" required placeholder="dreamit.service@gmail.com">
+                </div>
+                <div class="field">
+                  <label>Service Hours</label>
+                  <input id="setHours" placeholder="Online Orders 24/7">
+                </div>
+                <div class="field full">
+                  <label>Business / Shop Address</label>
+                  <input id="setAddress" placeholder="Computer Operator, Graphics Designer & Online Application Center">
+                </div>
+                <div class="field full">
+                  <label>Footer About Text</label>
+                  <textarea id="setFooterDesc" placeholder="Short description in footer..."></textarea>
+                </div>
+
+                <div class="field full" style="margin-top:6px">
+                  <button type="submit" class="btn primary" id="saveSettingsBtn">💾 Save All Site Settings</button>
+                  <div class="msg-box msg-success" id="settingsSuccessMsg"></div>
+                  <div class="msg-box msg-error" id="settingsErrorMsg"></div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Tab 4: Super Admin (Manage Admins) -->
           <div id="adminTab-superadmin" style="display:none">
             <div class="admin-box">
               <h3 style="margin-top:0">Super Admin — Manage Staff Admins</h3>
@@ -962,9 +1096,9 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="footer-grid">
       <div>
         <button type="button" class="brand" style="color:white" onclick="openPage('home')">
-          <span class="brandmark">D</span><span>DREAM IT<small style="color:#9fb3d5">DIGITAL SERVICE CENTER</small></span>
+          <span class="brandmark" id="footerBrandMark">D</span><span><span id="footerBrandName">DREAM IT</span><small id="footerBrandSub" style="color:#9fb3d5">DIGITAL SERVICE CENTER</small></span>
         </button>
-        <p>Your trusted partner for computer operation, creative design and online application assistance.</p>
+        <p id="footerDescText">Your trusted partner for computer operation, creative design and online application assistance.</p>
       </div>
       <div>
         <h4>Pages</h4>
@@ -982,13 +1116,13 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
       <div>
         <h4>Support</h4>
         <button type="button" class="footer-link-btn" onclick="openPage('contact')">Contact Us</button>
-        <a href="https://wa.me/8801954315686" target="_blank" rel="noopener">WhatsApp Support</a>
+        <a id="footerWaLink" href="https://wa.me/8801954315686" target="_blank" rel="noopener">WhatsApp Support</a>
         <button type="button" class="footer-link-btn" onclick="openPage('admin')">Admin Login</button>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year"></span> DREAM IT. All rights reserved.</span>
-      <span>Powered by Firebase & Cloudinary · Multi-Page Theme Edition</span>
+      <span>© <span id="year"></span> <span id="footerBrandCopy">DREAM IT</span>. All rights reserved.</span>
+      <span>Powered by Firebase & Cloudinary · Multi-Page Live Admin Edition</span>
     </div>
   </div>
 </footer>
@@ -1023,6 +1157,176 @@ const db = getFirestore(app);
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 $('#year').textContent = new Date().getFullYear();
+
+/* ==================== DEFAULT & LIVE SITE SETTINGS ==================== */
+const DEFAULT_SITE_SETTINGS = {
+  brandName: 'DREAM IT',
+  brandSubtitle: 'DIGITAL SERVICE CENTER',
+  topbarText: '✦ Your Trusted Digital Service Partner · Live Cloud Edition',
+  logoUrl: '',
+  bannerUrl: '',
+  bannerStyle: 'promo',
+  heroEyebrow: 'DIGITAL SERVICE CENTER',
+  heroTitle: 'Make Your Digital Work',
+  heroHighlight: 'Simple & Smart.',
+  heroDesc: 'Computer Operator, Professional Graphics Design and Online Application services — connected to a live Cloud Database with real File Upload, Customer Accounts and Admin Management.',
+  phone: '+880 1954-315686',
+  whatsapp: '8801954315686',
+  email: 'dreamit.service@gmail.com',
+  address: 'Computer Operator, Graphics Designer & Online Application Center',
+  hours: 'Online Orders 24/7',
+  footerDesc: 'Your trusted partner for computer operation, creative design and online application assistance.'
+};
+
+let currentSiteSettings = { ...DEFAULT_SITE_SETTINGS };
+
+function setBrandMarkElement(el, logoUrl, brandName) {
+  if (!el) return;
+  if (logoUrl && logoUrl.trim()) {
+    el.classList.add('has-logo');
+    el.innerHTML = `<img src="${escapeHtml(logoUrl.trim())}" alt="${escapeHtml(brandName)} Logo">`;
+  } else {
+    el.classList.remove('has-logo');
+    const firstChar = (brandName || 'D').trim().charAt(0).toUpperCase() || 'D';
+    el.textContent = firstChar;
+  }
+}
+
+function applySiteSettings(raw = {}) {
+  const s = { ...DEFAULT_SITE_SETTINGS, ...raw };
+  currentSiteSettings = s;
+
+  document.title = `${s.brandName} | ${s.brandSubtitle || 'Digital Service Center'}`;
+
+  // Topbar
+  $('#topTagline').textContent = s.topbarText;
+  const telDigits = (s.phone || '').replace(/[^0-9+]/g, '');
+  $('#topPhoneLink').href = 'tel:' + telDigits;
+  $('#topPhoneLink').textContent = s.phone;
+  $('#topEmailText').textContent = s.email;
+
+  // Brand Logo & Name (Header & Footer)
+  setBrandMarkElement($('#headerBrandMark'), s.logoUrl, s.brandName);
+  setBrandMarkElement($('#footerBrandMark'), s.logoUrl, s.brandName);
+  $('#headerBrandName').textContent = s.brandName;
+  $('#headerBrandSub').textContent = s.brandSubtitle;
+  $('#footerBrandName').textContent = s.brandName;
+  $('#footerBrandSub').textContent = s.brandSubtitle;
+  $('#footerBrandCopy').textContent = s.brandName;
+  $('#footerDescText').textContent = s.footerDesc;
+  $('#whyBrandName').textContent = s.brandName;
+  $('#contactBrandHeading').textContent = s.brandName;
+
+  if ($('#siteFavicon')) {
+    $('#siteFavicon').href = s.logoUrl ? s.logoUrl.trim() : '';
+  }
+
+  // Banner & Hero
+  const heroEl = $('#homeHeroSection');
+  const promoWrap = $('#homePromoWrap');
+  const promoImg = $('#homePromoImg');
+  if (s.bannerUrl && s.bannerUrl.trim()) {
+    if (s.bannerStyle === 'hero_bg') {
+      promoWrap.style.display = 'none';
+      heroEl.style.backgroundImage = `linear-gradient(125deg, rgba(11,17,32,.84), rgba(16,26,53,.74)), url("${s.bannerUrl.trim()}")`;
+    } else {
+      heroEl.style.backgroundImage = '';
+      promoImg.src = s.bannerUrl.trim();
+      promoWrap.style.display = 'block';
+    }
+  } else {
+    heroEl.style.backgroundImage = '';
+    promoWrap.style.display = 'none';
+    promoImg.src = '';
+  }
+
+  $('#heroEyebrowText').textContent = s.heroEyebrow;
+  $('#heroTitleMain').textContent = s.heroTitle;
+  $('#heroTitleHighlight').textContent = s.heroHighlight;
+  $('#heroDescText').textContent = s.heroDesc;
+
+  // Contact & Order Sidebar & WhatsApp
+  const waClean = (s.whatsapp || s.phone || '').replace(/[^0-9]/g, '');
+  const waFinal = waClean.startsWith('0') ? '88' + waClean : waClean;
+  const waHref = 'https://wa.me/' + waFinal;
+
+  $('#orderPhoneText').textContent = s.phone;
+  $('#orderEmailText').textContent = s.email;
+  $('#orderHoursText').textContent = s.hours;
+  $('#contactPhoneText').textContent = s.phone;
+  $('#contactEmailText').textContent = s.email;
+  $('#contactAddressText').textContent = s.address;
+  $('#contactHoursText').textContent = s.hours;
+  $('#contactWaBtn').href = waHref;
+  $('#footerWaLink').href = waHref;
+}
+
+function populateSettingsForm(s) {
+  $('#setBrandName').value = s.brandName || '';
+  $('#setBrandSubtitle').value = s.brandSubtitle || '';
+  $('#setTopbarText').value = s.topbarText || '';
+  $('#setLogoUrl').value = s.logoUrl || '';
+  $('#setBannerUrl').value = s.bannerUrl || '';
+  $('#setBannerStyle').value = s.bannerStyle || 'promo';
+  $('#setHeroEyebrow').value = s.heroEyebrow || '';
+  $('#setHeroTitle').value = s.heroTitle || '';
+  $('#setHeroHighlight').value = s.heroHighlight || '';
+  $('#setHeroDesc').value = s.heroDesc || '';
+  $('#setPhone').value = s.phone || '';
+  $('#setWhatsapp').value = s.whatsapp || '';
+  $('#setEmail').value = s.email || '';
+  $('#setAddress').value = s.address || '';
+  $('#setHours').value = s.hours || '';
+  $('#setFooterDesc').value = s.footerDesc || '';
+  refreshSettingsPreviews();
+}
+
+function refreshSettingsPreviews() {
+  const logoVal = ($('#setLogoUrl').value || '').trim();
+  if (logoVal) {
+    $('#setLogoPreview').src = logoVal;
+    $('#setLogoPreviewWrap').style.display = 'flex';
+  } else {
+    $('#setLogoPreviewWrap').style.display = 'none';
+  }
+
+  const bannerVal = ($('#setBannerUrl').value || '').trim();
+  if (bannerVal) {
+    $('#setBannerPreview').src = bannerVal;
+    $('#setBannerPreviewWrap').style.display = 'flex';
+  } else {
+    $('#setBannerPreviewWrap').style.display = 'none';
+  }
+}
+
+$('#setLogoUrl').addEventListener('input', refreshSettingsPreviews);
+$('#setBannerUrl').addEventListener('input', refreshSettingsPreviews);
+
+async function loadSiteSettings() {
+  try {
+    const cached = localStorage.getItem('dreamit_site_settings');
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      applySiteSettings(parsed);
+      populateSettingsForm({ ...DEFAULT_SITE_SETTINGS, ...parsed });
+    }
+  } catch {}
+
+  try {
+    const snap = await getDoc(doc(db, 'settings', 'site'));
+    if (snap.exists()) {
+      const liveData = snap.data();
+      applySiteSettings(liveData);
+      populateSettingsForm({ ...DEFAULT_SITE_SETTINGS, ...liveData });
+      try { localStorage.setItem('dreamit_site_settings', JSON.stringify(liveData)); } catch {}
+    } else {
+      applySiteSettings(DEFAULT_SITE_SETTINGS);
+      populateSettingsForm(DEFAULT_SITE_SETTINGS);
+    }
+  } catch {
+    applySiteSettings(currentSiteSettings);
+  }
+}
 
 /* ==================== THEME & COLOR SWITCHER ==================== */
 function applyTheme(mode) {
@@ -1084,6 +1388,7 @@ function openPage(pageId, shouldScroll = true) {
 
 $$('#pageBar .page-btn').forEach(btn => btn.addEventListener('click', () => openPage(btn.dataset.page)));
 window.addEventListener('DOMContentLoaded', () => {
+  loadSiteSettings();
   const h = location.hash.replace('#', '').toLowerCase();
   openPage(PAGES.some(p => p.id === h) ? h : 'home', false);
 });
@@ -1251,7 +1556,7 @@ $('#receiptForm').addEventListener('submit', e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.currentTarget).entries());
   $('#receiptPreviewWrap').style.display = 'block';
-  $('#receiptPreview').innerHTML = `<div style="display:flex;justify-content:space-between;border-bottom:2px solid #101a35;padding-bottom:10px;margin-bottom:14px"><div><h2 style="margin:0">MONEY RECEIPT</h2><small>DREAM IT Digital Service Center</small></div><div style="text-align:right;font-size:13px"><b>No:</b> ${escapeHtml(d.rno)}<br><b>Date:</b> ${escapeHtml(d.rdate || new Date().toLocaleDateString())}</div></div><p><strong>Received With Thanks From:</strong> ${escapeHtml(d.rfrom)}</p><p><strong>Amount:</strong> BDT ${escapeHtml(d.ramount)}/- (${escapeHtml(d.rmethod)})</p><p><strong>For / Purpose:</strong> ${escapeHtml(d.rfor)}</p><div style="margin-top:34px;display:flex;justify-content:space-between;font-size:12px"><span>Customer Signature</span><span>Authorized Signature</span></div>`;
+  $('#receiptPreview').innerHTML = `<div style="display:flex;justify-content:space-between;border-bottom:2px solid #101a35;padding-bottom:10px;margin-bottom:14px"><div><h2 style="margin:0">MONEY RECEIPT</h2><small>${escapeHtml(currentSiteSettings.brandName)} ${escapeHtml(currentSiteSettings.brandSubtitle)}</small></div><div style="text-align:right;font-size:13px"><b>No:</b> ${escapeHtml(d.rno)}<br><b>Date:</b> ${escapeHtml(d.rdate || new Date().toLocaleDateString())}</div></div><p><strong>Received With Thanks From:</strong> ${escapeHtml(d.rfrom)}</p><p><strong>Amount:</strong> BDT ${escapeHtml(d.ramount)}/- (${escapeHtml(d.rmethod)})</p><p><strong>For / Purpose:</strong> ${escapeHtml(d.rfor)}</p><div style="margin-top:34px;display:flex;justify-content:space-between;font-size:12px"><span>Customer Signature</span><span>Authorized Signature</span></div>`;
 });
 
 function addInvoiceRow() {
@@ -1274,7 +1579,7 @@ $('#invoiceForm').addEventListener('submit', e => {
     return `<tr><td>${i+1}</td><td>${escapeHtml(desc)}</td><td>${qty}</td><td>৳${price}</td><td>৳${sub}</td></tr>`;
   }).join('');
   $('#invoicePreviewWrap').style.display = 'block';
-  $('#invoicePreview').innerHTML = `<div style="display:flex;justify-content:space-between;border-bottom:2px solid #101a35;padding-bottom:10px;margin-bottom:14px"><div><h2 style="margin:0">INVOICE</h2><small>DREAM IT Digital Service Center</small></div><div style="text-align:right;font-size:13px"><b>Invoice:</b> ${escapeHtml(d.ino)}<br><b>Date:</b> ${escapeHtml(d.idate || new Date().toLocaleDateString())}</div></div><p style="font-size:13px"><strong>Bill To:</strong> ${escapeHtml(d.ito)} ${d.iphone ? '(' + escapeHtml(d.iphone) + ')' : ''}</p><table style="width:100%;border-collapse:collapse;margin-top:10px"><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead><tbody>${rowsHtml}</tbody></table><h3 style="text-align:right;margin-top:14px">Grand Total: ৳${total}/-</h3>`;
+  $('#invoicePreview').innerHTML = `<div style="display:flex;justify-content:space-between;border-bottom:2px solid #101a35;padding-bottom:10px;margin-bottom:14px"><div><h2 style="margin:0">INVOICE</h2><small>${escapeHtml(currentSiteSettings.brandName)} ${escapeHtml(currentSiteSettings.brandSubtitle)}</small></div><div style="text-align:right;font-size:13px"><b>Invoice:</b> ${escapeHtml(d.ino)}<br><b>Date:</b> ${escapeHtml(d.idate || new Date().toLocaleDateString())}</div></div><p style="font-size:13px"><strong>Bill To:</strong> ${escapeHtml(d.ito)} ${d.iphone ? '(' + escapeHtml(d.iphone) + ')' : ''}</p><table style="width:100%;border-collapse:collapse;margin-top:10px"><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead><tbody>${rowsHtml}</tbody></table><h3 style="text-align:right;margin-top:14px">Grand Total: ৳${total}/-</h3>`;
 });
 
 /* ==================== LIVE ORDER SUBMISSION ==================== */
@@ -1490,7 +1795,6 @@ async function logoutUser() {
 }
 
 onAuthStateChanged(auth, async user => {
-  // Update Customer UI
   if (user) {
     $('#headerAuthBtn').textContent = '👤 ' + (user.displayName ? user.displayName.split(' ')[0] : 'Account');
     $('#customerLoggedOut').style.display = 'none';
@@ -1511,7 +1815,6 @@ onAuthStateChanged(auth, async user => {
     $('#orderUserNotice').innerHTML = `Tip: Sign in on the <b>My Order</b> page to automatically save all your orders in your Customer Account!`;
   }
 
-  // Update Admin UI
   if (!user) {
     currentAdminRole = null;
     $('#adminLoginBox').style.display = 'block';
@@ -1532,6 +1835,7 @@ onAuthStateChanged(auth, async user => {
       $('#superAdminTabBtn').style.display = currentAdminRole === 'superadmin' ? 'inline-flex' : 'none';
       loadAdminOrders();
       loadAdminJobs();
+      loadSiteSettings();
       if (currentAdminRole === 'superadmin') loadAdminsList();
     } else {
       currentAdminRole = null;
@@ -1554,11 +1858,113 @@ onAuthStateChanged(auth, async user => {
 window.switchAdminTab = function(tab, btnEl) {
   $$('#adminSectionTabs .tab-btn').forEach(b => b.classList.remove('active'));
   btnEl.classList.add('active');
-  ['orders', 'jobs', 'superadmin'].forEach(t => {
+  ['orders', 'jobs', 'settings', 'superadmin'].forEach(t => {
     $('#adminTab-' + t).style.display = t === tab ? 'block' : 'none';
   });
 };
 
+/* ==================== ADMIN: SITE SETTINGS (LOGO, BANNER, INFO) ==================== */
+async function uploadSettingImage(type, btnEl) {
+  const fileInput = type === 'logo' ? $('#setLogoFile') : $('#setBannerFile');
+  const urlInput = type === 'logo' ? $('#setLogoUrl') : $('#setBannerUrl');
+  const file = fileInput.files?.[0];
+  if (!file) {
+    alert(`Please select a ${type} image file first.`);
+    return;
+  }
+  const origText = btnEl.textContent;
+  btnEl.disabled = true;
+  btnEl.textContent = 'Uploading...';
+  $('#settingsErrorMsg').style.display = 'none';
+  $('#settingsSuccessMsg').style.display = 'none';
+
+  try {
+    const uploaded = await uploadToCloudinary(file);
+    urlInput.value = uploaded.url;
+    fileInput.value = '';
+    refreshSettingsPreviews();
+    $('#settingsSuccessMsg').style.display = 'block';
+    $('#settingsSuccessMsg').textContent = `${type === 'logo' ? 'Logo' : 'Banner'} uploaded! Click "💾 Save All Site Settings" below to publish live.`;
+  } catch (err) {
+    $('#settingsErrorMsg').style.display = 'block';
+    $('#settingsErrorMsg').textContent = 'Upload failed: ' + err.message;
+  } finally {
+    btnEl.disabled = false;
+    btnEl.textContent = origText;
+  }
+}
+
+function clearSettingImage(type) {
+  if (type === 'logo') {
+    $('#setLogoUrl').value = '';
+    $('#setLogoFile').value = '';
+  } else {
+    $('#setBannerUrl').value = '';
+    $('#setBannerFile').value = '';
+  }
+  refreshSettingsPreviews();
+}
+
+$('#siteSettingsForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('#saveSettingsBtn');
+  $('#settingsSuccessMsg').style.display = 'none';
+  $('#settingsErrorMsg').style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  const newSettings = {
+    brandName: $('#setBrandName').value.trim() || DEFAULT_SITE_SETTINGS.brandName,
+    brandSubtitle: $('#setBrandSubtitle').value.trim(),
+    topbarText: $('#setTopbarText').value.trim(),
+    logoUrl: $('#setLogoUrl').value.trim(),
+    bannerUrl: $('#setBannerUrl').value.trim(),
+    bannerStyle: $('#setBannerStyle').value || 'promo',
+    heroEyebrow: $('#setHeroEyebrow').value.trim() || DEFAULT_SITE_SETTINGS.heroEyebrow,
+    heroTitle: $('#setHeroTitle').value.trim() || DEFAULT_SITE_SETTINGS.heroTitle,
+    heroHighlight: $('#setHeroHighlight').value.trim(),
+    heroDesc: $('#setHeroDesc').value.trim() || DEFAULT_SITE_SETTINGS.heroDesc,
+    phone: $('#setPhone').value.trim() || DEFAULT_SITE_SETTINGS.phone,
+    whatsapp: $('#setWhatsapp').value.trim(),
+    email: $('#setEmail').value.trim() || DEFAULT_SITE_SETTINGS.email,
+    address: $('#setAddress').value.trim(),
+    hours: $('#setHours').value.trim(),
+    footerDesc: $('#setFooterDesc').value.trim(),
+    updatedAt: serverTimestamp(),
+    updatedBy: auth.currentUser?.email || ''
+  };
+
+  try {
+    await setDoc(doc(db, 'settings', 'site'), newSettings, { merge: true });
+    applySiteSettings(newSettings);
+    try { localStorage.setItem('dreamit_site_settings', JSON.stringify(newSettings)); } catch {}
+    $('#settingsSuccessMsg').style.display = 'block';
+    $('#settingsSuccessMsg').textContent = 'All site settings saved & published live successfully! 🎉';
+  } catch (err) {
+    $('#settingsErrorMsg').style.display = 'block';
+    $('#settingsErrorMsg').textContent = 'Failed to save settings (Check Firestore Rules for "settings"): ' + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '💾 Save All Site Settings';
+  }
+});
+
+async function resetSiteSettingsToDefault() {
+  if (!confirm('Reset Logo, Banner and all Site Info to default values?')) return;
+  populateSettingsForm(DEFAULT_SITE_SETTINGS);
+  try {
+    await setDoc(doc(db, 'settings', 'site'), { ...DEFAULT_SITE_SETTINGS, updatedAt: serverTimestamp() });
+    applySiteSettings(DEFAULT_SITE_SETTINGS);
+    try { localStorage.setItem('dreamit_site_settings', JSON.stringify(DEFAULT_SITE_SETTINGS)); } catch {}
+    $('#settingsSuccessMsg').style.display = 'block';
+    $('#settingsSuccessMsg').textContent = 'Settings reset to default!';
+  } catch (err) {
+    $('#settingsErrorMsg').style.display = 'block';
+    $('#settingsErrorMsg').textContent = 'Error resetting: ' + err.message;
+  }
+}
+
+/* ==================== ADMIN: ORDERS ==================== */
 async function loadAdminOrders() {
   if (!currentAdminRole) return;
   $('#adminOrders').innerHTML = '<p style="font-size:13px;color:var(--muted)">Loading orders...</p>';
@@ -1761,8 +2167,9 @@ async function removeAdminRole(uid) {
 Object.assign(window, {
   openPage, orderService, applyJob, addInvoiceRow, printPaper,
   trackThisOrder, loadCustomerOrders, loadAdminOrders, updateOrder,
-  uploadDeliveryFile, deleteOrder, deleteJobCircular, removeAdminRole, logoutUser
+  uploadDeliveryFile, deleteOrder, deleteJobCircular, removeAdminRole, logoutUser,
+  uploadSettingImage, clearSettingImage, resetSiteSettingsToDefault
 });
 </script>
 </body>
-</html>
+</html
