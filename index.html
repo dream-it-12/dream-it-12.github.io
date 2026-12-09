@@ -230,10 +230,12 @@ header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-fil
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .field textarea{min-height:95px;resize:vertical}
 .field small{font-size:10.5px;color:var(--muted)}
-.form-note{font-size:11px;color:var(--muted);line-height:1.6;margin:13px 0}
 .msg-box{display:none;padding:13px;border-radius:10px;font-size:12.5px;margin-top:14px;line-height:1.6}
 .msg-success{background:#e9fbf4;color:#065f46;border:1px solid #a7f3d0}
 .msg-error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+
+.payment-guide-box{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:12px;line-height:1.7;margin:10px 0}
+.pay-inline-box{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
 
 .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .price-card{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
@@ -252,6 +254,13 @@ header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-fil
 .track-search{display:flex;gap:10px;margin:14px 0 18px}
 .track-search input{flex:1;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:11px 13px;outline:none;font-size:13.5px}
 .track-search input:focus{border-color:var(--accent)}
+
+.profile-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.profile-user{display:flex;align-items:center;gap:12px}
+.avatar-circle{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;overflow:hidden;flex-shrink:0;border:2px solid var(--line)}
+.avatar-circle img{width:100%;height:100%;object-fit:cover}
+.profile-meta-pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;font-size:12px;color:var(--muted)}
+.profile-meta-pills span{background:var(--bg-soft);border:1px solid var(--line);padding:5px 10px;border-radius:8px}
 
 .admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
 .admin-stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -278,6 +287,33 @@ header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-fil
 .badge-completed{background:#e7faf2;color:#087a56}
 .badge-cancelled{background:#fdecec;color:#c62828}
 
+/* Admin Chat Split View */
+.admin-chat-grid{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}
+.chat-thread-list{border:1px solid var(--line);border-radius:16px;background:var(--surface);max-height:520px;overflow-y:auto;padding:10px;display:grid;gap:8px}
+.chat-thread-item{border:1px solid var(--line);border-radius:12px;padding:11px;cursor:pointer;text-align:left;background:var(--surface2);color:var(--ink);transition:.15s}
+.chat-thread-item:hover,.chat-thread-item.active{border-color:var(--accent);background:var(--accent-soft)}
+.chat-window-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);display:flex;flex-direction:column;height:520px;overflow:hidden}
+.chat-window-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg-soft)}
+.chat-messages{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.chat-bubble{max-width:78%;padding:10px 13px;border-radius:14px;font-size:12.5px;line-height:1.5;word-wrap:break-word}
+.chat-bubble.me{align-self:flex-end;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border-bottom-right-radius:4px}
+.chat-bubble.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:4px}
+.chat-bubble small{display:block;font-size:10px;opacity:.75;margin-top:4px}
+.chat-input-bar{padding:10px;border-top:1px solid var(--line);display:flex;gap:8px;background:var(--surface)}
+.chat-input-bar input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface2);color:var(--ink);outline:none;font-size:13px}
+
+/* Floating WhatsApp + Live Chat Widget */
+.floating-actions{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.float-row{display:flex;gap:10px;align-items:center}
+.float-wa-btn{background:#25D366;color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:800;font-size:13px;box-shadow:0 10px 26px rgba(37,211,102,.35);display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:.2s}
+.float-wa-btn:hover{transform:translateY(-2px)}
+.float-chat-btn{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:13px;box-shadow:0 10px 26px var(--accent-shadow);display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:.2s}
+.float-chat-btn:hover{transform:translateY(-2px)}
+.live-chat-popup{width:min(360px,92vw);height:470px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 60px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden}
+.live-chat-popup.open{display:flex;animation:fadePage .2s ease}
+.live-chat-header{background:var(--hero-grad);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.live-chat-close{background:#ffffff24;border:0;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-weight:900}
+
 footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
 .footer-grid h4{color:white;margin-top:0}
@@ -288,7 +324,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
 .footer-bottom{border-top:1px solid #ffffff1a;margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#91a2c1;font-size:11px}
 
 @media(max-width:1020px){
-  .hero-grid,.two-col,.order-wrap,.contact-grid,.track-grid,.tools-workspace{grid-template-columns:1fr}
+  .hero-grid,.two-col,.order-wrap,.contact-grid,.track-grid,.tools-workspace,.admin-chat-grid{grid-template-columns:1fr}
   .order-info{position:static}
   .hub-grid{grid-template-columns:1fr 1fr}
   .admin-stats{grid-template-columns:repeat(2,1fr)}
@@ -301,6 +337,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
   .footer-grid{grid-template-columns:1fr 1fr}
   .track-search{flex-direction:column}
   .invoice-row{grid-template-columns:1fr 1fr}
+  .float-wa-btn span,.float-chat-btn span{display:none}
 }
 @media(max-width:480px){
   .service-grid,.jobs,.pricing-grid,.footer-grid,.hub-grid{grid-template-columns:1fr}
@@ -348,7 +385,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
       <button type="button" class="page-btn" data-page="tools">🛠️ CV & Tools</button>
       <button type="button" class="page-btn" data-page="pricing">💎 Pricing</button>
       <button type="button" class="page-btn" data-page="order">📝 Order Form</button>
-      <button type="button" class="page-btn" data-page="track">🔍 My Order</button>
+      <button type="button" class="page-btn" data-page="track">👤 Profile & Orders</button>
       <button type="button" class="page-btn" data-page="contact">📞 Contact</button>
       <button type="button" class="page-btn" data-page="admin">⚙️ Admin</button>
     </div>
@@ -359,7 +396,6 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
 
   <!-- ==================== 1. HOME PAGE ==================== -->
   <section class="page-view active" id="page-home">
-    <!-- Promo Banner Slot (Shown when Banner URL is set with Promo mode) -->
     <div class="home-promo-wrap" id="homePromoWrap" style="display:none">
       <div class="container">
         <div class="home-promo-banner">
@@ -373,7 +409,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
         <div>
           <span class="eyebrow"><span class="dot"></span> <span id="heroEyebrowText">DIGITAL SERVICE CENTER</span></span>
           <h1><span id="heroTitleMain">Make Your Digital Work</span> <span id="heroTitleHighlight">Simple & Smart.</span></h1>
-          <p id="heroDescText">Computer Operator, Professional Graphics Design and Online Application services — connected to a live Cloud Database with real File Upload, Customer Accounts and Admin Management.</p>
+          <p id="heroDescText">Computer Operator, Professional Graphics Design and Online Application services — connected to a live Cloud Database with real File Upload, Payment Verification, Live Chat and Admin Management.</p>
           <div class="hero-buttons">
             <button type="button" class="btn primary" onclick="openPage('order')">Place an Order →</button>
             <button type="button" class="btn outline" onclick="openPage('services')">Explore Services</button>
@@ -381,8 +417,8 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           </div>
           <div class="hero-stats">
             <div class="stat"><strong>Live Cloud</strong><span>Firebase + Cloudinary</span></div>
-            <div class="stat"><strong>9 Pages</strong><span>Button Navigation</span></div>
-            <div class="stat"><strong>4 Themes</strong><span>Dark & Light Mode</span></div>
+            <div class="stat"><strong>Live Chat</strong><span>WhatsApp + Direct Chat</span></div>
+            <div class="stat"><strong>Payments</strong><span>bKash / Nagad / Rocket</span></div>
           </div>
         </div>
         <div class="hero-card">
@@ -393,10 +429,10 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <div class="service-preview">
             <button type="button" class="preview" onclick="openPage('services')"><i>⚡</i><b>Services Page</b><small>Typing, PDF, Design</small></button>
             <button type="button" class="preview" onclick="openPage('tools')"><i>🛠️</i><b>CV & Tools Page</b><small>CV, Invoice, Receipt</small></button>
-            <button type="button" class="preview" onclick="openPage('order')"><i>📤</i><b>Order & Upload</b><small>Send files online</small></button>
-            <button type="button" class="preview" onclick="openPage('track')"><i>📥</i><b>My Order</b><small>Track & Download</small></button>
+            <button type="button" class="preview" onclick="openPage('order')"><i>📤</i><b>Order & Pay</b><small>Upload & Payment</small></button>
+            <button type="button" class="preview" onclick="openPage('track')"><i>👤</i><b>Customer Profile</b><small>Login, Track & Download</small></button>
           </div>
-          <div class="hero-note">✓ Live Cloud Order Saving · ✓ Secure File Upload & Delivery Download</div>
+          <div class="hero-note">✓ Live Chat Support · ✓ Payment Verification · ✓ Secure File Delivery</div>
         </div>
       </div>
     </div>
@@ -404,9 +440,9 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     <div class="trustbar">
       <div class="container trust">
         <span>✓ Cloud Order Storage</span>
-        <span>⌁ Secure File Upload & Download</span>
-        <span>▣ Printable Document Tools</span>
-        <span>◉ Dark & Light Theme</span>
+        <span>💳 bKash / Nagad / Rocket Payment</span>
+        <span>💬 Real-time Live Chat</span>
+        <span>👤 Customer Profile System</span>
       </div>
     </div>
 
@@ -420,10 +456,10 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <button type="button" class="hub-btn" onclick="openPage('jobs')"><span>📢</span><b>Job Circulars</b><small>Live Govt, Private & Admission notices</small></button>
           <button type="button" class="hub-btn" onclick="openPage('tools')"><span>🛠️</span><b>CV & Doc Tools</b><small>Create CV, Application, Receipt, Invoice</small></button>
           <button type="button" class="hub-btn" onclick="openPage('pricing')"><span>💎</span><b>Pricing</b><small>Packages & custom quotation info</small></button>
-          <button type="button" class="hub-btn" onclick="openPage('order')"><span>📝</span><b>Place Order</b><small>Submit work & upload files to cloud</small></button>
-          <button type="button" class="hub-btn" onclick="openPage('track')"><span>🔍</span><b>My Order</b><small>Customer Account, Status & Download</small></button>
-          <button type="button" class="hub-btn" onclick="openPage('contact')"><span>📞</span><b>Contact Us</b><small>WhatsApp, Phone & Email support</small></button>
-          <button type="button" class="hub-btn" onclick="openPage('admin')"><span>⚙️</span><b>Admin Panel</b><small>Orders, Logo, Banner & Site Setup</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('order')"><span>📝</span><b>Place Order & Pay</b><small>Submit work, upload files & pay online</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('track')"><span>👤</span><b>Profile & Orders</b><small>Customer Login, Track, Pay & Download</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('contact')"><span>📞</span><b>Contact Us</b><small>WhatsApp, Live Chat, Phone & Email</small></button>
+          <button type="button" class="hub-btn" onclick="openPage('admin')"><span>⚙️</span><b>Admin Panel</b><small>Orders, Chat, Visitors & Site Setup</small></button>
         </div>
       </div>
     </div>
@@ -433,12 +469,12 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
         <div class="feature-panel">
           <span class="eyebrow">WHY <span id="whyBrandName">DREAM IT</span>?</span>
           <h3>Your work deserves care, accuracy and attention.</h3>
-          <p>Submit your requirements and reference files from anywhere, track progress online, and download finished files directly from your account.</p>
+          <p>Submit your requirements and reference files from anywhere, pay securely via bKash/Nagad/Rocket, chat live with us, and download finished files directly from your profile.</p>
           <div class="feature-points">
             <span><b class="check">✓</b> Cloud order sync</span>
-            <span><b class="check">✓</b> Direct file upload</span>
-            <span><b class="check">✓</b> Digital file delivery</span>
-            <span><b class="check">✓</b> Customer account</span>
+            <span><b class="check">✓</b> Verified payments</span>
+            <span><b class="check">✓</b> Real-time live chat</span>
+            <span><b class="check">✓</b> Customer profile</span>
           </div>
         </div>
         <div class="feature-copy">
@@ -446,9 +482,9 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <h2>How It Works</h2>
           <p>Place your order in a few easy steps using our Order Form page.</p>
           <ul class="feature-list">
-            <li>Create a Customer Account (optional) or order directly</li>
+            <li>Create your Customer Profile (or order quickly as a guest)</li>
             <li>Upload reference photos, PDFs or documents safely</li>
-            <li>Track your Order ID for quotation & live status updates</li>
+            <li>Check quotation and submit payment via bKash / Nagad / Rocket</li>
             <li>Download your completed work once status is Completed</li>
           </ul>
           <button type="button" class="btn primary" onclick="openPage('order')">Start Your Order →</button>
@@ -619,7 +655,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
               <div class="field"><label>Date</label><input name="rdate" type="date"></div>
               <div class="field"><label>Received From *</label><input name="rfrom" required placeholder="Customer / Payer Name"></div>
               <div class="field"><label>Amount (BDT) *</label><input name="ramount" type="number" required placeholder="500"></div>
-              <div class="field"><label>Payment Method</label><select name="rmethod"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank Transfer</option></select></div>
+              <div class="field"><label>Payment Method</label><select name="rmethod"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank Transfer</option></select></div>
               <div class="field"><label>Purpose / For *</label><input name="rfor" required placeholder="e.g. Graphics Design Service"></div>
               <div class="field full"><button class="btn primary" type="submit">Generate Money Receipt</button></div>
             </form>
@@ -668,7 +704,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <div class="breadcrumb">Home / Pricing</div>
         </div>
         <h1>Transparent Pricing & Packages</h1>
-        <p>Final prices depend on document length, complexity, urgency and output format. Request a free quotation before confirming.</p>
+        <p>Final prices depend on document length, complexity, urgency and output format. Request a free quotation before paying.</p>
       </div>
     </div>
 
@@ -692,7 +728,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     </div>
   </section>
 
-  <!-- ==================== 6. PLACE ORDER PAGE ==================== -->
+  <!-- ==================== 6. PLACE ORDER & PAYMENT PAGE ==================== -->
   <section class="page-view" id="page-order">
     <div class="page-banner">
       <div class="container">
@@ -701,7 +737,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <div class="breadcrumb">Home / Order Form</div>
         </div>
         <h1>Place Your Order Online</h1>
-        <p>Submit your work details and upload reference files safely. You will get an Order ID to track status and download finished work.</p>
+        <p>Submit your work details, upload reference files, and optionally submit advance payment right here or later via Order Tracking.</p>
       </div>
     </div>
 
@@ -713,8 +749,9 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <div class="contact-line">☎ &nbsp; <span id="orderPhoneText">+880 1954-315686</span></div>
           <div class="contact-line">✉ &nbsp; <span id="orderEmailText">dreamit.service@gmail.com</span></div>
           <div class="contact-line">◷ &nbsp; <span id="orderHoursText">Online order submission: 24/7</span></div>
+          <div class="contact-line" id="orderPaymentNumbersSidebar"></div>
           <div id="orderUserNotice" style="font-size:12px;margin-top:14px;background:#ffffff18;padding:10px 12px;border-radius:10px">
-            Tip: Sign in on the <b>My Order</b> page to automatically save all your orders in your Customer Account!
+            Tip: Sign in on the <b>Profile & Orders</b> page to automatically save all your orders in your Customer Profile!
           </div>
         </aside>
 
@@ -744,6 +781,24 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
               <div class="field full"><label>Service Details *</label><textarea name="details" required placeholder="Describe your work, text, design idea, required format, etc."></textarea></div>
               <div class="field"><label>Preferred Delivery Date</label><input name="date" type="date"></div>
               <div class="field"><label>Upload Reference Files (Optional)</label><input name="file" id="orderFiles" type="file" multiple><small>Supports Images, PDF, DOC, ZIP (Max 10MB/file).</small></div>
+
+              <div class="field full">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;color:var(--accent)">
+                  <input type="checkbox" id="includeOrderPayment" style="width:auto">
+                  💳 I want to submit advance payment now (bKash / Nagad / Rocket / Bank)
+                </label>
+                <div id="orderPaymentFields" class="pay-inline-box" style="display:none">
+                  <div class="payment-guide-box" id="orderPayGuide"></div>
+                  <div class="form-grid">
+                    <div class="field"><label>Payment Method</label><select id="ordPayMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option><option value="Bank Transfer">Bank Transfer</option></select></div>
+                    <div class="field"><label>Amount Paid (BDT)</label><input id="ordPayAmount" type="number" min="1" placeholder="e.g. 500"></div>
+                    <div class="field"><label>Sender Number</label><input id="ordPaySender" placeholder="01XXXXXXXXX"></div>
+                    <div class="field"><label>Transaction ID (TrxID)</label><input id="ordPayTrx" placeholder="e.g. 9A7B6C5D4E"></div>
+                    <div class="field full"><label>Payment Screenshot (Optional)</label><input id="ordPayShot" type="file" accept="image/*"></div>
+                  </div>
+                </div>
+              </div>
+
               <div class="field full"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" required style="width:auto"> I confirm that the information provided is correct and agree to be contacted.</label></div>
             </div>
             <button class="btn primary" id="orderSubmitBtn" type="submit" style="margin-top:10px">Submit Live Order →</button>
@@ -755,61 +810,94 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     </div>
   </section>
 
-  <!-- ==================== 7. MY ORDER & CUSTOMER ACCOUNT PAGE ==================== -->
+  <!-- ==================== 7. CUSTOMER PROFILE & MY ORDERS PAGE ==================== -->
   <section class="page-view" id="page-track">
     <div class="page-banner">
       <div class="container">
         <div class="banner-top">
           <button type="button" class="back-home-btn" onclick="openPage('home')">← Back to Home</button>
-          <div class="breadcrumb">Home / My Order</div>
+          <div class="breadcrumb">Home / Profile & Orders</div>
         </div>
-        <h1>My Order & Customer Account</h1>
-        <p>Track any order using its Order ID, or Sign In to view all your orders and download completed files.</p>
+        <h1>Customer Profile, Orders & Payment</h1>
+        <p>Track any order by ID, pay via bKash/Nagad/Rocket, or sign in to manage your Customer Profile and downloads.</p>
       </div>
     </div>
 
     <div class="page-section">
       <div class="container track-grid">
+        <!-- Left: Track by Order ID + Payment -->
         <div class="track-card">
-          <h3 style="margin-top:0">Track by Order ID</h3>
-          <p style="font-size:12px;color:var(--muted)">Enter your Order ID (e.g. <b>DI-49201K7</b>) to check live status & download delivered files.</p>
+          <h3 style="margin-top:0">Track & Pay by Order ID</h3>
+          <p style="font-size:12px;color:var(--muted)">Enter your Order ID (e.g. <b>DI-49201K7</b>) to check status, submit payment or download finished files.</p>
           <form id="trackForm" class="track-search">
             <input id="trackInput" required placeholder="Enter Order ID (e.g. DI-...)">
             <button type="submit" class="btn primary">Check</button>
           </form>
-          <div id="trackResult"><p style="font-size:13px;color:var(--muted)">Order details will appear here.</p></div>
+          <div id="trackResult"><p style="font-size:13px;color:var(--muted)">Order details & payment option will appear here.</p></div>
         </div>
 
+        <!-- Right: Full Customer Profile & Auth -->
         <div class="auth-card" id="customerAccountCard">
           <div id="customerLoggedOut">
-            <h3>Customer Account</h3>
-            <p>Login or create a free account to keep all your orders and downloads in one place.</p>
+            <h3>Customer Login & Profile</h3>
+            <p>Sign in or create your customer profile to manage personal details, orders, payments and downloads.</p>
             <div class="tabs" style="margin-bottom:16px">
               <button type="button" class="tab-btn active" id="custLoginTab" onclick="switchCustomerAuth('login')">Login</button>
               <button type="button" class="tab-btn" id="custSignupTab" onclick="switchCustomerAuth('signup')">Create Account</button>
+              <button type="button" class="tab-btn" id="custResetTab" onclick="switchCustomerAuth('reset')">Forgot Password</button>
             </div>
 
             <form id="customerAuthForm" class="form-grid">
               <div class="field full cust-signup-only" style="display:none"><label>Full Name *</label><input id="custName" placeholder="Your full name"></div>
               <div class="field full cust-signup-only" style="display:none"><label>Mobile Number *</label><input id="custPhone" type="tel" placeholder="01XXXXXXXXX"></div>
+              <div class="field full cust-signup-only" style="display:none"><label>Address (Optional)</label><input id="custAddress" placeholder="City / Area"></div>
               <div class="field full"><label>Email *</label><input id="custEmail" type="email" required placeholder="name@example.com"></div>
-              <div class="field full"><label>Password *</label><input id="custPass" type="password" required minlength="6" placeholder="Minimum 6 characters"></div>
+              <div class="field full cust-pass-row"><label>Password *</label><input id="custPass" type="password" required minlength="6" placeholder="Minimum 6 characters"></div>
               <div class="field full"><button type="submit" class="btn primary" id="custAuthSubmitBtn">Sign In →</button></div>
             </form>
+            <div class="msg-box msg-success" id="custAuthSuccess"></div>
             <div class="msg-box msg-error" id="custAuthError"></div>
           </div>
 
           <div id="customerLoggedIn" style="display:none">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-              <div>
-                <h3 style="margin:0">Welcome, <span id="custProfileName">Customer</span></h3>
-                <small id="custProfileEmail" style="color:var(--muted)"></small>
+            <div class="profile-head">
+              <div class="profile-user">
+                <div class="avatar-circle" id="custAvatarCircle">C</div>
+                <div>
+                  <h3 style="margin:0" id="custProfileName">Customer</h3>
+                  <small id="custProfileEmail" style="color:var(--muted)"></small>
+                </div>
               </div>
-              <button type="button" class="btn outline btn-sm" onclick="logoutUser()">Sign Out</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="btn outline btn-sm" onclick="toggleEditProfile()">✏️ Edit Profile</button>
+                <button type="button" class="btn danger btn-sm" onclick="logoutUser()">Sign Out</button>
+              </div>
             </div>
+
+            <div class="profile-meta-pills">
+              <span>☎ <b id="custMetaPhone">Not set</b></span>
+              <span>📍 <b id="custMetaAddress">Not set</b></span>
+            </div>
+
+            <!-- Edit Profile Form -->
+            <form id="editProfileForm" class="pay-inline-box form-grid" style="display:none">
+              <div class="field"><label>Full Name *</label><input id="profEditName" required></div>
+              <div class="field"><label>Mobile Number *</label><input id="profEditPhone" required></div>
+              <div class="field full"><label>Address</label><input id="profEditAddress" placeholder="Your address"></div>
+              <div class="field full">
+                <label>Profile Photo (Optional)</label>
+                <input id="profEditPhotoFile" type="file" accept="image/*">
+              </div>
+              <div class="field full" style="display:flex;flex-direction:row;gap:8px">
+                <button type="submit" class="btn primary btn-sm" id="saveProfileBtn">💾 Save Profile</button>
+                <button type="button" class="btn outline btn-sm" onclick="toggleEditProfile()">Cancel</button>
+              </div>
+            </form>
+            <div class="msg-box msg-success" id="profSaveMsg"></div>
+
             <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <h4 style="margin:0">Your Orders</h4>
+              <h4 style="margin:0">My Order History</h4>
               <button type="button" class="btn outline btn-sm" onclick="loadCustomerOrders()">↻ Refresh</button>
             </div>
             <div id="customerOrdersList" style="margin-top:10px"><p style="font-size:13px;color:var(--muted)">Loading your orders...</p></div>
@@ -828,7 +916,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <div class="breadcrumb">Home / Contact</div>
         </div>
         <h1>Contact <span id="contactBrandHeading">DREAM IT</span></h1>
-        <p>Have questions before placing an order? Reach out to us via Phone, WhatsApp or Email.</p>
+        <p>Have questions before placing an order? Reach out to us via WhatsApp, Live Chat, Phone or Email.</p>
       </div>
     </div>
 
@@ -842,15 +930,18 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
             <b>Business / Address:</b> <span id="contactAddressText">Computer Operator, Graphics Designer & Online Application Center</span><br>
             <b>Service Hours:</b> <span id="contactHoursText">Online Orders 24/7</span>
           </p>
-          <a class="btn primary" id="contactWaBtn" href="https://wa.me/8801954315686" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn primary" id="contactWaBtn" href="https://wa.me/8801954315686" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+            <button type="button" class="btn outline" onclick="toggleLiveChat(true)">💬 Open Live Chat</button>
+          </div>
         </div>
         <div class="contact-box">
-          <h3>Quick Page Buttons</h3>
-          <p>Need a quick document, custom graphics, or online form submission? Jump directly to the right page below.</p>
+          <h3>Payment & Quick Links</h3>
+          <div class="payment-guide-box" id="contactPayInfo"></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button type="button" class="btn outline" onclick="openPage('services')">Services Page</button>
             <button type="button" class="btn outline" onclick="openPage('order')">Order Form Page</button>
-            <button type="button" class="btn outline" onclick="openPage('track')">My Order Page</button>
+            <button type="button" class="btn outline" onclick="openPage('track')">Profile & Orders</button>
           </div>
         </div>
       </div>
@@ -866,7 +957,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <div class="breadcrumb">Home / Admin Panel</div>
         </div>
         <h1>Admin & Super Admin Panel</h1>
-        <p>Manage live orders, job circulars, and edit your site Logo, Banner, Phone Number, Email & all branding setup.</p>
+        <p>Manage Orders & Payments, Reply to Live Chat, View Visitors & Customers, Post Jobs, and Edit Logo/Banner/All Site Settings.</p>
       </div>
     </div>
 
@@ -909,18 +1000,20 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
           <div class="admin-stats">
             <div class="admin-stat"><b id="totalOrders">0</b><small>Total Orders</small></div>
             <div class="admin-stat"><b id="pendingOrders">0</b><small>Pending / Active</small></div>
-            <div class="admin-stat"><b id="completedOrders">0</b><small>Completed</small></div>
-            <div class="admin-stat"><b id="cancelledOrders">0</b><small>Cancelled</small></div>
+            <div class="admin-stat"><b id="verifiedPayCount">0</b><small>Verified Payments</small></div>
+            <div class="admin-stat"><b id="visitorTotalCount">0</b><small>Website Visits Logged</small></div>
           </div>
 
           <div class="tabs" style="margin-bottom:18px" id="adminSectionTabs">
-            <button type="button" class="tab-btn active" onclick="switchAdminTab('orders', this)">📦 Orders Management</button>
-            <button type="button" class="tab-btn" onclick="switchAdminTab('jobs', this)">📢 Manage Job Circulars</button>
-            <button type="button" class="tab-btn" onclick="switchAdminTab('settings', this)">🎨 Site Settings (Logo, Banner & Info)</button>
-            <button type="button" class="tab-btn" id="superAdminTabBtn" style="display:none" onclick="switchAdminTab('superadmin', this)">🛡️ Super Admin (Admins)</button>
+            <button type="button" class="tab-btn active" onclick="switchAdminTab('orders', this)">📦 Orders & Payments</button>
+            <button type="button" class="tab-btn" onclick="switchAdminTab('chats', this)">💬 Live Chat <span id="adminChatUnreadBadge"></span></button>
+            <button type="button" class="tab-btn" onclick="switchAdminTab('visitors', this)">👥 Visitors & Customers</button>
+            <button type="button" class="tab-btn" onclick="switchAdminTab('jobs', this)">📢 Job Circulars</button>
+            <button type="button" class="tab-btn" onclick="switchAdminTab('settings', this)">🎨 Site Settings</button>
+            <button type="button" class="tab-btn" id="superAdminTabBtn" style="display:none" onclick="switchAdminTab('superadmin', this)">🛡️ Super Admin</button>
           </div>
 
-          <!-- Tab 1: Orders -->
+          <!-- Tab 1: Orders & Payments -->
           <div id="adminTab-orders">
             <div class="filter-bar">
               <div class="tabs" id="adminOrderFilterTabs">
@@ -928,14 +1021,64 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
                 <button type="button" class="tab-btn" data-ostatus="Pending">Pending</button>
                 <button type="button" class="tab-btn" data-ostatus="In Progress">In Progress</button>
                 <button type="button" class="tab-btn" data-ostatus="Completed">Completed</button>
-                <button type="button" class="tab-btn" data-ostatus="Cancelled">Cancelled</button>
+                <button type="button" class="tab-btn" data-ostatus="pay_pending">💳 Verify Payment</button>
               </div>
-              <input type="text" id="adminOrderSearch" class="search-input" placeholder="Search ID, name or phone...">
+              <input type="text" id="adminOrderSearch" class="search-input" placeholder="Search ID, name, TrxID or phone...">
             </div>
             <div id="adminOrders"><p style="font-size:13px;color:var(--muted)">Loading orders...</p></div>
           </div>
 
-          <!-- Tab 2: Job Circular Manager -->
+          <!-- Tab 2: Live Chat Inbox -->
+          <div id="adminTab-chats" style="display:none">
+            <div class="admin-chat-grid">
+              <div class="chat-thread-list" id="adminChatThreadList">
+                <p style="font-size:12px;color:var(--muted);margin:6px">Loading chat threads...</p>
+              </div>
+              <div class="chat-window-card">
+                <div class="chat-window-head">
+                  <div>
+                    <b id="adminActiveChatName">Select a chat thread</b>
+                    <small id="adminActiveChatMeta" style="display:block;color:var(--muted);font-size:11px"></small>
+                  </div>
+                  <button type="button" class="btn danger btn-sm" id="adminDeleteChatBtn" style="display:none" onclick="deleteActiveAdminChat()">Delete Chat</button>
+                </div>
+                <div class="chat-messages" id="adminChatMessages">
+                  <p style="font-size:13px;color:var(--muted);margin:auto">Click any customer conversation on the left to reply live.</p>
+                </div>
+                <form id="adminChatReplyForm" class="chat-input-bar">
+                  <input id="adminChatReplyInput" placeholder="Type reply to customer..." disabled>
+                  <button type="submit" class="btn primary btn-sm" id="adminChatReplyBtn" disabled>Send →</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Visitors & Registered Customers -->
+          <div id="adminTab-visitors" style="display:none">
+            <div class="admin-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                <div>
+                  <h3 style="margin:0">Registered Customers (<span id="regCustomersCount">0</span>)</h3>
+                  <small style="color:var(--muted)">All customers who created an account on your website.</small>
+                </div>
+                <button type="button" class="btn outline btn-sm" onclick="loadAdminVisitorsAndCustomers()">↻ Refresh Data</button>
+              </div>
+              <div id="adminCustomersList" style="margin-top:12px"></div>
+            </div>
+
+            <div class="admin-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                <div>
+                  <h3 style="margin:0">Website Visitor Logs (<span id="visitorsListCount">0</span>)</h3>
+                  <small style="color:var(--muted)">Tracks visitor session, device, timezone, pages viewed & logged-in customer details.</small>
+                </div>
+                <input type="text" id="adminVisitorSearch" class="search-input" placeholder="Filter visitors..." style="min-width:180px">
+              </div>
+              <div id="adminVisitorsList" style="margin-top:12px"></div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Job Circular Manager -->
           <div id="adminTab-jobs" style="display:none">
             <div class="admin-box">
               <h3 style="margin-top:0">Post New Job Circular</h3>
@@ -951,31 +1094,22 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
             <div id="adminJobsList" style="margin-top:16px"></div>
           </div>
 
-          <!-- Tab 3: Site Settings (Logo, Banner, Contact, All Setup) -->
+          <!-- Tab 5: Site Settings (Logo, Banner, Contact, Payment Setup) -->
           <div id="adminTab-settings" style="display:none">
             <div class="admin-box">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
                 <div>
-                  <h3 style="margin:0">Website Setup — Logo, Banner & Contact Info</h3>
-                  <small style="color:var(--muted)">Upload Logo & Banner to Cloudinary and edit your Business Name, Number, Email & Hero text live.</small>
+                  <h3 style="margin:0">Website Setup — Logo, Banner, Contact & Payments</h3>
+                  <small style="color:var(--muted)">Upload Logo & Banner to Cloudinary and edit your Business Name, Number, Email & Payment Numbers live.</small>
                 </div>
                 <button type="button" class="btn outline btn-sm" onclick="resetSiteSettingsToDefault()">↺ Reset Default</button>
               </div>
 
               <form id="siteSettingsForm" class="form-grid">
                 <div class="settings-divider">1. Brand & Logo Setup</div>
-                <div class="field">
-                  <label>Brand Name *</label>
-                  <input id="setBrandName" required placeholder="DREAM IT">
-                </div>
-                <div class="field">
-                  <label>Brand Subtitle</label>
-                  <input id="setBrandSubtitle" placeholder="DIGITAL SERVICE CENTER">
-                </div>
-                <div class="field full">
-                  <label>Topbar Tagline</label>
-                  <input id="setTopbarText" placeholder="✦ Your Trusted Digital Service Partner · Live Cloud Edition">
-                </div>
+                <div class="field"><label>Brand Name *</label><input id="setBrandName" required placeholder="DREAM IT"></div>
+                <div class="field"><label>Brand Subtitle</label><input id="setBrandSubtitle" placeholder="DIGITAL SERVICE CENTER"></div>
+                <div class="field full"><label>Topbar Tagline</label><input id="setTopbarText" placeholder="✦ Your Trusted Digital Service Partner · Live Cloud Edition"></div>
 
                 <div class="field full">
                   <label>Site Logo (Upload Image or Paste URL)</label>
@@ -1013,48 +1147,24 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
                     <option value="hero_bg">Hero Background (Behind Hero Text)</option>
                   </select>
                 </div>
-                <div class="field">
-                  <label>Hero Badge / Eyebrow</label>
-                  <input id="setHeroEyebrow" placeholder="DIGITAL SERVICE CENTER">
-                </div>
-                <div class="field">
-                  <label>Hero Headline (Part 1)</label>
-                  <input id="setHeroTitle" placeholder="Make Your Digital Work">
-                </div>
-                <div class="field">
-                  <label>Hero Headline (Highlighted Part 2)</label>
-                  <input id="setHeroHighlight" placeholder="Simple & Smart.">
-                </div>
-                <div class="field full">
-                  <label>Hero Description</label>
-                  <textarea id="setHeroDesc" placeholder="Describe your digital services..."></textarea>
-                </div>
+                <div class="field"><label>Hero Badge / Eyebrow</label><input id="setHeroEyebrow" placeholder="DIGITAL SERVICE CENTER"></div>
+                <div class="field"><label>Hero Headline (Part 1)</label><input id="setHeroTitle" placeholder="Make Your Digital Work"></div>
+                <div class="field"><label>Hero Headline (Highlighted Part 2)</label><input id="setHeroHighlight" placeholder="Simple & Smart."></div>
+                <div class="field full"><label>Hero Description</label><textarea id="setHeroDesc" placeholder="Describe your digital services..."></textarea></div>
 
                 <div class="settings-divider">3. Contact Numbers, Email & Footer</div>
-                <div class="field">
-                  <label>Display Phone Number *</label>
-                  <input id="setPhone" required placeholder="+880 1954-315686">
-                </div>
-                <div class="field">
-                  <label>WhatsApp Number (Country code, digits only)</label>
-                  <input id="setWhatsapp" placeholder="8801954315686">
-                </div>
-                <div class="field">
-                  <label>Contact Email *</label>
-                  <input id="setEmail" type="email" required placeholder="dreamit.service@gmail.com">
-                </div>
-                <div class="field">
-                  <label>Service Hours</label>
-                  <input id="setHours" placeholder="Online Orders 24/7">
-                </div>
-                <div class="field full">
-                  <label>Business / Shop Address</label>
-                  <input id="setAddress" placeholder="Computer Operator, Graphics Designer & Online Application Center">
-                </div>
-                <div class="field full">
-                  <label>Footer About Text</label>
-                  <textarea id="setFooterDesc" placeholder="Short description in footer..."></textarea>
-                </div>
+                <div class="field"><label>Display Phone Number *</label><input id="setPhone" required placeholder="+880 1954-315686"></div>
+                <div class="field"><label>WhatsApp Number (Country code, digits only)</label><input id="setWhatsapp" placeholder="8801954315686"></div>
+                <div class="field"><label>Contact Email *</label><input id="setEmail" type="email" required placeholder="dreamit.service@gmail.com"></div>
+                <div class="field"><label>Service Hours</label><input id="setHours" placeholder="Online Orders 24/7"></div>
+                <div class="field full"><label>Business / Shop Address</label><input id="setAddress" placeholder="Computer Operator, Graphics Designer & Online Application Center"></div>
+                <div class="field full"><label>Footer About Text</label><textarea id="setFooterDesc" placeholder="Short description in footer..."></textarea></div>
+
+                <div class="settings-divider">4. Payment Numbers (Shown to Customers)</div>
+                <div class="field"><label>bKash Number & Type</label><input id="setBkash" placeholder="01954-315686 (Personal)"></div>
+                <div class="field"><label>Nagad Number & Type</label><input id="setNagad" placeholder="01954-315686 (Personal)"></div>
+                <div class="field"><label>Rocket Number & Type</label><input id="setRocket" placeholder="Optional"></div>
+                <div class="field"><label>Bank / Extra Payment Note</label><input id="setBankInfo" placeholder="Send Money / Cash In & submit TrxID"></div>
 
                 <div class="field full" style="margin-top:6px">
                   <button type="submit" class="btn primary" id="saveSettingsBtn">💾 Save All Site Settings</button>
@@ -1065,7 +1175,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
             </div>
           </div>
 
-          <!-- Tab 4: Super Admin (Manage Admins) -->
+          <!-- Tab 6: Super Admin -->
           <div id="adminTab-superadmin" style="display:none">
             <div class="admin-box">
               <h3 style="margin-top:0">Super Admin — Manage Staff Admins</h3>
@@ -1091,6 +1201,45 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
 
 </main>
 
+<!-- ==================== FLOATING WHATSAPP + LIVE CHAT WIDGET ==================== -->
+<div class="floating-actions">
+  <div class="live-chat-popup" id="liveChatPopup">
+    <div class="live-chat-header">
+      <div>
+        <b style="font-size:14px" id="chatHeaderBrand">DREAM IT Live Support</b>
+        <small style="display:block;font-size:11px;color:#a7f3d0">● Online · Instant Cloud Chat</small>
+      </div>
+      <button type="button" class="live-chat-close" onclick="toggleLiveChat(false)">✕</button>
+    </div>
+
+    <div id="liveChatStartPane" style="padding:18px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center">
+      <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.6">Start a live chat with our support team. Enter your name below to begin:</p>
+      <form id="liveChatStartForm" style="display:grid;gap:10px">
+        <div class="field"><label>Your Name *</label><input id="chatGuestName" required placeholder="e.g. Rahim"></div>
+        <div class="field"><label>Phone / Email (Optional)</label><input id="chatGuestPhone" placeholder="01XXXXXXXXX"></div>
+        <button type="submit" class="btn primary">Start Live Chat →</button>
+      </form>
+    </div>
+
+    <div id="liveChatRoomPane" style="display:none;flex-direction:column;flex:1;overflow:hidden">
+      <div class="chat-messages" id="liveChatMessages"></div>
+      <form id="liveChatSendForm" class="chat-input-bar">
+        <input id="liveChatInput" required placeholder="Write a message...">
+        <button type="submit" class="btn primary btn-sm">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="float-row">
+    <a class="float-wa-btn" id="floatingWaBtn" href="https://wa.me/8801954315686" target="_blank" rel="noopener" title="Chat on WhatsApp">
+      📲 <span>WhatsApp</span>
+    </a>
+    <button type="button" class="float-chat-btn" onclick="toggleLiveChat()">
+      💬 <span>Live Chat</span>
+    </button>
+  </div>
+</div>
+
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -1111,7 +1260,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
         <h4>Utilities</h4>
         <button type="button" class="footer-link-btn" onclick="openPage('tools')">CV & Document Maker</button>
         <button type="button" class="footer-link-btn" onclick="openPage('order')">Place an Order</button>
-        <button type="button" class="footer-link-btn" onclick="openPage('track')">My Order & Account</button>
+        <button type="button" class="footer-link-btn" onclick="openPage('track')">Profile & Orders</button>
       </div>
       <div>
         <h4>Support</h4>
@@ -1122,7 +1271,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> <span id="footerBrandCopy">DREAM IT</span>. All rights reserved.</span>
-      <span>Powered by Firebase & Cloudinary · Multi-Page Live Admin Edition</span>
+      <span>Powered by Firebase & Cloudinary · Live Chat & Payment Edition</span>
     </div>
   </div>
 </footer>
@@ -1131,11 +1280,11 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:44px 0 20px}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword,
-  createUserWithEmailAndPassword, signOut, updateProfile
+  createUserWithEmailAndPassword, signOut, updateProfile, sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc,
-  collection, getDocs, query, where, serverTimestamp
+  collection, getDocs, query, where, orderBy, onSnapshot, arrayUnion, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 /* ==================== FIREBASE & CLOUDINARY CONFIG ==================== */
@@ -1169,13 +1318,17 @@ const DEFAULT_SITE_SETTINGS = {
   heroEyebrow: 'DIGITAL SERVICE CENTER',
   heroTitle: 'Make Your Digital Work',
   heroHighlight: 'Simple & Smart.',
-  heroDesc: 'Computer Operator, Professional Graphics Design and Online Application services — connected to a live Cloud Database with real File Upload, Customer Accounts and Admin Management.',
+  heroDesc: 'Computer Operator, Professional Graphics Design and Online Application services — connected to a live Cloud Database with real File Upload, Payment Verification, Live Chat and Admin Management.',
   phone: '+880 1954-315686',
   whatsapp: '8801954315686',
   email: 'dreamit.service@gmail.com',
   address: 'Computer Operator, Graphics Designer & Online Application Center',
   hours: 'Online Orders 24/7',
-  footerDesc: 'Your trusted partner for computer operation, creative design and online application assistance.'
+  footerDesc: 'Your trusted partner for computer operation, creative design and online application assistance.',
+  bkash: '01954-315686 (Personal)',
+  nagad: '01954-315686 (Personal)',
+  rocket: '',
+  bankInfo: 'Send Money & enter your Transaction ID (TrxID) to verify payment.'
 };
 
 let currentSiteSettings = { ...DEFAULT_SITE_SETTINGS };
@@ -1192,20 +1345,27 @@ function setBrandMarkElement(el, logoUrl, brandName) {
   }
 }
 
+function buildPaymentGuideHtml(s) {
+  const lines = [];
+  if (s.bkash) lines.push(`<b>bKash:</b> ${escapeHtml(s.bkash)}`);
+  if (s.nagad) lines.push(`<b>Nagad:</b> ${escapeHtml(s.nagad)}`);
+  if (s.rocket) lines.push(`<b>Rocket:</b> ${escapeHtml(s.rocket)}`);
+  if (s.bankInfo) lines.push(`<small style="color:var(--muted)">${escapeHtml(s.bankInfo)}</small>`);
+  return lines.length ? lines.join('<br>') : 'Contact us for payment numbers.';
+}
+
 function applySiteSettings(raw = {}) {
   const s = { ...DEFAULT_SITE_SETTINGS, ...raw };
   currentSiteSettings = s;
 
   document.title = `${s.brandName} | ${s.brandSubtitle || 'Digital Service Center'}`;
 
-  // Topbar
   $('#topTagline').textContent = s.topbarText;
   const telDigits = (s.phone || '').replace(/[^0-9+]/g, '');
   $('#topPhoneLink').href = 'tel:' + telDigits;
   $('#topPhoneLink').textContent = s.phone;
   $('#topEmailText').textContent = s.email;
 
-  // Brand Logo & Name (Header & Footer)
   setBrandMarkElement($('#headerBrandMark'), s.logoUrl, s.brandName);
   setBrandMarkElement($('#footerBrandMark'), s.logoUrl, s.brandName);
   $('#headerBrandName').textContent = s.brandName;
@@ -1216,12 +1376,10 @@ function applySiteSettings(raw = {}) {
   $('#footerDescText').textContent = s.footerDesc;
   $('#whyBrandName').textContent = s.brandName;
   $('#contactBrandHeading').textContent = s.brandName;
+  $('#chatHeaderBrand').textContent = `${s.brandName} Live Support`;
 
-  if ($('#siteFavicon')) {
-    $('#siteFavicon').href = s.logoUrl ? s.logoUrl.trim() : '';
-  }
+  if ($('#siteFavicon')) $('#siteFavicon').href = s.logoUrl ? s.logoUrl.trim() : '';
 
-  // Banner & Hero
   const heroEl = $('#homeHeroSection');
   const promoWrap = $('#homePromoWrap');
   const promoImg = $('#homePromoImg');
@@ -1245,7 +1403,6 @@ function applySiteSettings(raw = {}) {
   $('#heroTitleHighlight').textContent = s.heroHighlight;
   $('#heroDescText').textContent = s.heroDesc;
 
-  // Contact & Order Sidebar & WhatsApp
   const waClean = (s.whatsapp || s.phone || '').replace(/[^0-9]/g, '');
   const waFinal = waClean.startsWith('0') ? '88' + waClean : waClean;
   const waHref = 'https://wa.me/' + waFinal;
@@ -1259,6 +1416,12 @@ function applySiteSettings(raw = {}) {
   $('#contactHoursText').textContent = s.hours;
   $('#contactWaBtn').href = waHref;
   $('#footerWaLink').href = waHref;
+  $('#floatingWaBtn').href = waHref;
+
+  const guideHtml = buildPaymentGuideHtml(s);
+  $('#orderPayGuide').innerHTML = guideHtml;
+  $('#contactPayInfo').innerHTML = `<b>Payment Numbers:</b><br>${guideHtml}`;
+  $('#orderPaymentNumbersSidebar').innerHTML = `💳 &nbsp; <b>Payment:</b><br><span style="font-size:12px;color:#dbeafe">${guideHtml}</span>`;
 }
 
 function populateSettingsForm(s) {
@@ -1278,6 +1441,10 @@ function populateSettingsForm(s) {
   $('#setAddress').value = s.address || '';
   $('#setHours').value = s.hours || '';
   $('#setFooterDesc').value = s.footerDesc || '';
+  $('#setBkash').value = s.bkash || '';
+  $('#setNagad').value = s.nagad || '';
+  $('#setRocket').value = s.rocket || '';
+  $('#setBankInfo').value = s.bankInfo || '';
   refreshSettingsPreviews();
 }
 
@@ -1328,6 +1495,52 @@ async function loadSiteSettings() {
   }
 }
 
+/* ==================== VISITOR ANALYTICS TRACKING ==================== */
+function getVisitId() {
+  let id = sessionStorage.getItem('dreamit_visit_id');
+  if (!id) {
+    id = 'vis_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+    sessionStorage.setItem('dreamit_visit_id', id);
+  }
+  return id;
+}
+
+function detectBrowserName() {
+  const ua = navigator.userAgent;
+  if (ua.includes('Edg')) return 'Edge';
+  if (ua.includes('Chrome')) return 'Chrome';
+  if (ua.includes('Firefox')) return 'Firefox';
+  if (ua.includes('Safari')) return 'Safari';
+  return 'Browser';
+}
+
+async function trackVisitorPage(pageId) {
+  try {
+    const visitId = getVisitId();
+    const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    const user = auth.currentUser;
+    const payload = {
+      visitId,
+      device: isMobile ? 'Mobile' : 'Desktop',
+      browser: detectBrowserName(),
+      screen: `${window.screen.width}x${window.screen.height}`,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+      language: navigator.language || '',
+      referrer: document.referrer || 'Direct',
+      pagesViewed: arrayUnion(pageId),
+      lastPage: pageId,
+      lastActiveAtMs: Date.now(),
+      lastActiveText: new Date().toLocaleString()
+    };
+    if (user) {
+      payload.customerUid = user.uid;
+      payload.customerEmail = user.email || '';
+      payload.customerName = user.displayName || '';
+    }
+    await setDoc(doc(db, 'visitors', visitId), payload, { merge: true });
+  } catch {}
+}
+
 /* ==================== THEME & COLOR SWITCHER ==================== */
 function applyTheme(mode) {
   document.documentElement.setAttribute('data-theme', mode);
@@ -1355,7 +1568,7 @@ const PAGES = [
   { id: 'tools', label: 'CV & Tools' },
   { id: 'pricing', label: 'Pricing' },
   { id: 'order', label: 'Order Form' },
-  { id: 'track', label: 'My Order' },
+  { id: 'track', label: 'Profile & Orders' },
   { id: 'contact', label: 'Contact' },
   { id: 'admin', label: 'Admin' }
 ];
@@ -1382,6 +1595,7 @@ function openPage(pageId, shouldScroll = true) {
   `;
 
   if (pageId === 'jobs') loadPublicJobs();
+  trackVisitorPage(pageId);
   try { history.replaceState(null, '', '#' + pageId); } catch {}
   if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1407,6 +1621,15 @@ function statusBadge(status) {
   else if (s === 'completed') cls = 'badge-completed';
   else if (s === 'cancelled') cls = 'badge-cancelled';
   return `<span class="badge ${cls}">${escapeHtml(status || 'Pending')}</span>`;
+}
+
+function paymentBadge(payStatus) {
+  const s = (payStatus || 'Unpaid').toLowerCase();
+  let cls = 'badge-pending';
+  if (s.includes('paid') || s.includes('verified')) cls = 'badge-completed';
+  else if (s.includes('reject')) cls = 'badge-cancelled';
+  else if (s === 'unpaid') cls = 'badge-progress';
+  return `<span class="badge ${cls}">💳 ${escapeHtml(payStatus || 'Unpaid')}</span>`;
 }
 
 function generateOrderId() {
@@ -1582,7 +1805,11 @@ $('#invoiceForm').addEventListener('submit', e => {
   $('#invoicePreview').innerHTML = `<div style="display:flex;justify-content:space-between;border-bottom:2px solid #101a35;padding-bottom:10px;margin-bottom:14px"><div><h2 style="margin:0">INVOICE</h2><small>${escapeHtml(currentSiteSettings.brandName)} ${escapeHtml(currentSiteSettings.brandSubtitle)}</small></div><div style="text-align:right;font-size:13px"><b>Invoice:</b> ${escapeHtml(d.ino)}<br><b>Date:</b> ${escapeHtml(d.idate || new Date().toLocaleDateString())}</div></div><p style="font-size:13px"><strong>Bill To:</strong> ${escapeHtml(d.ito)} ${d.iphone ? '(' + escapeHtml(d.iphone) + ')' : ''}</p><table style="width:100%;border-collapse:collapse;margin-top:10px"><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead><tbody>${rowsHtml}</tbody></table><h3 style="text-align:right;margin-top:14px">Grand Total: ৳${total}/-</h3>`;
 });
 
-/* ==================== LIVE ORDER SUBMISSION ==================== */
+/* ==================== LIVE ORDER & PAYMENT SUBMISSION ==================== */
+$('#includeOrderPayment').addEventListener('change', e => {
+  $('#orderPaymentFields').style.display = e.target.checked ? 'block' : 'none';
+});
+
 $('#orderForm').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.currentTarget;
@@ -1603,6 +1830,25 @@ $('#orderForm').addEventListener('submit', async e => {
       }
     }
 
+    let payStatus = 'Unpaid';
+    let payMethod = '', paySender = '', payTrxId = '', payAmount = '', payShotUrl = '';
+    if ($('#includeOrderPayment').checked) {
+      payMethod = $('#ordPayMethod').value;
+      paySender = $('#ordPaySender').value.trim();
+      payTrxId = $('#ordPayTrx').value.trim();
+      payAmount = $('#ordPayAmount').value.trim();
+      if (!paySender || !payTrxId || !payAmount) {
+        throw new Error('Please fill in Amount, Sender Number and TrxID for payment.');
+      }
+      const shotFile = $('#ordPayShot').files?.[0];
+      if (shotFile) {
+        btn.textContent = 'Uploading payment screenshot...';
+        const shotRes = await uploadToCloudinary(shotFile);
+        payShotUrl = shotRes.url;
+      }
+      payStatus = 'Pending Verification';
+    }
+
     btn.textContent = 'Saving order...';
     const formData = Object.fromEntries(new FormData(f).entries());
     const orderId = generateOrderId();
@@ -1621,6 +1867,13 @@ $('#orderForm').addEventListener('submit', async e => {
       adminNote: '',
       referenceFiles: uploadedFiles,
       deliveryFiles: [],
+      paymentStatus: payStatus,
+      paymentMethod: payMethod,
+      paymentSender: paySender,
+      paymentTrxId: payTrxId,
+      paymentAmount: payAmount,
+      paymentScreenshot: payShotUrl,
+      paymentSubmittedAt: payStatus === 'Pending Verification' ? new Date().toLocaleString() : '',
       customerUid: user ? user.uid : null,
       createdAtMs: Date.now(),
       createdAtText: new Date().toLocaleString(),
@@ -1632,42 +1885,114 @@ $('#orderForm').addEventListener('submit', async e => {
     $('#orderSuccess').style.display = 'block';
     $('#orderSuccess').innerHTML = `
       <strong>Order placed successfully! 🎉</strong><br>
-      Your Order ID: <b style="font-size:15px">${escapeHtml(orderId)}</b> (Save this ID to track your order)<br>
-      ${uploadedFiles.length ? `Uploaded ${uploadedFiles.length} file(s) safely.<br>` : ''}
-      <button type="button" class="btn primary btn-sm" style="margin-top:8px" onclick="trackThisOrder('${escapeHtml(orderId)}')">Track Order Now →</button>
+      Your Order ID: <b style="font-size:15px">${escapeHtml(orderId)}</b> (Save this ID to track & pay)<br>
+      ${uploadedFiles.length ? `Uploaded ${uploadedFiles.length} reference file(s).<br>` : ''}
+      ${payStatus === 'Pending Verification' ? `Payment TrxID (${escapeHtml(payTrxId)}) submitted for verification.<br>` : ''}
+      <button type="button" class="btn primary btn-sm" style="margin-top:8px" onclick="trackThisOrder('${escapeHtml(orderId)}')">Track / Pay Order →</button>
     `;
     f.reset();
+    $('#orderPaymentFields').style.display = 'none';
     if (user) {
       prefillCustomerForm(user);
       loadCustomerOrders();
     }
   } catch (err) {
     $('#orderError').style.display = 'block';
-    $('#orderError').textContent = 'Error: ' + (err.message || 'Could not submit order. Check internet & rules.');
+    $('#orderError').textContent = 'Error: ' + (err.message || 'Could not submit order.');
   } finally {
     btn.disabled = false;
     btn.textContent = 'Submit Live Order →';
   }
 });
 
-/* ==================== TRACK ORDER & CUSTOMER ACCOUNT ==================== */
-function renderOrderCardForCustomer(o) {
+/* ==================== TRACK ORDER, INLINE PAYMENT & CUSTOMER PROFILE ==================== */
+function renderOrderCardForCustomer(o, prefix = 'trk') {
+  const safeId = escapeHtml(o.orderId);
+  const canPay = !o.paymentStatus || o.paymentStatus === 'Unpaid' || o.paymentStatus === 'Rejected';
   return `
     <div class="order-row">
       <div class="order-row-top">
-        <b>${escapeHtml(o.orderId)} — ${escapeHtml(o.service)}</b>
-        ${statusBadge(o.status)}
+        <b>${safeId} — ${escapeHtml(o.service)}</b>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${statusBadge(o.status)}
+          ${paymentBadge(o.paymentStatus)}
+        </div>
       </div>
       <div><b>Customer:</b> ${escapeHtml(o.name)} (${escapeHtml(o.phone)})</div>
       <div><b>Price / Quote:</b> ${escapeHtml(o.price || 'Pending Quote')}</div>
       ${o.date ? `<div><b>Preferred Delivery:</b> ${escapeHtml(o.date)}</div>` : ''}
       ${o.adminNote ? `<div style="margin-top:6px;color:var(--accent)"><b>Admin Note:</b> ${escapeHtml(o.adminNote)}</div>` : ''}
+      ${o.paymentTrxId ? `<div style="margin-top:6px;font-size:12px"><b>Payment Info:</b> ${escapeHtml(o.paymentMethod)} · ৳${escapeHtml(o.paymentAmount)} · TrxID: <b>${escapeHtml(o.paymentTrxId)}</b> (${escapeHtml(o.paymentSender)})</div>` : ''}
       <div class="order-details-text">${escapeHtml(o.details)}</div>
       ${renderFilesChips(o.referenceFiles, false)}
       ${o.deliveryFiles && o.deliveryFiles.length ? `<div style="margin-top:10px"><b style="font-size:11.5px;color:#065f46">Finished Work Ready:</b>${renderFilesChips(o.deliveryFiles, true)}</div>` : ''}
+
+      ${canPay ? `
+        <div style="margin-top:10px">
+          <button type="button" class="btn primary btn-sm" onclick="toggleOrderPayBox('${prefix}-${safeId}')">💳 Pay Now / Submit TrxID</button>
+          <div id="paybox-${prefix}-${safeId}" class="pay-inline-box" style="display:none">
+            <div class="payment-guide-box">${buildPaymentGuideHtml(currentSiteSettings)}</div>
+            <div class="form-grid">
+              <div class="field"><label>Method</label><select id="pm-${prefix}-${safeId}"><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option><option value="Bank Transfer">Bank Transfer</option></select></div>
+              <div class="field"><label>Amount (BDT) *</label><input id="pa-${prefix}-${safeId}" type="number" min="1" placeholder="e.g. 300"></div>
+              <div class="field"><label>Sender Number *</label><input id="ps-${prefix}-${safeId}" placeholder="01XXXXXXXXX"></div>
+              <div class="field"><label>TrxID *</label><input id="pt-${prefix}-${safeId}" placeholder="Transaction ID"></div>
+              <div class="field full"><label>Screenshot (Optional)</label><input id="pf-${prefix}-${safeId}" type="file" accept="image/*"></div>
+              <div class="field full"><button type="button" class="btn success-btn btn-sm" onclick="submitCustomerOrderPayment('${safeId}','${prefix}',this)">Submit Payment Proof →</button></div>
+            </div>
+          </div>
+        </div>
+      ` : ''}
+
       <div style="color:var(--muted);font-size:11px;margin-top:8px">Submitted: ${escapeHtml(o.createdAtText || '')}</div>
     </div>
   `;
+}
+
+function toggleOrderPayBox(key) {
+  const el = $(`#paybox-${key}`);
+  if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+async function submitCustomerOrderPayment(orderId, prefix, btnEl) {
+  const paymentMethod = $(`#pm-${prefix}-${orderId}`).value;
+  const paymentAmount = $(`#pa-${prefix}-${orderId}`).value.trim();
+  const paymentSender = $(`#ps-${prefix}-${orderId}`).value.trim();
+  const paymentTrxId = $(`#pt-${prefix}-${orderId}`).value.trim();
+  const file = $(`#pf-${prefix}-${orderId}`).files?.[0];
+
+  if (!paymentAmount || !paymentSender || !paymentTrxId) {
+    alert('Please enter Amount, Sender Number and TrxID.');
+    return;
+  }
+
+  btnEl.disabled = true;
+  btnEl.textContent = 'Submitting...';
+  try {
+    let paymentScreenshot = '';
+    if (file) {
+      btnEl.textContent = 'Uploading screenshot...';
+      const up = await uploadToCloudinary(file);
+      paymentScreenshot = up.url;
+    }
+    await updateDoc(doc(db, 'orders', orderId), {
+      paymentStatus: 'Pending Verification',
+      paymentMethod,
+      paymentAmount,
+      paymentSender,
+      paymentTrxId,
+      paymentScreenshot,
+      paymentSubmittedAt: new Date().toLocaleString()
+    });
+    alert('Payment submitted! Admin will verify it shortly.');
+    if ($('#trackInput').value.trim().toUpperCase() === orderId) runTrackSearch(orderId);
+    if (auth.currentUser) loadCustomerOrders();
+  } catch (err) {
+    alert('Payment error: ' + err.message);
+  } finally {
+    btnEl.disabled = false;
+    btnEl.textContent = 'Submit Payment Proof →';
+  }
 }
 
 function trackThisOrder(id) {
@@ -1691,7 +2016,7 @@ async function runTrackSearch(orderId) {
       $('#trackResult').innerHTML = `<div class="msg-box msg-error" style="display:block">No order found with ID <b>${escapeHtml(cleanId)}</b>. Please check your Order ID carefully.</div>`;
       return;
     }
-    $('#trackResult').innerHTML = renderOrderCardForCustomer(snap.data());
+    $('#trackResult').innerHTML = renderOrderCardForCustomer(snap.data(), 'trk');
   } catch (err) {
     $('#trackResult').innerHTML = `<div class="msg-box msg-error" style="display:block">Error checking order: ${escapeHtml(err.message)}</div>`;
   }
@@ -1702,17 +2027,29 @@ window.switchCustomerAuth = function(mode) {
   custAuthMode = mode;
   $('#custLoginTab').classList.toggle('active', mode === 'login');
   $('#custSignupTab').classList.toggle('active', mode === 'signup');
+  $('#custResetTab').classList.toggle('active', mode === 'reset');
+
   $$('.cust-signup-only').forEach(el => el.style.display = mode === 'signup' ? 'flex' : 'none');
+  $$('.cust-pass-row').forEach(el => el.style.display = mode === 'reset' ? 'none' : 'flex');
+
   $('#custName').required = mode === 'signup';
   $('#custPhone').required = mode === 'signup';
-  $('#custAuthSubmitBtn').textContent = mode === 'signup' ? 'Create Account →' : 'Sign In →';
+  $('#custPass').required = mode !== 'reset';
+
+  $('#custAuthSubmitBtn').textContent =
+    mode === 'signup' ? 'Create Customer Profile →' :
+    mode === 'reset' ? 'Send Password Reset Email →' : 'Sign In →';
+
   $('#custAuthError').style.display = 'none';
+  $('#custAuthSuccess').style.display = 'none';
 };
 
 $('#customerAuthForm').addEventListener('submit', async e => {
   e.preventDefault();
   const errBox = $('#custAuthError');
+  const okBox = $('#custAuthSuccess');
   errBox.style.display = 'none';
+  okBox.style.display = 'none';
   const btn = $('#custAuthSubmitBtn');
   btn.disabled = true;
 
@@ -1720,18 +2057,31 @@ $('#customerAuthForm').addEventListener('submit', async e => {
   const pass = $('#custPass').value;
 
   try {
-    if (custAuthMode === 'signup') {
+    if (custAuthMode === 'reset') {
+      await sendPasswordResetEmail(auth, email);
+      okBox.style.display = 'block';
+      okBox.textContent = 'Password reset link sent to ' + email + '. Check your Inbox/Spam.';
+    } else if (custAuthMode === 'signup') {
       const name = $('#custName').value.trim();
       const phone = $('#custPhone').value.trim();
+      const address = $('#custAddress').value.trim();
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
       await updateProfile(cred.user, { displayName: name });
       await setDoc(doc(db, 'users', cred.user.uid), {
-        name, phone, email, createdAt: serverTimestamp()
+        uid: cred.user.uid,
+        name,
+        phone,
+        email,
+        address,
+        photoUrl: '',
+        createdAtMs: Date.now(),
+        createdAtText: new Date().toLocaleString(),
+        createdAt: serverTimestamp()
       });
     } else {
       await signInWithEmailAndPassword(auth, email, pass);
     }
-    e.currentTarget.reset();
+    if (custAuthMode !== 'reset') e.currentTarget.reset();
   } catch (err) {
     errBox.style.display = 'block';
     errBox.textContent = err.message;
@@ -1740,14 +2090,99 @@ $('#customerAuthForm').addEventListener('submit', async e => {
   }
 });
 
-async function prefillCustomerForm(user) {
+let currentCustomerProfile = {};
+
+function toggleEditProfile() {
+  const f = $('#editProfileForm');
+  const show = f.style.display === 'none';
+  f.style.display = show ? 'grid' : 'none';
+  if (show) {
+    $('#profEditName').value = currentCustomerProfile.name || auth.currentUser?.displayName || '';
+    $('#profEditPhone').value = currentCustomerProfile.phone || '';
+    $('#profEditAddress').value = currentCustomerProfile.address || '';
+  }
+}
+
+$('#editProfileForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const user = auth.currentUser;
+  if (!user) return;
+  const btn = $('#saveProfileBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+  $('#profSaveMsg').style.display = 'none';
+
   try {
-    const snap = await getDoc(doc(db, 'users', user.uid));
-    const prof = snap.exists() ? snap.data() : {};
+    let photoUrl = currentCustomerProfile.photoUrl || '';
+    const file = $('#profEditPhotoFile').files?.[0];
+    if (file) {
+      btn.textContent = 'Uploading photo...';
+      const up = await uploadToCloudinary(file);
+      photoUrl = up.url;
+    }
+
+    const name = $('#profEditName').value.trim();
+    const phone = $('#profEditPhone').value.trim();
+    const address = $('#profEditAddress').value.trim();
+
+    await updateProfile(user, { displayName: name, photoURL: photoUrl || null });
+    await setDoc(doc(db, 'users', user.uid), {
+      uid: user.uid,
+      name,
+      phone,
+      address,
+      photoUrl,
+      email: user.email || '',
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    $('#profEditPhotoFile').value = '';
+    $('#editProfileForm').style.display = 'none';
+    $('#profSaveMsg').style.display = 'block';
+    $('#profSaveMsg').textContent = 'Profile updated successfully! ✓';
+    await refreshCustomerProfileUI(user);
+  } catch (err) {
+    alert('Failed to update profile: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '💾 Save Profile';
+  }
+});
+
+async function refreshCustomerProfileUI(user) {
+  try {
+    const uSnap = await getDoc(doc(db, 'users', user.uid));
+    const prof = uSnap.exists() ? uSnap.data() : {};
+    currentCustomerProfile = prof;
+    const displayName = prof.name || user.displayName || 'Customer';
+
+    $('#headerAuthBtn').textContent = '👤 ' + displayName.split(' ')[0];
+    $('#custProfileName').textContent = displayName;
+    $('#custProfileEmail').textContent = user.email || '';
+    $('#custMetaPhone').textContent = prof.phone || 'Not set';
+    $('#custMetaAddress').textContent = prof.address || 'Not set';
+
+    const avatarEl = $('#custAvatarCircle');
+    if (prof.photoUrl) {
+      avatarEl.innerHTML = `<img src="${escapeHtml(prof.photoUrl)}" alt="Profile">`;
+    } else {
+      avatarEl.textContent = displayName.charAt(0).toUpperCase() || 'C';
+    }
+    prefillCustomerForm(user, prof);
+  } catch {}
+}
+
+async function prefillCustomerForm(user, profData = null) {
+  try {
+    let prof = profData;
+    if (!prof) {
+      const snap = await getDoc(doc(db, 'users', user.uid));
+      prof = snap.exists() ? snap.data() : {};
+    }
     if (!$('#orderName').value) $('#orderName').value = prof.name || user.displayName || '';
     if (!$('#orderPhone').value) $('#orderPhone').value = prof.phone || '';
     if (!$('#orderEmail').value) $('#orderEmail').value = user.email || '';
-    $('#orderUserNotice').innerHTML = `Signed in as <b>${escapeHtml(prof.name || user.email)}</b> · Orders will link to your account automatically.`;
+    $('#orderUserNotice').innerHTML = `Signed in as <b>${escapeHtml(prof.name || user.email)}</b> · Orders will link to your profile automatically.`;
   } catch {}
 }
 
@@ -1761,17 +2196,120 @@ async function loadCustomerOrders() {
     const snap = await getDocs(q);
     const orders = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
     listEl.innerHTML = orders.length
-      ? orders.map(renderOrderCardForCustomer).join('')
+      ? orders.map(o => renderOrderCardForCustomer(o, 'acc')).join('')
       : '<p style="font-size:13px;color:var(--muted)">You have not placed any orders while logged in yet.</p>';
   } catch (err) {
     listEl.innerHTML = `<p style="font-size:12.5px;color:var(--danger)">Error loading orders: ${escapeHtml(err.message)}</p>`;
   }
 }
 
+/* ==================== CUSTOMER LIVE CHAT WIDGET ==================== */
+let activeClientChatId = localStorage.getItem('dreamit_chat_id') || '';
+let unsubClientChat = null;
+
+function toggleLiveChat(forceState = null) {
+  const popup = $('#liveChatPopup');
+  const nextOpen = forceState !== null ? forceState : !popup.classList.contains('open');
+  popup.classList.toggle('open', nextOpen);
+  if (nextOpen) initClientChatView();
+}
+
+function initClientChatView() {
+  const user = auth.currentUser;
+  if (activeClientChatId) {
+    $('#liveChatStartPane').style.display = 'none';
+    $('#liveChatRoomPane').style.display = 'flex';
+    listenToClientMessages(activeClientChatId);
+  } else {
+    $('#liveChatStartPane').style.display = 'flex';
+    $('#liveChatRoomPane').style.display = 'none';
+    if (user && !$('#chatGuestName').value) {
+      $('#chatGuestName').value = currentCustomerProfile.name || user.displayName || '';
+      $('#chatGuestPhone').value = currentCustomerProfile.phone || user.email || '';
+    }
+  }
+}
+
+$('#liveChatStartForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('#chatGuestName').value.trim();
+  const phone = $('#chatGuestPhone').value.trim();
+  if (!name) return;
+
+  const chatId = 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+  try {
+    await setDoc(doc(db, 'chats', chatId), {
+      chatId,
+      customerName: name,
+      customerPhone: phone,
+      customerUid: auth.currentUser?.uid || null,
+      lastMessage: 'Chat started',
+      lastSender: 'customer',
+      unreadByAdmin: true,
+      updatedAtMs: Date.now(),
+      updatedAtText: new Date().toLocaleString()
+    });
+    activeClientChatId = chatId;
+    localStorage.setItem('dreamit_chat_id', chatId);
+    initClientChatView();
+  } catch (err) {
+    alert('Could not start chat (Check Firestore Rules for "chats"): ' + err.message);
+  }
+});
+
+function listenToClientMessages(chatId) {
+  if (unsubClientChat) unsubClientChat();
+  const q = query(collection(db, 'chats', chatId, 'messages'), orderBy('createdAtMs', 'asc'));
+  unsubClientChat = onSnapshot(q, snap => {
+    const box = $('#liveChatMessages');
+    if (!snap.docs.length) {
+      box.innerHTML = `<div class="chat-bubble them">Hello! Welcome to ${escapeHtml(currentSiteSettings.brandName)}. How can we help you today?<small>Support</small></div>`;
+      return;
+    }
+    box.innerHTML = snap.docs.map(d => {
+      const m = d.data();
+      const isMe = m.sender === 'customer';
+      return `<div class="chat-bubble ${isMe ? 'me' : 'them'}">${escapeHtml(m.text)}<small>${escapeHtml(m.senderName || '')} · ${escapeHtml(m.timeText || '')}</small></div>`;
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  });
+}
+
+$('#liveChatSendForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const input = $('#liveChatInput');
+  const text = input.value.trim();
+  if (!text || !activeClientChatId) return;
+  input.value = '';
+  try {
+    const senderName = currentCustomerProfile.name || auth.currentUser?.displayName || 'Customer';
+    await addDoc(collection(db, 'chats', activeClientChatId, 'messages'), {
+      sender: 'customer',
+      senderName,
+      text,
+      createdAtMs: Date.now(),
+      timeText: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    });
+    await updateDoc(doc(db, 'chats', activeClientChatId), {
+      lastMessage: text,
+      lastSender: 'customer',
+      unreadByAdmin: true,
+      updatedAtMs: Date.now(),
+      updatedAtText: new Date().toLocaleString()
+    });
+  } catch (err) {
+    alert('Message failed: ' + err.message);
+  }
+});
+
 /* ==================== ADMIN & SUPER ADMIN ==================== */
 let adminOrdersCache = [];
 let adminStatusFilter = 'all';
 let currentAdminRole = null;
+let unsubAdminChats = null;
+let unsubAdminActiveMsgs = null;
+let selectedAdminChatId = null;
+let adminVisitorsCache = [];
 
 $('#adminLoginForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -1796,27 +2334,23 @@ async function logoutUser() {
 
 onAuthStateChanged(auth, async user => {
   if (user) {
-    $('#headerAuthBtn').textContent = '👤 ' + (user.displayName ? user.displayName.split(' ')[0] : 'Account');
     $('#customerLoggedOut').style.display = 'none';
     $('#customerLoggedIn').style.display = 'block';
-    $('#custProfileEmail').textContent = user.email || '';
-    try {
-      const uSnap = await getDoc(doc(db, 'users', user.uid));
-      $('#custProfileName').textContent = (uSnap.exists() && uSnap.data().name) ? uSnap.data().name : (user.displayName || 'Customer');
-    } catch {
-      $('#custProfileName').textContent = user.displayName || 'Customer';
-    }
-    prefillCustomerForm(user);
+    await refreshCustomerProfileUI(user);
     loadCustomerOrders();
+    trackVisitorPage(location.hash.replace('#', '') || 'home');
   } else {
+    currentCustomerProfile = {};
     $('#headerAuthBtn').textContent = '👤 Account';
     $('#customerLoggedOut').style.display = 'block';
     $('#customerLoggedIn').style.display = 'none';
-    $('#orderUserNotice').innerHTML = `Tip: Sign in on the <b>My Order</b> page to automatically save all your orders in your Customer Account!`;
+    $('#orderUserNotice').innerHTML = `Tip: Sign in on the <b>Profile & Orders</b> page to automatically save all your orders in your Customer Profile!`;
   }
 
   if (!user) {
     currentAdminRole = null;
+    if (unsubAdminChats) { unsubAdminChats(); unsubAdminChats = null; }
+    if (unsubAdminActiveMsgs) { unsubAdminActiveMsgs(); unsubAdminActiveMsgs = null; }
     $('#adminLoginBox').style.display = 'block';
     $('#adminDeniedBox').style.display = 'none';
     $('#adminDashboard').style.display = 'none';
@@ -1836,6 +2370,8 @@ onAuthStateChanged(auth, async user => {
       loadAdminOrders();
       loadAdminJobs();
       loadSiteSettings();
+      startAdminChatListener();
+      loadAdminVisitorsAndCustomers();
       if (currentAdminRole === 'superadmin') loadAdminsList();
     } else {
       currentAdminRole = null;
@@ -1858,12 +2394,169 @@ onAuthStateChanged(auth, async user => {
 window.switchAdminTab = function(tab, btnEl) {
   $$('#adminSectionTabs .tab-btn').forEach(b => b.classList.remove('active'));
   btnEl.classList.add('active');
-  ['orders', 'jobs', 'settings', 'superadmin'].forEach(t => {
+  ['orders', 'chats', 'visitors', 'jobs', 'settings', 'superadmin'].forEach(t => {
     $('#adminTab-' + t).style.display = t === tab ? 'block' : 'none';
   });
+  if (tab === 'visitors') loadAdminVisitorsAndCustomers();
 };
 
-/* ==================== ADMIN: SITE SETTINGS (LOGO, BANNER, INFO) ==================== */
+/* ==================== ADMIN: LIVE CHAT INBOX ==================== */
+function startAdminChatListener() {
+  if (unsubAdminChats) unsubAdminChats();
+  unsubAdminChats = onSnapshot(collection(db, 'chats'), snap => {
+    const threads = snap.docs.map(d => d.data()).sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
+    const unreadCount = threads.filter(t => t.unreadByAdmin).length;
+    $('#adminChatUnreadBadge').innerHTML = unreadCount ? `<span class="badge badge-pending" style="margin-left:4px">${unreadCount}</span>` : '';
+
+    $('#adminChatThreadList').innerHTML = threads.length ? threads.map(t => `
+      <button type="button" class="chat-thread-item ${selectedAdminChatId === t.chatId ? 'active' : ''}" onclick="openAdminChatThread('${escapeHtml(t.chatId)}')">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <b style="font-size:13px">${escapeHtml(t.customerName || 'Guest')}</b>
+          ${t.unreadByAdmin ? '<span class="badge badge-pending">NEW</span>' : ''}
+        </div>
+        <small style="color:var(--muted);display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(t.lastMessage || '')}</small>
+        <small style="color:var(--muted);font-size:10px">${escapeHtml(t.customerPhone || '')} · ${escapeHtml(t.updatedAtText || '')}</small>
+      </button>
+    `).join('') : '<p style="font-size:12px;color:var(--muted);margin:6px">No live chats yet.</p>';
+  });
+}
+
+async function openAdminChatThread(chatId) {
+  selectedAdminChatId = chatId;
+  $('#adminChatReplyInput').disabled = false;
+  $('#adminChatReplyBtn').disabled = false;
+  $('#adminDeleteChatBtn').style.display = 'inline-flex';
+
+  try {
+    const cSnap = await getDoc(doc(db, 'chats', chatId));
+    if (cSnap.exists()) {
+      const c = cSnap.data();
+      $('#adminActiveChatName').textContent = c.customerName || 'Customer';
+      $('#adminActiveChatMeta').textContent = (c.customerPhone || 'No phone') + ' · ' + (c.updatedAtText || '');
+      if (c.unreadByAdmin) {
+        await updateDoc(doc(db, 'chats', chatId), { unreadByAdmin: false });
+      }
+    }
+  } catch {}
+
+  if (unsubAdminActiveMsgs) unsubAdminActiveMsgs();
+  const q = query(collection(db, 'chats', chatId, 'messages'), orderBy('createdAtMs', 'asc'));
+  unsubAdminActiveMsgs = onSnapshot(q, snap => {
+    const box = $('#adminChatMessages');
+    box.innerHTML = snap.docs.length ? snap.docs.map(d => {
+      const m = d.data();
+      const isMe = m.sender === 'admin';
+      return `<div class="chat-bubble ${isMe ? 'me' : 'them'}">${escapeHtml(m.text)}<small>${escapeHtml(m.senderName || '')} · ${escapeHtml(m.timeText || '')}</small></div>`;
+    }).join('') : '<p style="font-size:13px;color:var(--muted);margin:auto">No messages yet.</p>';
+    box.scrollTop = box.scrollHeight;
+  });
+}
+
+$('#adminChatReplyForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = $('#adminChatReplyInput').value.trim();
+  if (!text || !selectedAdminChatId) return;
+  $('#adminChatReplyInput').value = '';
+  try {
+    await addDoc(collection(db, 'chats', selectedAdminChatId, 'messages'), {
+      sender: 'admin',
+      senderName: currentSiteSettings.brandName + ' Admin',
+      text,
+      createdAtMs: Date.now(),
+      timeText: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    });
+    await updateDoc(doc(db, 'chats', selectedAdminChatId), {
+      lastMessage: 'Admin: ' + text,
+      lastSender: 'admin',
+      unreadByAdmin: false,
+      updatedAtMs: Date.now(),
+      updatedAtText: new Date().toLocaleString()
+    });
+  } catch (err) {
+    alert('Reply failed: ' + err.message);
+  }
+});
+
+async function deleteActiveAdminChat() {
+  if (!selectedAdminChatId || !confirm('Delete this chat conversation?')) return;
+  try {
+    await deleteDoc(doc(db, 'chats', selectedAdminChatId));
+    selectedAdminChatId = null;
+    if (unsubAdminActiveMsgs) unsubAdminActiveMsgs();
+    $('#adminActiveChatName').textContent = 'Select a chat thread';
+    $('#adminActiveChatMeta').textContent = '';
+    $('#adminDeleteChatBtn').style.display = 'none';
+    $('#adminChatReplyInput').disabled = true;
+    $('#adminChatReplyBtn').disabled = true;
+    $('#adminChatMessages').innerHTML = '<p style="font-size:13px;color:var(--muted);margin:auto">Chat deleted.</p>';
+  } catch (err) {
+    alert('Error deleting chat: ' + err.message);
+  }
+}
+
+/* ==================== ADMIN: VISITORS & REGISTERED CUSTOMERS ==================== */
+async function loadAdminVisitorsAndCustomers() {
+  if (!currentAdminRole) return;
+  try {
+    const custSnap = await getDocs(collection(db, 'users'));
+    const customers = custSnap.docs.map(d => d.data()).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+    $('#regCustomersCount').textContent = customers.length;
+    $('#adminCustomersList').innerHTML = customers.length ? customers.map(c => `
+      <div class="order-row">
+        <div class="order-row-top">
+          <span><b>${escapeHtml(c.name || 'Customer')}</b> · ${escapeHtml(c.phone || 'No phone')}</span>
+          <small style="color:var(--muted)">${escapeHtml(c.createdAtText || '')}</small>
+        </div>
+        <div><b>Email:</b> ${escapeHtml(c.email || '')} ${c.address ? `· <b>Address:</b> ${escapeHtml(c.address)}` : ''}</div>
+      </div>
+    `).join('') : '<p style="font-size:12.5px;color:var(--muted)">No registered customers yet.</p>';
+  } catch (err) {
+    $('#adminCustomersList').innerHTML = `<p style="font-size:12px;color:var(--danger)">Error: ${escapeHtml(err.message)}</p>`;
+  }
+
+  try {
+    const visSnap = await getDocs(collection(db, 'visitors'));
+    adminVisitorsCache = visSnap.docs.map(d => d.data()).sort((a, b) => (b.lastActiveAtMs || 0) - (a.lastActiveAtMs || 0));
+    $('#visitorTotalCount').textContent = adminVisitorsCache.length;
+    renderAdminVisitorsList();
+  } catch (err) {
+    $('#adminVisitorsList').innerHTML = `<p style="font-size:12px;color:var(--danger)">Error loading visitors: ${escapeHtml(err.message)}</p>`;
+  }
+}
+
+function renderAdminVisitorsList() {
+  const q = ($('#adminVisitorSearch').value || '').toLowerCase();
+  const filtered = adminVisitorsCache.filter(v =>
+    ((v.device || '') + ' ' + (v.browser || '') + ' ' + (v.timezone || '') + ' ' + (v.customerName || '') + ' ' + (v.customerEmail || '') + ' ' + (v.pagesViewed || []).join(' ')).toLowerCase().includes(q)
+  );
+  $('#visitorsListCount').textContent = filtered.length;
+  $('#adminVisitorsList').innerHTML = filtered.length ? filtered.slice(0, 100).map(v => `
+    <div class="order-row">
+      <div class="order-row-top">
+        <span><b>${escapeHtml(v.device || 'Device')} (${escapeHtml(v.browser || '')})</b> · ${escapeHtml(v.screen || '')}</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <small style="color:var(--muted)">${escapeHtml(v.lastActiveText || '')}</small>
+          <button type="button" class="btn danger btn-sm" onclick="deleteVisitorLog('${escapeHtml(v.visitId)}')">✕</button>
+        </div>
+      </div>
+      <div><b>Timezone:</b> ${escapeHtml(v.timezone || '')} · <b>Source:</b> ${escapeHtml(v.referrer || 'Direct')}</div>
+      <div><b>Pages Viewed:</b> ${(v.pagesViewed || []).map(p => `<span class="job-tag" style="margin-right:4px">${escapeHtml(p)}</span>`).join('')}</div>
+      ${v.customerEmail ? `<div style="margin-top:6px;color:var(--green);font-weight:700">👤 Signed-in Customer: ${escapeHtml(v.customerName || '')} (${escapeHtml(v.customerEmail)})</div>` : ''}
+    </div>
+  `).join('') : '<p style="font-size:12.5px;color:var(--muted)">No visitor logs found.</p>';
+}
+$('#adminVisitorSearch').addEventListener('input', renderAdminVisitorsList);
+
+async function deleteVisitorLog(visitId) {
+  try {
+    await deleteDoc(doc(db, 'visitors', visitId));
+    loadAdminVisitorsAndCustomers();
+  } catch (err) {
+    alert('Error: ' + err.message);
+  }
+}
+
+/* ==================== ADMIN: SITE SETTINGS (LOGO, BANNER, INFO, PAYMENTS) ==================== */
 async function uploadSettingImage(type, btnEl) {
   const fileInput = type === 'logo' ? $('#setLogoFile') : $('#setBannerFile');
   const urlInput = type === 'logo' ? $('#setLogoUrl') : $('#setBannerUrl');
@@ -1930,6 +2623,10 @@ $('#siteSettingsForm').addEventListener('submit', async e => {
     address: $('#setAddress').value.trim(),
     hours: $('#setHours').value.trim(),
     footerDesc: $('#setFooterDesc').value.trim(),
+    bkash: $('#setBkash').value.trim(),
+    nagad: $('#setNagad').value.trim(),
+    rocket: $('#setRocket').value.trim(),
+    bankInfo: $('#setBankInfo').value.trim(),
     updatedAt: serverTimestamp(),
     updatedBy: auth.currentUser?.email || ''
   };
@@ -1964,7 +2661,7 @@ async function resetSiteSettingsToDefault() {
   }
 }
 
-/* ==================== ADMIN: ORDERS ==================== */
+/* ==================== ADMIN: ORDERS & PAYMENT VERIFICATION ==================== */
 async function loadAdminOrders() {
   if (!currentAdminRole) return;
   $('#adminOrders').innerHTML = '<p style="font-size:13px;color:var(--muted)">Loading orders...</p>';
@@ -1980,13 +2677,15 @@ async function loadAdminOrders() {
 function renderAdminOrders() {
   $('#totalOrders').textContent = adminOrdersCache.length;
   $('#pendingOrders').textContent = adminOrdersCache.filter(o => !o.status || o.status === 'Pending' || o.status === 'In Progress').length;
-  $('#completedOrders').textContent = adminOrdersCache.filter(o => o.status === 'Completed').length;
-  $('#cancelledOrders').textContent = adminOrdersCache.filter(o => o.status === 'Cancelled').length;
+  $('#verifiedPayCount').textContent = adminOrdersCache.filter(o => (o.paymentStatus || '').toLowerCase().includes('paid')).length;
 
   const q = ($('#adminOrderSearch').value || '').toLowerCase();
   const filtered = adminOrdersCache.filter(o => {
-    const matchStatus = adminStatusFilter === 'all' || o.status === adminStatusFilter;
-    const matchText = ((o.orderId || '') + ' ' + (o.name || '') + ' ' + (o.phone || '') + ' ' + (o.service || '')).toLowerCase().includes(q);
+    const matchStatus =
+      adminStatusFilter === 'all' ? true :
+      adminStatusFilter === 'pay_pending' ? (o.paymentStatus || '') === 'Pending Verification' :
+      o.status === adminStatusFilter;
+    const matchText = ((o.orderId || '') + ' ' + (o.name || '') + ' ' + (o.phone || '') + ' ' + (o.service || '') + ' ' + (o.paymentTrxId || '')).toLowerCase().includes(q);
     return matchStatus && matchText;
   });
 
@@ -1997,7 +2696,10 @@ function renderAdminOrders() {
       <div class="order-row">
         <div class="order-row-top">
           <span><b>${escapeHtml(o.name)}</b> · <b>${escapeHtml(o.orderId)}</b></span>
-          ${statusBadge(o.status)}
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${statusBadge(o.status)}
+            ${paymentBadge(o.paymentStatus)}
+          </div>
         </div>
         <div>
           <b>Service:</b> ${escapeHtml(o.service)} ·
@@ -2007,6 +2709,19 @@ function renderAdminOrders() {
         ${o.email ? `<div><b>Email:</b> ${escapeHtml(o.email)}</div>` : ''}
         ${o.date ? `<div><b>Preferred Date:</b> ${escapeHtml(o.date)}</div>` : ''}
         <div class="order-details-text">${escapeHtml(o.details)}</div>
+
+        ${o.paymentTrxId ? `
+          <div class="pay-inline-box" style="margin:8px 0">
+            <b>💳 Payment Submitted:</b> ${escapeHtml(o.paymentMethod)} · <b>৳${escapeHtml(o.paymentAmount)}</b> ·
+            <b>From:</b> ${escapeHtml(o.paymentSender)} · <b>TrxID:</b> ${escapeHtml(o.paymentTrxId)}
+            ${o.paymentScreenshot ? ` · <a href="${escapeHtml(o.paymentScreenshot)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">View Screenshot ↗</a>` : ''}
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <button type="button" class="btn success-btn btn-sm" onclick="verifyOrderPayment('${escapeHtml(o.orderId)}','Paid (Verified)')">✓ Verify Payment</button>
+              <button type="button" class="btn danger btn-sm" onclick="verifyOrderPayment('${escapeHtml(o.orderId)}','Rejected')">✕ Reject Payment</button>
+            </div>
+          </div>
+        ` : ''}
+
         ${o.referenceFiles && o.referenceFiles.length ? `<div><b style="font-size:11.5px">Customer Files:</b>${renderFilesChips(o.referenceFiles, false)}</div>` : ''}
         ${o.deliveryFiles && o.deliveryFiles.length ? `<div style="margin-top:8px"><b style="font-size:11.5px;color:#065f46">Delivered Files:</b>${renderFilesChips(o.deliveryFiles, true)}</div>` : ''}
         <div style="color:var(--muted);font-size:11px;margin-top:8px">Submitted: ${escapeHtml(o.createdAtText || '')}</div>
@@ -2041,6 +2756,15 @@ $$('#adminOrderFilterTabs .tab-btn').forEach(btn => btn.addEventListener('click'
   renderAdminOrders();
 }));
 $('#adminOrderSearch').addEventListener('input', renderAdminOrders);
+
+async function verifyOrderPayment(orderId, newStatus) {
+  try {
+    await updateDoc(doc(db, 'orders', orderId), { paymentStatus: newStatus });
+    await loadAdminOrders();
+  } catch (err) {
+    alert('Error updating payment status: ' + err.message);
+  }
+}
 
 async function updateOrder(orderId, btnEl) {
   btnEl.disabled = true;
@@ -2168,8 +2892,11 @@ Object.assign(window, {
   openPage, orderService, applyJob, addInvoiceRow, printPaper,
   trackThisOrder, loadCustomerOrders, loadAdminOrders, updateOrder,
   uploadDeliveryFile, deleteOrder, deleteJobCircular, removeAdminRole, logoutUser,
-  uploadSettingImage, clearSettingImage, resetSiteSettingsToDefault
+  uploadSettingImage, clearSettingImage, resetSiteSettingsToDefault,
+  toggleEditProfile, toggleOrderPayBox, submitCustomerOrderPayment, verifyOrderPayment,
+  toggleLiveChat, openAdminChatThread, deleteActiveAdminChat,
+  loadAdminVisitorsAndCustomers, deleteVisitorLog
 });
 </script>
 </body>
-</html
+</html>
