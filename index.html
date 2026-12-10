@@ -1196,7 +1196,7 @@ $('#gateSignupForm').addEventListener('submit', async e => {
       await createNotification({ targetRole:'admin', targetUid:null, icon:'💼', title:'💼 New Management Staff CV', body:`${name} (${phone}) applied as Staff.`, linkPage:'admin', linkTab:'staff', refId:cred.user.uid });
     }
     await setDoc(doc(db,'users',cred.user.uid), uDoc);
-    e.currentTarget.reset(); setSignupRole('customer');
+    e.target.reset(); setSignupRole('customer');
   } catch (err) { $('#gateErrorMsg').style.display='block'; $('#gateErrorMsg').innerHTML=getFriendlyAuthError(err, 'signup'); }
   finally { btn.disabled=false; btn.textContent=t('btn_create_acc'); }
 });
@@ -1824,7 +1824,7 @@ $('#nidRequestForm')?.addEventListener('submit', async e => {
       linkPage: 'admin', linkTab: 'nid', refId: docId
     });
 
-    e.currentTarget.reset();
+    e.target.reset();
     if ($('#nid_issueDate')) $('#nid_issueDate').value = new Date().toISOString().slice(0,10);
     if ($('#nid_printNo')) $('#nid_printNo').value = '০১';
     if ($('#nid_pdfName')) $('#nid_pdfName').dataset.manual = '';
@@ -2590,7 +2590,7 @@ $('#siteSettingsForm').addEventListener('submit', async e => {
 });
 async function resetSiteSettingsToDefault(){ if(!confirm('Reset to default?'))return; populateSettingsForm(DEFAULT_SITE_SETTINGS); await setDoc(doc(db,'settings','site'),{...DEFAULT_SITE_SETTINGS,updatedAt:serverTimestamp()}); applySiteSettings(DEFAULT_SITE_SETTINGS); }
 
-$('#addAdminForm').addEventListener('submit', async e=>{ e.preventDefault(); const uid=$('#newAdminUid').value.trim(), email=$('#newAdminEmail').value.trim(), role=$('#newAdminRole').value; await setDoc(doc(db,'admins',uid),{email,role,addedAt:serverTimestamp()}); e.currentTarget.reset(); loadAdminsList(); });
+$('#addAdminForm').addEventListener('submit', async e=>{ e.preventDefault(); const uid=$('#newAdminUid').value.trim(), email=$('#newAdminEmail').value.trim(), role=$('#newAdminRole').value; await setDoc(doc(db,'admins',uid),{email,role,addedAt:serverTimestamp()}); e.target.reset(); loadAdminsList(); });
 async function loadAdminsList(){ try{const s=await getDocs(collection(db,'admins')); $('#adminsList').innerHTML=s.docs.map(d=>`<div class="order-row"><div class="order-row-top"><span><b>${escapeHtml(d.data().email||d.id)}</b> · <span class="job-tag">${escapeHtml(d.data().role)}</span></span>${d.id!==auth.currentUser?.uid?`<button type="button" class="btn danger btn-sm" onclick="removeAdminRole('${d.id}')">Remove</button>`:'<small>(You)</small>'}</div><small>UID: ${escapeHtml(d.id)}</small></div>`).join('');}catch{} }
 async function removeAdminRole(uid){ if(!confirm('Remove role?'))return; await deleteDoc(doc(db,'admins',uid)); loadAdminsList(); }
 
