@@ -100,6 +100,21 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
 @media(max-width:1020px){.gate-container,.hero-grid,.two-col,.order-wrap,.contact-grid,.track-grid,.tools-workspace,.admin-chat-grid{grid-template-columns:1fr}.order-info{position:static}.hub-grid{grid-template-columns:1fr 1fr}.admin-stats{grid-template-columns:repeat(2,1fr)}.bc-stats-grid{grid-template-columns:repeat(3,1fr)}.bc-stepper{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.nav-actions .primary,.layout-select{display:none}.service-grid,.jobs,.pricing-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full,.settings-divider{grid-column:auto}.footer-grid{grid-template-columns:1fr 1fr}.track-search{flex-direction:column}.invoice-row{grid-template-columns:1fr 1fr}.float-wa-btn span,.float-chat-btn span{display:none}.bc-stats-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.service-grid,.jobs,.pricing-grid,.footer-grid,.hub-grid,.acc-type-grid,.bc-stepper{grid-template-columns:1fr}.hero-buttons .btn{width:100%}.color-dots{display:none}}
+
+
+/* Government job portal additions — isolated to the recruitment module */
+.job-portal-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px;padding:12px;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px}
+.job-selected{padding:15px 18px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:13px;margin-bottom:16px}
+.job-stepper{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:15px}
+.job-stepper button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;padding:10px 6px;font-size:11px;font-weight:800}
+.job-stepper button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.job-stepper button.done{border-color:var(--green);color:var(--green)}
+.job-step-pane h3{margin-top:0;color:var(--accent)}
+.job-edu-row{padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--surface2)}
+.job-card-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;color:var(--muted);margin:10px 0}
+.job-status{display:inline-block;padding:4px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:900}
+.job-admin-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:720px){.job-stepper{grid-template-columns:repeat(3,1fr)}.job-card-meta{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -519,10 +534,69 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
   </section>
 
   <section class="page-view" id="page-jobs">
-    <div class="page-banner"><div class="container"><div class="banner-top"><button type="button" class="back-home-btn" data-i18n="back_home" onclick="openPage('home')">← Home</button><div class="breadcrumb">Job Circular</div></div><h1 data-i18n="job_banner_t">Job Circulars</h1><p data-i18n="job_banner_p">Live recruitment notices & application support.</p></div></div>
+    <div class="gov-portal-banner">
+      <div class="container">
+        <div class="banner-top"><button type="button" class="back-home-btn" onclick="openPage('home')">← Home</button><div class="breadcrumb">Customer Job Application Service Portal</div></div>
+        <div class="gov-emblem-row"><div class="gov-emblem">🏛️</div><div><h1 style="margin:0 0 6px">চাকরির আবেদন সার্ভিস পোর্টাল</h1><p style="margin:0;color:#d1fae5">Customer Job Application & Processing Service</p></div></div>
+      </div>
+    </div>
     <div class="page-section"><div class="container">
-      <div class="filter-bar"><div class="tabs" id="jobTabs"><button type="button" class="tab-btn active" data-jfilter="all">All</button><button type="button" class="tab-btn" data-jfilter="government">Government</button><button type="button" class="tab-btn" data-jfilter="private">Private</button><button type="button" class="tab-btn" data-jfilter="admission">Admission</button></div><input type="text" id="jobSearch" class="search-input" placeholder="Search circulars..."></div>
-      <div class="jobs" id="jobGrid"></div>
+      <div class="job-portal-nav">
+        <button class="tab-btn active" type="button" data-jportal="circulars" onclick="switchJobPortal('circulars',this)">📝 নতুন চাকরির আবেদন</button>
+        <button class="tab-btn" type="button" data-jportal="dashboard" onclick="switchJobPortal('dashboard',this)">📋 আমার আবেদনসমূহ</button>
+        <button class="tab-btn" type="button" data-jportal="tracking" onclick="switchJobPortal('tracking',this)">🔎 আবেদন ট্র্যাকিং</button>
+        <span id="jobApplicantIdentity" class="job-tag" style="margin-left:auto">Login required to apply</span>
+      </div>
+      <div id="jobPortal-circulars">
+        <div class="admin-box" style="max-width:850px;margin:0 auto">
+          <h2 style="margin-top:0">📝 চাকরির আবেদন জমা দিন</h2>
+          <p>আপনার কাছে থাকা সরকারি/বেসরকারি নিয়োগ বিজ্ঞপ্তি সংযুক্ত করুন। প্রয়োজনীয় তথ্য ও কাগজপত্র দিয়ে আবেদন জমা দিন। আপনার দেওয়া তথ্য ও কাগজপত্র যাচাই করে Admin মূল সরকারি/প্রতিষ্ঠানের ওয়েবসাইটে আবেদন সম্পন্ন করবেন।</p>
+          <ul><li>মূল নিয়োগ বিজ্ঞপ্তির PDF/ছবি আপলোড</li><li>প্রতিষ্ঠান, পদ ও মূল বিজ্ঞপ্তির লিংক প্রদান</li><li>ব্যক্তিগত ও শিক্ষাগত তথ্য পূরণ</li><li>ছবি, স্বাক্ষর ও প্রয়োজনীয় কাগজপত্র সংযুক্ত</li><li>ড্যাশবোর্ডে আবেদনের অগ্রগতি দেখা</li></ul>
+          <button type="button" class="btn primary" onclick="startCustomerJobRequest()">🚀 Apply Now — নতুন আবেদন শুরু করুন</button>
+        </div>
+      </div>
+      <div id="jobPortal-apply" style="display:none">
+        <div class="filter-bar"><div><h2 style="margin:0">অনলাইন চাকরির আবেদন</h2><small style="color:var(--muted)">নিয়োগ বিজ্ঞপ্তি সংযুক্ত করে ধাপে ধাপে আপনার তথ্য পূরণ করুন। Draft সংরক্ষণ করে পরে চালিয়ে যেতে পারবেন।</small></div><button class="btn outline btn-sm" type="button" onclick="switchJobPortal('circulars')">← বিজ্ঞপ্তিতে ফিরুন</button></div>
+        <div id="jobSelectedCircular" class="job-selected"></div>
+        <div class="job-stepper" id="jobStepper">
+          <button type="button" class="active" data-jstep="0">১. ব্যক্তিগত</button><button type="button" data-jstep="1">২. ঠিকানা</button><button type="button" data-jstep="2">৩. শিক্ষা</button><button type="button" data-jstep="3">৪. অতিরিক্ত</button><button type="button" data-jstep="4">৫. ছবি ও কাগজ</button><button type="button" data-jstep="5">৬. Preview</button>
+        </div>
+        <form id="jobApplicationForm" class="form-card">
+          <input type="hidden" id="jobApplicationDocId">
+          <div class="job-step-pane active" data-jpane="0"><h3>Step 1: নিয়োগ বিজ্ঞপ্তির তথ্য ও ব্যক্তিগত তথ্য</h3><div class="form-grid">
+            <div class="field"><label>নিয়োগ বিজ্ঞপ্তি / পদের শিরোনাম *</label><input id="jaNoticeTitle" required placeholder="যেমন: অফিস সহকারী নিয়োগ"></div><div class="field"><label>প্রতিষ্ঠানের নাম *</label><input id="jaOrganization" required placeholder="প্রতিষ্ঠানের নাম"></div>
+            <div class="field"><label>পদের নাম *</label><input id="jaPost" required></div><div class="field"><label>মূল নিয়োগ বিজ্ঞপ্তির লিংক (যদি থাকে)</label><input id="jaNoticeUrl" type="url" placeholder="https://..."></div>
+            <div class="field full"><label>মূল নিয়োগ বিজ্ঞপ্তি সংযুক্ত করুন (PDF/JPG/PNG) *</label><input id="jaCircularFile" type="file" accept=".pdf,image/jpeg,image/png"></div>
+            <div class="field full"><small>বিজ্ঞপ্তি না দিলে আবেদন জমা হবে না। মূল বিজ্ঞপ্তির তথ্য দেখে Admin আবেদন সম্পন্ন করবেন।</small></div>
+            <div class="field"><label>Applicant Name (বাংলা) *</label><input id="jaNameBn" required></div>
+            <div class="field"><label>Applicant Name (English) *</label><input id="jaNameEn" required></div><div class="field"><label>Father's Name *</label><input id="jaFather" required></div>
+            <div class="field"><label>Mother's Name *</label><input id="jaMother" required></div><div class="field"><label>Date of Birth *</label><input id="jaDob" type="date" required></div>
+            <div class="field"><label>Gender *</label><select id="jaGender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+            <div class="field"><label>Nationality</label><input id="jaNationality" value="Bangladeshi"></div><div class="field"><label>Religion (if required)</label><input id="jaReligion"></div>
+            <div class="field"><label>NID / Birth Registration No.</label><input id="jaNid"></div><div class="field"><label>Marital Status</label><select id="jaMarital"><option value="">Select</option><option>Unmarried</option><option>Married</option><option>Other</option></select></div>
+            <div class="field"><label>Mobile Number *</label><input id="jaMobile" type="tel" required></div><div class="field"><label>Email Address</label><input id="jaEmail" type="email"></div>
+          </div></div>
+          <div class="job-step-pane" data-jpane="1" style="display:none"><h3>Step 2: Address Information</h3><div class="form-grid">
+            <div class="field"><label>Present Division</label><input id="jaPDivision"></div><div class="field"><label>Present District</label><input id="jaPDistrict"></div><div class="field"><label>Present Upazila</label><input id="jaPUpazila"></div><div class="field"><label>Present Post Office</label><input id="jaPPost"></div><div class="field"><label>Present Post Code</label><input id="jaPCode"></div><div class="field full"><label>Present Village / Road / House</label><input id="jaPAddress"></div>
+            <div class="field"><label>Permanent Division</label><input id="jaTDivision"></div><div class="field"><label>Permanent District</label><input id="jaTDistrict"></div><div class="field"><label>Permanent Upazila</label><input id="jaTUpazila"></div><div class="field"><label>Permanent Post Office</label><input id="jaTPost"></div><div class="field"><label>Permanent Post Code</label><input id="jaTCode"></div><div class="field full"><label>Permanent Village / Road / House</label><input id="jaTAddress"></div>
+            <div class="field full"><label><input id="jaSameAddress" type="checkbox" style="width:auto"> Present address same as permanent address</label></div>
+          </div></div>
+          <div class="job-step-pane" data-jpane="2" style="display:none"><h3>Step 3: Educational Qualification</h3><div id="jobEducationRows"></div><button type="button" class="btn outline btn-sm" onclick="addJobEducationRow()">＋ Add Education</button></div>
+          <div class="job-step-pane" data-jpane="3" style="display:none"><h3>Step 4: Additional Information</h3><div class="form-grid">
+            <div class="field"><label>Quota Information (if applicable)</label><input id="jaQuota"></div><div class="field"><label>Work Experience</label><textarea id="jaExperience"></textarea></div>
+            <div class="field"><label>Computer Skills</label><textarea id="jaComputer"></textarea></div><div class="field"><label>Professional Qualification</label><textarea id="jaProfessional"></textarea></div><div class="field full"><label>Other Relevant Information</label><textarea id="jaOther"></textarea></div>
+          </div></div>
+          <div class="job-step-pane" data-jpane="4" style="display:none"><h3>Step 5: Photo & Signature Upload</h3><div class="form-grid">
+            <div class="field"><label>Applicant Photograph (JPG/PNG, max 2MB)</label><input id="jaPhoto" type="file" accept="image/jpeg,image/png"></div><div class="field"><label>Applicant Signature (JPG/PNG, max 1MB)</label><input id="jaSignature" type="file" accept="image/jpeg,image/png"></div>
+            <div class="field full"><label>Required Certificates / Supporting Documents (PDF/JPG/PNG, max 5MB each)</label><input id="jaDocuments" type="file" accept=".pdf,image/jpeg,image/png" multiple></div><div class="field full"><div id="jobUploadedFiles" class="file-chip-list"></div><small>ফাইল আপলোডের জন্য বিদ্যমান Cloudinary সেটিং ব্যবহার করা হবে।</small></div>
+          </div></div>
+          <div class="job-step-pane" data-jpane="5" style="display:none"><h3>Step 6: Application Preview</h3><div id="jobApplicationPreview" class="preview-paper"></div><label style="display:flex;gap:8px;align-items:flex-start;margin-top:15px;font-size:12px"><input type="checkbox" id="jaConfirm" style="width:auto"> আমি নিশ্চিত করছি যে প্রদত্ত তথ্য সঠিক।</label></div>
+          <div class="bc-form-actions"><button type="button" class="btn outline" id="jobPrevBtn" onclick="jobChangeStep(-1)" disabled>← Previous</button><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn outline" onclick="saveJobDraft()">💾 Save Draft</button><button type="button" class="btn primary" id="jobNextBtn" onclick="jobChangeStep(1)">Next →</button><button type="button" class="btn success-btn" id="jobSubmitBtn" onclick="submitJobApplication()" style="display:none">Final Submit & Lock</button></div></div>
+          <div id="jobApplicationMessage" class="msg-box"></div>
+        </form>
+      </div>
+      <div id="jobPortal-dashboard" style="display:none"><div class="filter-bar"><div><h2 style="margin:0">Applicant Dashboard</h2><small style="color:var(--muted)">আপনার আবেদন, Draft, Admit Card ও Result</small></div><button type="button" class="btn outline btn-sm" onclick="loadApplicantJobDashboard()">↻ Refresh</button></div><div class="admin-stats"><div class="admin-stat"><b id="jaTotal">0</b><small>Total Applications</small></div><div class="admin-stat"><b id="jaDraftCount">0</b><small>Drafts</small></div><div class="admin-stat"><b id="jaSubmitted">0</b><small>Submitted</small></div><div class="admin-stat"><b id="jaApproved">0</b><small>Approved</small></div></div><div id="applicantJobList"></div></div>
+      <div id="jobPortal-tracking" style="display:none"><div class="form-card"><h2>Application Tracking</h2><p style="color:var(--muted);font-size:13px">Application ID দিয়ে আবেদনের বর্তমান অবস্থা দেখুন।</p><div class="track-search"><input id="jobTrackId" placeholder="যেমন: GOV-2026-XXXXXXXX"><button class="btn primary" type="button" onclick="trackJobApplication()">Track</button></div><div id="jobTrackResult"></div></div></div>
     </div></div>
   </section>
 
@@ -640,7 +714,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
     <div class="page-section"><div class="container">
       <div id="adminDeniedBox" class="auth-card" style="display:none;max-width:520px;margin:auto"><h3 style="color:var(--danger)">Access Denied</h3><button type="button" class="btn primary" onclick="openPage('home')">← Home</button></div>
       <div id="adminDashboard" style="display:none">
-        <div class="filter-bar"><div><span class="job-tag" id="adminRoleBadge">ADMIN</span> <span style="font-size:13px;margin-left:8px;color:var(--muted)" id="adminUserEmail"></span></div><div style="display:flex;gap:8px"><button type="button" class="btn outline btn-sm" onclick="loadAdminOrders();bcAdminLoadApps();">↻ Refresh</button><button type="button" class="btn danger btn-sm" onclick="logoutUser()">Logout</button></div></div>
+        <div class="filter-bar"><div><span class="job-tag" id="adminRoleBadge">ADMIN</span> <span style="font-size:13px;margin-left:8px;color:var(--muted)" id="adminUserEmail"></span></div><div style="display:flex;gap:8px"><button type="button" class="btn outline btn-sm" onclick="loadAdminOrders();bcAdminLoadApps();loadAdminJobs();">↻ Refresh</button><button type="button" class="btn danger btn-sm" onclick="logoutUser()">Logout</button></div></div>
         <div class="admin-stats" id="adminStatsRow">
           <div class="admin-stat"><b id="totalOrders">0</b><small>Total Orders</small></div>
           <div class="admin-stat"><b id="pendingOrders">0</b><small>Active Orders</small></div>
@@ -724,8 +798,13 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
         </div>
 
         <div id="adminTab-jobs" style="display:none">
-          <div class="admin-box"><h3 style="margin-top:0">Post Job Circular</h3><form id="adminJobForm" class="form-grid"><div class="field"><label>Title *</label><input name="title" required></div><div class="field"><label>Category *</label><select name="category"><option value="government">Government</option><option value="private">Private</option><option value="admission">Admission</option></select></div><div class="field"><label>Deadline</label><input name="deadline"></div><div class="field"><label>Link</label><input name="link" type="url"></div><div class="field full"><label>Description *</label><textarea name="description" required></textarea></div><div class="field full"><button type="submit" class="btn primary btn-sm">Publish →</button></div></form></div>
-          <div id="adminJobsList" style="margin-top:14px"></div>
+          <div class="bc-stats-grid">
+            <div class="bc-stat-card"><b id="jobAdmTotal">0</b><small>Total Requests</small></div>
+            <div class="bc-stat-card"><b id="jobAdmPending">0</b><small>Pending / Review</small></div>
+            <div class="bc-stat-card"><b id="jobAdmApproved">0</b><small>Completed</small></div>
+            <div class="bc-stat-card"><b id="jobAdmRejected">0</b><small>Rejected</small></div>
+          </div>
+          <div class="admin-box"><div class="filter-bar"><h3 style="margin:0">Customer Job Service Requests</h3><input id="adminJobApplicationSearch" class="search-input" placeholder="Search Application ID, customer, organization..."></div><div id="adminJobApplicationsList"></div></div>
         </div>
 
         <div id="adminTab-settings" style="display:none">
@@ -1250,7 +1329,7 @@ function openPage(id, scroll=true) {
   $$('.page-view').forEach(p=>p.classList.remove('active')); const tg=$('#page-'+id); if(tg)tg.classList.add('active');
   $$('#pageBar .page-btn').forEach(b=>b.classList.toggle('active', b.dataset.page===id));
   updatePagePager(id);
-  if(id==='jobs')loadPublicJobs(); if(id==='services')loadPublicServices(); if(id==='birth')bcLoadCustomerApps();
+  if(id==='jobs'){loadPublicJobs();if(auth.currentUser)loadApplicantJobDashboard();} if(id==='services')loadPublicServices(); if(id==='birth')bcLoadCustomerApps();
   trackVisitorPage(id);
   try{history.replaceState(null,'','#'+id);}catch{} if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1302,15 +1381,175 @@ function renderAdminServicesList(){ const el=$('#adminServicesList'); if(!el)ret
 function orderService(n){ renderPublicServices(); $('#serviceSelect').value=n; openPage('order'); }
 function applyJob(n){ $('#serviceSelect').value='Online Application'; $('#orderForm').elements.details.value='Assistance for: '+n; openPage('order'); }
 
-let liveJobsCache=[], activeJobCat='all';
-async function loadPublicJobs(){ try{const s=await getDocs(collection(db,'jobs')); liveJobsCache=s.docs.map(d=>({id:d.id,...d.data()}));}catch{liveJobsCache=[];} renderJobsGrid(); }
-function renderJobsGrid(){
-  const def=[{category:'government',title:'Government Job Support',description:'Photo resize (300x300) and official application fill-up.',deadline:'Official notice'},{category:'private',title:'Private Recruitment & CV',description:'CV preparation & online job portal application.',deadline:'CV + Cover Letter'},{category:'admission',title:'University & College Admission',description:'Online admission form & admit card support.',deadline:'Admission'}];
-  const q=($('#jobSearch')?.value||'').toLowerCase(), list=[...liveJobsCache,...def].filter(j=>(activeJobCat==='all'||(j.category||'').toLowerCase()===activeJobCat)&&((j.title||'')+' '+(j.description||'')).toLowerCase().includes(q));
-  $('#jobGrid').innerHTML=list.map(j=>`<div class="job"><div><span class="job-tag">${escapeHtml((j.category||'notice').toUpperCase())}</span><h3>${escapeHtml(j.title)}</h3><p>${escapeHtml(j.description)}</p></div><div><div class="job-meta"><span>${escapeHtml(j.deadline||'')}</span>${j.link?`<a href="${escapeHtml(j.link)}" target="_blank" style="color:var(--accent);font-weight:800">Notice ↗</a>`:''}</div><button type="button" class="btn outline" style="width:100%" onclick="applyJob('${escapeHtml(j.title).replace(/'/g,"\\'")}')">Apply Assistance →</button></div></div>`).join('');
+
+let liveJobsCache=[], activeJobCat='all', selectedJobCircular=null, jobCurrentStep=0, applicantJobCache=[], jobUploadedAssets=[];
+const jobFieldIds=['jaPost','jaNameBn','jaNameEn','jaFather','jaMother','jaDob','jaGender','jaNationality','jaReligion','jaNid','jaMarital','jaMobile','jaEmail','jaPDivision','jaPDistrict','jaPUpazila','jaPPost','jaPCode','jaPAddress','jaTDivision','jaTDistrict','jaTUpazila','jaTPost','jaTCode','jaTAddress','jaQuota','jaExperience','jaComputer','jaProfessional','jaOther'];
+const jobLabels={jaPost:'পদের নাম',jaNameBn:'নাম (বাংলা)',jaNameEn:'নাম (English)',jaFather:'পিতার নাম',jaMother:'মাতার নাম',jaDob:'জন্ম তারিখ',jaGender:'লিঙ্গ',jaNationality:'জাতীয়তা',jaReligion:'ধর্ম',jaNid:'NID / Birth Registration',jaMarital:'বৈবাহিক অবস্থা',jaMobile:'মোবাইল',jaEmail:'ইমেইল',jaPDivision:'বর্তমান বিভাগ',jaPDistrict:'বর্তমান জেলা',jaPUpazila:'বর্তমান উপজেলা',jaPPost:'বর্তমান ডাকঘর',jaPCode:'বর্তমান পোস্ট কোড',jaPAddress:'বর্তমান ঠিকানা',jaTDivision:'স্থায়ী বিভাগ',jaTDistrict:'স্থায়ী জেলা',jaTUpazila:'স্থায়ী উপজেলা',jaTPost:'স্থায়ী ডাকঘর',jaTCode:'স্থায়ী পোস্ট কোড',jaTAddress:'স্থায়ী ঠিকানা',jaQuota:'কোটা',jaExperience:'অভিজ্ঞতা',jaComputer:'কম্পিউটার দক্ষতা',jaProfessional:'পেশাগত যোগ্যতা',jaOther:'অন্যান্য তথ্য'};
+function switchJobPortal(tab,btn){
+  ['circulars','apply','dashboard','tracking'].forEach(x=>{const el=$('#jobPortal-'+x);if(el)el.style.display=x===tab?'block':'none';});
+  $$('#page-jobs [data-jportal]').forEach(x=>x.classList.toggle('active',x.dataset.jportal===tab));
+  if(tab==='dashboard')loadApplicantJobDashboard();
+  // Customer-submitted notice workflow: no admin-published circular list.
 }
-$$('#jobTabs .tab-btn').forEach(b=>b.addEventListener('click',()=>{$$('#jobTabs .tab-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeJobCat=b.dataset.jfilter;renderJobsGrid();}));
-$('#jobSearch').addEventListener('input', renderJobsGrid);
+async function loadPublicJobs(){
+  try{const s=await getDocs(collection(db,'jobs'));liveJobsCache=s.docs.map(d=>({id:d.id,...d.data()})).filter(j=>j.published!==false);}
+  catch(e){liveJobsCache=[];}
+  renderJobsGrid();
+}
+function renderJobsGrid(){
+  if(!$('#jobGrid'))return;
+  const q=($('#jobSearch')?.value||'').toLowerCase();
+  const list=liveJobsCache.filter(j=>(activeJobCat==='all'||(j.category||'government')===activeJobCat)&&((j.title||'')+' '+(j.organization||'')+' '+(j.postName||'')+' '+(j.description||'')).toLowerCase().includes(q));
+  $('#jobGrid').innerHTML=list.length?list.map(j=>`<article class="job"><div><span class="job-tag">সরকারি নিয়োগ</span><h3>${escapeHtml(j.title||'নিয়োগ বিজ্ঞপ্তি')}</h3><p><b>${escapeHtml(j.organization||'')}</b><br>${escapeHtml(j.department||'')}</p><div class="job-card-meta"><span>পদ: ${escapeHtml(j.postName||'—')}</span><span>পদসংখ্যা: ${escapeHtml(j.vacancy||'—')}</span><span>বেতন: ${escapeHtml(j.salaryGrade||'—')}</span><span>ফি: ৳${escapeHtml(j.fee||'0')}</span><span>শেষ তারিখ: ${escapeHtml(j.deadline||'—')}</span></div></div><div class="job-admin-actions"><button class="btn outline btn-sm" onclick="viewJobCircular('${j.id}')">বিস্তারিত</button><button class="btn primary btn-sm" onclick="startJobApplication('${j.id}')">Apply Now →</button></div></article>`).join(''):'<div class="admin-box" style="grid-column:1/-1;text-align:center">এখানে Admin-এর প্রকাশিত বিজ্ঞপ্তি থাকবে না। নিজের বিজ্ঞপ্তি আপলোড করে আবেদন শুরু করুন।</div>';
+}
+function viewJobCircular(id){
+  const j=liveJobsCache.find(x=>x.id===id);if(!j)return;
+  const el=$('#jobDetailsPanel');el.style.display='block';
+  el.innerHTML=`<div class="order-row-top"><h3>${escapeHtml(j.title||'')}</h3><button class="btn outline btn-sm" onclick="$('#jobDetailsPanel').style.display='none'">Close</button></div><p><b>প্রতিষ্ঠান:</b> ${escapeHtml(j.organization||'')}<br><b>বিভাগ:</b> ${escapeHtml(j.department||'')}<br><b>পদ:</b> ${escapeHtml(j.postName||'')}<br><b>মোট পদ:</b> ${escapeHtml(j.vacancy||'')}<br><b>যোগ্যতা:</b> ${escapeHtml(j.qualification||'')}<br><b>বয়সসীমা:</b> ${escapeHtml(j.ageLimit||'')}<br><b>লিঙ্গ:</b> ${escapeHtml(j.gender||'All')}<br><b>বেতন গ্রেড:</b> ${escapeHtml(j.salaryGrade||'')}<br><b>আবেদন ফি:</b> ৳${escapeHtml(j.fee||'0')}<br><b>আবেদন শুরু:</b> ${escapeHtml(j.startDate||'')}<br><b>শেষ তারিখ:</b> ${escapeHtml(j.deadline||'')}</p><p>${escapeHtml(j.description||'')}</p><p><b>প্রয়োজনীয় কাগজপত্র:</b><br>${escapeHtml(j.requiredDocuments||'')}</p>${j.pdfUrl?`<a class="btn outline btn-sm" href="${escapeHtml(j.pdfUrl)}" target="_blank" rel="noopener">📄 Circular PDF</a>`:''}<button class="btn primary btn-sm" onclick="startJobApplication('${j.id}')">Apply Now →</button>`;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function startCustomerJobRequest(){
+  if(!auth.currentUser){alert('প্রথমে Login করুন।');showGateLoginBox();return;}
+  selectedJobCircular={id:'customer-request',title:'Customer Job Application Request',organization:'',postName:''};jobCurrentStep=0;jobUploadedAssets=[];
+  $('#jobApplicationDocId').value='';$('#jobApplicationForm').reset();
+  $('#jaMobile').value=auth.currentUser.phoneNumber||'';$('#jaEmail').value=auth.currentUser.email||'';
+  $('#jobSelectedCircular').innerHTML='<b>কাস্টমারের দেওয়া নিয়োগ বিজ্ঞপ্তি</b><div>বিজ্ঞপ্তি ও আবেদন তথ্য সংযুক্ত করুন</div>';
+  $('#jobEducationRows').innerHTML='';addJobEducationRow();renderJobUploadedFiles();renderJobStep();switchJobPortal('apply');window.scrollTo({top:0,behavior:'smooth'});
+}
+function startJobApplication(id){
+  if(!auth.currentUser){alert('আবেদন করতে প্রথমে Applicant Account দিয়ে Login / Registration করুন।');showGateLoginBox();return;}
+  const j=liveJobsCache.find(x=>x.id===id);if(!j)return;
+  if(j.deadline&&new Date(j.deadline+'T23:59:59')<new Date()){alert('এই বিজ্ঞপ্তির আবেদনের সময় শেষ হয়েছে।');return;}
+  selectedJobCircular=j;jobCurrentStep=0;jobUploadedAssets=[];
+  $('#jobApplicationDocId').value='';$('#jobApplicationForm').reset();$('#jaPost').value=j.postName||j.title||'';
+  $('#jaMobile').value=auth.currentUser.phoneNumber||'';$('#jaEmail').value=auth.currentUser.email||'';
+  $('#jobSelectedCircular').innerHTML=`<b>${escapeHtml(j.title)}</b><div>${escapeHtml(j.organization||'')} · ${escapeHtml(j.postName||'')}</div>`;
+  $('#jobEducationRows').innerHTML='';addJobEducationRow();renderJobUploadedFiles();renderJobStep();
+  switchJobPortal('apply');window.scrollTo({top:0,behavior:'smooth'});
+}
+function addJobEducationRow(data={}){
+  const wrap=$('#jobEducationRows'),n=wrap.children.length+1,div=document.createElement('div');div.className='job-edu-row';
+  div.innerHTML=`<div class="order-row-top"><b>শিক্ষাগত যোগ্যতা #${n}</b><button type="button" class="btn danger btn-sm" onclick="this.closest('.job-edu-row').remove()">Remove</button></div><div class="form-grid"><div class="field"><label>Examination Name</label><input data-edu="exam" value="${escapeHtml(data.exam||'')}"></div><div class="field"><label>Board / University</label><input data-edu="board" value="${escapeHtml(data.board||'')}"></div><div class="field"><label>Group / Subject</label><input data-edu="subject" value="${escapeHtml(data.subject||'')}"></div><div class="field"><label>Roll Number</label><input data-edu="roll" value="${escapeHtml(data.roll||'')}"></div><div class="field"><label>Registration Number</label><input data-edu="registration" value="${escapeHtml(data.registration||'')}"></div><div class="field"><label>Passing Year</label><input data-edu="year" type="number" value="${escapeHtml(data.year||'')}"></div><div class="field"><label>Result / GPA / CGPA</label><input data-edu="result" value="${escapeHtml(data.result||'')}"></div></div>`;
+  wrap.appendChild(div);
+}
+function collectJobApplication(){
+  const data={};jobFieldIds.forEach(id=>data[id]=$('#'+id)?.value||'');
+  data.sameAddress=$('#jaSameAddress').checked;
+  data.noticeTitle=$('#jaNoticeTitle')?.value||'';data.noticeOrganization=$('#jaOrganization')?.value||'';data.noticeUrl=$('#jaNoticeUrl')?.value||'';
+  data.education=[...$('#jobEducationRows').querySelectorAll('.job-edu-row')].map(row=>{const o={};row.querySelectorAll('[data-edu]').forEach(x=>o[x.dataset.edu]=x.value);return o;});
+  data.assets=jobUploadedAssets;return data;
+}
+function renderJobStep(){
+  $$('#jobApplicationForm [data-jpane]').forEach((p,i)=>p.style.display=i===jobCurrentStep?'block':'none');
+  $$('#jobStepper button').forEach((b,i)=>{b.classList.toggle('active',i===jobCurrentStep);b.classList.toggle('done',i<jobCurrentStep);});
+  $('#jobPrevBtn').disabled=jobCurrentStep===0;$('#jobNextBtn').style.display=jobCurrentStep===5?'none':'inline-flex';$('#jobSubmitBtn').style.display=jobCurrentStep===5?'inline-flex':'none';
+  if(jobCurrentStep===5)renderJobApplicationPreview();
+}
+function validateJobStep(){
+  if(jobCurrentStep!==0)return true;
+  for(const id of ['jaNameBn','jaNameEn','jaFather','jaMother','jaDob','jaGender','jaMobile']){const el=$('#'+id);if(!el.value.trim()){el.focus();alert((jobLabels[id]||id)+' পূরণ করুন।');return false;}}
+  return true;
+}
+function jobChangeStep(delta){if(delta>0&&!validateJobStep())return;jobCurrentStep=Math.max(0,Math.min(5,jobCurrentStep+delta));renderJobStep();}
+function renderJobApplicationPreview(){
+  const d=collectJobApplication(),j=selectedJobCircular||{};
+  $('#jobApplicationPreview').innerHTML=`<h2 style="text-align:center">চাকরির আবেদনপত্র / Applicant Copy Preview</h2><p><b>বিজ্ঞপ্তি:</b> ${escapeHtml(d.noticeTitle||j.title||'')}<br><b>পদ:</b> ${escapeHtml(d.jaPost||j.postName||'')}<br><b>প্রতিষ্ঠান:</b> ${escapeHtml(d.noticeOrganization||j.organization||'')}</p><table class="bc-summary-table">${jobFieldIds.map(id=>`<tr><th>${jobLabels[id]||id}</th><td>${escapeHtml(d[id]||'—')}</td></tr>`).join('')}</table><h3>শিক্ষাগত যোগ্যতা</h3>${d.education.map(e=>`<p>${escapeHtml(e.exam||'')} · ${escapeHtml(e.board||'')} · ${escapeHtml(e.subject||'')} · ${escapeHtml(e.year||'')} · ${escapeHtml(e.result||'')}</p>`).join('')}`;
+}
+function showJobMessage(msg,ok=false){const el=$('#jobApplicationMessage');el.textContent=msg;el.className='msg-box '+(ok?'msg-success':'msg-error');el.style.display='block';}
+async function uploadJobFile(file,maxMB){
+  if(file.size>maxMB*1024*1024)throw new Error(`${file.name}: সর্বোচ্চ ${maxMB}MB ফাইল গ্রহণযোগ্য।`);
+  if(!['image/jpeg','image/png','application/pdf'].includes(file.type))throw new Error('শুধু JPG, PNG অথবা PDF ফাইল গ্রহণযোগ্য।');
+  const up=await uploadToCloudinary(file);return {name:file.name,url:up.url,type:file.type,size:file.size};
+}
+async function saveJobDraft(){
+  if(!auth.currentUser){alert('প্রথমে Login করুন।');return;}
+  try{
+    const data=collectJobApplication(),id=$('#jobApplicationDocId').value;
+    const payload={...data,jobId:'customer-request',jobTitle:data.noticeTitle||'Customer Job Application Request',organization:data.noticeOrganization||'',postName:data.jaPost||'',noticeUrl:data.noticeUrl||'',uid:auth.currentUser.uid,email:auth.currentUser.email||'',status:'Draft',updatedAtMs:Date.now(),updatedAtText:new Date().toLocaleString()};
+    if(id)await updateDoc(doc(db,'jobApplications',id),payload);else{payload.createdAt=serverTimestamp();const ref=await addDoc(collection(db,'jobApplications'),payload);$('#jobApplicationDocId').value=ref.id;}
+    showJobMessage('Draft সফলভাবে সংরক্ষণ হয়েছে। পরে Dashboard থেকে আবার Edit করতে পারবেন।',true);
+  }catch(e){showJobMessage('Draft সংরক্ষণ হয়নি: '+e.message);}
+}
+async function submitJobApplication(){
+  if(!auth.currentUser||!selectedJobCircular)return;
+  if(!$('#jaCircularFile').files?.[0]){alert('মূল নিয়োগ বিজ্ঞপ্তির PDF/ছবি সংযুক্ত করুন।');jobCurrentStep=0;renderJobStep();$('#jaCircularFile').focus();return;}
+  if(!$('#jaNoticeTitle').value.trim()||!$('#jaOrganization').value.trim()||!$('#jaPost').value.trim()){alert('বিজ্ঞপ্তির শিরোনাম, প্রতিষ্ঠানের নাম ও পদের নাম পূরণ করুন।');jobCurrentStep=0;renderJobStep();return;}
+  if(!$('#jaConfirm').checked){alert('Final Submit-এর আগে confirmation checkbox নির্বাচন করুন।');return;}
+  if(!validateJobStep())return;
+  const btn=$('#jobSubmitBtn');btn.disabled=true;btn.textContent='Submitting...';
+  try{
+    const circularUpload=await uploadJobFile($('#jaCircularFile').files[0],5);jobUploadedAssets=jobUploadedAssets.filter(x=>x.kind!=='circular').concat([{...circularUpload,kind:'circular'}]);
+    for(const [id,max] of [['jaPhoto',2],['jaSignature',1]]){const f=$('#'+id).files?.[0];if(f)jobUploadedAssets=jobUploadedAssets.filter(x=>x.kind!==id).concat([{...await uploadJobFile(f,max),kind:id}]);}
+    for(const f of [...($('#jaDocuments').files||[])])jobUploadedAssets.push({...await uploadJobFile(f,5),kind:'document'});
+    const data=collectJobApplication(),docId=$('#jobApplicationDocId').value,appId='GOV-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,10).toUpperCase();
+    const payload={...data,jobId:'customer-request',jobTitle:data.noticeTitle||'Customer Job Application Request',organization:data.noticeOrganization||'',postName:data.jaPost||'',noticeUrl:data.noticeUrl||'',uid:auth.currentUser.uid,email:auth.currentUser.email||'',status:'আবেদন জমা হয়েছে',applicationId:appId,submittedAtMs:Date.now(),submittedAtText:new Date().toLocaleString(),locked:true,statusHistory:[{status:'আবেদন জমা হয়েছে',at:new Date().toLocaleString(),by:'Applicant'}],updatedAtMs:Date.now()};
+    if(docId)await updateDoc(doc(db,'jobApplications',docId),payload);else await addDoc(collection(db,'jobApplications'),{...payload,createdAt:serverTimestamp()});
+    showJobMessage('আবেদন সফলভাবে জমা হয়েছে। Application ID: '+appId+' — আবেদনটি এখন Lock করা হয়েছে।',true);
+    $('#jobApplicationForm').querySelectorAll('input,select,textarea,button').forEach(x=>{if(!x.closest('.bc-form-actions'))x.disabled=true;});
+    await loadApplicantJobDashboard();
+  }catch(e){showJobMessage('আবেদন জমা হয়নি: '+e.message);}finally{btn.disabled=false;btn.textContent='Final Submit & Lock';}
+}
+async function loadApplicantJobDashboard(){
+  if(!auth.currentUser){$('#applicantJobList').innerHTML='<p>Dashboard দেখতে Login করুন।</p>';return;}
+  $('#jobApplicantIdentity').textContent=auth.currentUser.email||auth.currentUser.uid;
+  try{
+    const snap=await getDocs(query(collection(db,'jobApplications'),where('uid','==',auth.currentUser.uid)));
+    applicantJobCache=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAtMs||0)-(a.updatedAtMs||0));
+    $('#jaTotal').textContent=applicantJobCache.length;$('#jaDraftCount').textContent=applicantJobCache.filter(x=>x.status==='Draft').length;$('#jaSubmitted').textContent=applicantJobCache.filter(x=>x.status!=='Draft').length;$('#jaApproved').textContent=applicantJobCache.filter(x=>x.status==='Approved').length;
+    $('#applicantJobList').innerHTML=applicantJobCache.length?applicantJobCache.map(a=>`<div class="order-row"><div class="order-row-top"><b>${escapeHtml(a.jobTitle||'Job Application')}</b><span class="job-status">${escapeHtml(a.status||'Draft')}</span></div><div><b>Application ID:</b> ${escapeHtml(a.applicationId||'Not submitted')} · <b>পদ:</b> ${escapeHtml(a.postName||'')}</div><div style="font-size:12px;color:var(--muted)">Updated: ${escapeHtml(a.updatedAtText||'')}</div><div class="job-admin-actions">${a.status==='Draft'?`<button class="btn outline btn-sm" onclick="editJobDraft('${a.id}')">✏️ Continue Draft</button><button class="btn danger btn-sm" onclick="deleteJobDraft('${a.id}')">Delete</button>`:`<button class="btn outline btn-sm" onclick="downloadJobApplicantCopy('${a.id}')">🖨️ Print / PDF</button>`}</div><div>Admit Card: ${a.admitCardUrl?`<a href="${escapeHtml(a.admitCardUrl)}" target="_blank">Download</a>`:'Not published'} · Result: ${escapeHtml(a.result||'Not published')}</div><div>Admin Remarks: ${escapeHtml(a.adminRemarks||'—')}</div></div>`).join(''):'<div class="admin-box">আপনার কোনো আবেদন নেই।</div>';
+  }catch(e){$('#applicantJobList').textContent='ডাটা লোড হয়নি: '+e.message;}
+}
+async function editJobDraft(id){
+  const a=applicantJobCache.find(x=>x.id===id);if(!a||a.status!=='Draft')return;
+  const j=liveJobsCache.find(x=>x.id===a.jobId)||{id:a.jobId,title:a.jobTitle,organization:a.organization,postName:a.postName};selectedJobCircular=j;
+  jobFieldIds.forEach(k=>{if($('#'+k))$('#'+k).value=a[k]||'';});if($('#jaNoticeTitle'))$('#jaNoticeTitle').value=a.noticeTitle||a.jobTitle||'';if($('#jaOrganization'))$('#jaOrganization').value=a.noticeOrganization||a.organization||'';if($('#jaNoticeUrl'))$('#jaNoticeUrl').value=a.noticeUrl||'';$('#jobApplicationDocId').value=id;$('#jaSameAddress').checked=!!a.sameAddress;
+  $('#jobEducationRows').innerHTML='';(a.education||[]).forEach(e=>addJobEducationRow(e));if(!a.education?.length)addJobEducationRow();
+  jobUploadedAssets=a.assets||[];$('#jobSelectedCircular').textContent=j.title||'Draft application';jobCurrentStep=0;renderJobStep();switchJobPortal('apply');
+}
+async function deleteJobDraft(id){if(!confirm('Draft delete করবেন?'))return;await deleteDoc(doc(db,'jobApplications',id));loadApplicantJobDashboard();}
+function downloadJobApplicantCopy(id){
+  const a=applicantJobCache.find(x=>x.id===id);if(!a)return;
+  const w=window.open('','_blank');if(!w){alert('Popup allow করুন।');return;}
+  const rows=jobFieldIds.map(k=>`<tr><th>${jobLabels[k]||k}</th><td>${escapeHtml(a[k]||'—')}</td></tr>`).join('');
+  w.document.write(`<html><head><meta charset="utf-8"><title>Applicant Copy ${escapeHtml(a.applicationId||'')}</title><style>body{font-family:Arial,'Noto Sans Bengali',sans-serif;padding:25px;color:#17223b}h2{text-align:center}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:7px;text-align:left}th{width:30%;background:#f2f5fa}@media print{button{display:none}}</style></head><body><h2>Applicant Copy / চাকরির আবেদন</h2><p><b>Application ID:</b> ${escapeHtml(a.applicationId||'')}<br><b>Job:</b> ${escapeHtml(a.jobTitle||'')}<br><b>Organization:</b> ${escapeHtml(a.organization||'')}<br><b>Submitted:</b> ${escapeHtml(a.submittedAtText||'')}</p><table>${rows}</table><h3>Educational Qualification</h3>${(a.education||[]).map(e=>`<p>${escapeHtml(e.exam||'')} · ${escapeHtml(e.board||'')} · ${escapeHtml(e.year||'')} · ${escapeHtml(e.result||'')}</p>`).join('')}<button onclick="print()">Print / Save PDF</button></body></html>`);w.document.close();
+}
+async function trackJobApplication(){
+  const id=$('#jobTrackId').value.trim();if(!id)return;
+  $('#jobTrackResult').textContent='Searching...';
+  try{const snap=await getDocs(query(collection(db,'jobApplications'),where('applicationId','==',id)));if(snap.empty){$('#jobTrackResult').textContent='এই Application ID পাওয়া যায়নি।';return;}const a=snap.docs[0].data();$('#jobTrackResult').innerHTML=`<div class="order-row"><b>${escapeHtml(a.jobTitle||'')}</b><p>Application ID: ${escapeHtml(id)}</p><span class="job-status">${escapeHtml(a.status||'Submitted')}</span><p>Submitted: ${escapeHtml(a.submittedAtText||'')}</p><p>Remarks: ${escapeHtml(a.adminRemarks||'—')}</p></div>`;}catch(e){$('#jobTrackResult').textContent='Tracking unavailable: '+e.message;}
+}
+async function saveAdminJobForm(e){
+  e.preventDefault();if(!['admin','superadmin'].includes(currentUserRole)){alert('Admin permission required');return;}
+  const f=e.currentTarget,d=Object.fromEntries(new FormData(f).entries()),id=d.editId;delete d.editId;
+  const payload={...d,category:'government',published:true,updatedAtMs:Date.now(),updatedBy:auth.currentUser?.uid||''};
+  try{if(id)await updateDoc(doc(db,'jobs',id),payload);else await addDoc(collection(db,'jobs'),{...payload,createdAt:serverTimestamp()});resetAdminJobForm();await loadAdminJobs();await loadPublicJobs();showToast('Circular saved',d.title);}
+  catch(err){alert('Save failed: '+err.message);}
+}
+function resetAdminJobForm(){ $('#adminJobForm').reset();$('#adminJobEditId').value=''; }
+async function loadAdminJobs(){ await loadAdminJobApplications(); }
+async function editAdminJob(id){const s=await getDoc(doc(db,'jobs',id));if(!s.exists())return;const d=s.data();$('#adminJobEditId').value=id;Object.entries(d).forEach(([k,v])=>{const el=$(`#adminJobForm [name="${k}"]`);if(el)el.value=v??'';});$('#adminJobForm').scrollIntoView({behavior:'smooth'});}
+async function toggleAdminJobPublish(id,published){await updateDoc(doc(db,'jobs',id),{published,updatedAtMs:Date.now()});loadAdminJobs();loadPublicJobs();}
+async function deleteJobCircular(id){if(!confirm('এই বিজ্ঞপ্তি মুছে ফেলবেন?'))return;await deleteDoc(doc(db,'jobs',id));loadAdminJobs();loadPublicJobs();}
+async function loadAdminJobApplications(){
+  if(!['admin','superadmin'].includes(currentUserRole))return;
+  try{const s=await getDocs(collection(db,'jobApplications'));const apps=s.docs.map(d=>({id:d.id,...d.data()}));$('#jobAdmTotal').textContent=apps.length;$('#jobAdmPending').textContent=apps.filter(a=>!['কাজ সম্পন্ন','বাতিল','Approved','Rejected'].includes(a.status)).length;$('#jobAdmApproved').textContent=apps.filter(a=>['কাজ সম্পন্ন','Approved'].includes(a.status)).length;$('#jobAdmRejected').textContent=apps.filter(a=>['বাতিল','Rejected'].includes(a.status)).length;if($('#jobAdmAdmit'))$('#jobAdmAdmit').textContent=apps.filter(a=>!!a.admitCardUrl).length;
+    const q=($('#adminJobApplicationSearch')?.value||'').toLowerCase(),filtered=apps.filter(a=>((a.applicationId||'')+' '+(a.jaNameEn||'')+' '+(a.jaNameBn||'')+' '+(a.jobTitle||'')).toLowerCase().includes(q));
+    $('#adminJobApplicationsList').innerHTML=filtered.length?filtered.map(a=>`<div class="order-row"><div class="order-row-top"><span><b>${escapeHtml(a.applicationId||'Draft')}</b> · ${escapeHtml(a.jaNameEn||a.jaNameBn||'Applicant')}</span><span class="job-status">${escapeHtml(a.status||'Draft')}</span></div><p>${escapeHtml(a.jobTitle||'')} · ${escapeHtml(a.jaMobile||'')}</p><div class="job-admin-actions"><button class="btn outline btn-sm" onclick="adminViewJobApplication('${a.id}')">View Notice & Application</button><select id="jobAdmStatus-${a.id}"><option ${a.status==='আবেদন গ্রহণ'?'selected':''}>আবেদন গ্রহণ</option><option ${a.status==='তথ্য যাচাই চলছে'?'selected':''}>তথ্য যাচাই চলছে</option><option ${a.status==='অতিরিক্ত তথ্য প্রয়োজন'?'selected':''}>অতিরিক্ত তথ্য প্রয়োজন</option><option ${a.status==='সরকারি ওয়েবসাইটে আবেদন সম্পন্ন'?'selected':''}>সরকারি ওয়েবসাইটে আবেদন সম্পন্ন</option><option ${a.status==='কাজ সম্পন্ন'?'selected':''}>কাজ সম্পন্ন</option><option ${a.status==='বাতিল'?'selected':''}>বাতিল</option></select><input id="jobAdmRemark-${a.id}" placeholder="Admin remarks" value="${escapeHtml(a.adminRemarks||'')}"><button class="btn primary btn-sm" onclick="adminUpdateJobStatus('${a.id}')">Update</button><button class="btn danger btn-sm" onclick="adminDeleteJobApplication('${a.id}')">Delete</button></div><div class="job-admin-actions"><input id="jobAdmitUrl-${a.id}" placeholder="Admit card URL"><input id="jobResult-${a.id}" placeholder="Result / notice"><button class="btn outline btn-sm" onclick="adminPublishJobExtras('${a.id}')">Save Admit / Result</button></div></div>`).join(''):'<p>No applications found.</p>';
+  }catch(e){$('#adminJobApplicationsList').textContent=e.message;}
+}
+async function adminViewJobApplication(id){
+  const s=await getDoc(doc(db,'jobApplications',id));if(!s.exists())return;const a=s.data();
+  const w=window.open('','_blank');if(!w){alert('Popup allow করুন');return;}
+  const files=(a.assets||[]).map(f=>`<p><b>${escapeHtml(f.kind||'File')}:</b> <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener">${escapeHtml(f.name||'Open attachment')}</a></p>`).join('');
+  w.document.write(`<html><meta charset="utf-8"><title>Application Review</title><body style="font-family:Arial;padding:20px"><h2>${escapeHtml(a.applicationId||'Draft')}</h2><p><b>Notice:</b> ${escapeHtml(a.noticeTitle||a.jobTitle||'')}<br><b>Organization:</b> ${escapeHtml(a.noticeOrganization||a.organization||'')}<br><b>Post:</b> ${escapeHtml(a.jaPost||'')}<br><b>Notice link:</b> ${a.noticeUrl?`<a href="${escapeHtml(a.noticeUrl)}">Open source notice</a>`:'Not provided'}</p><h3>Uploaded files</h3>${files}<pre style="white-space:pre-wrap">${escapeHtml(JSON.stringify(a,null,2))}</pre><button onclick="print()">Print</button></body></html>`);w.document.close();
+}
+async function adminUpdateJobStatus(id){
+  const ref=doc(db,'jobApplications',id),snap=await getDoc(ref);if(!snap.exists())return;const a=snap.data(),status=$(`#jobAdmStatus-${id}`).value,remarks=$(`#jobAdmRemark-${id}`).value.trim(),history=[...(a.statusHistory||[]),{status,at:new Date().toLocaleString(),by:auth.currentUser?.email||'Admin',remarks}];
+  await updateDoc(ref,{status,adminRemarks:remarks,statusHistory:history,adminUpdatedAtMs:Date.now(),locked:true});loadAdminJobApplications();
+}
+async function adminPublishJobExtras(id){await updateDoc(doc(db,'jobApplications',id),{admitCardUrl:$(`#jobAdmitUrl-${id}`).value.trim(),result:$(`#jobResult-${id}`).value.trim()});loadAdminJobApplications();}
+async function adminDeleteJobApplication(id){if(!confirm('Application delete করবেন?'))return;await deleteDoc(doc(db,'jobApplications',id));loadAdminJobApplications();}
+$('#adminJobApplicationSearch').addEventListener('input',loadAdminJobApplications);
 
 /* ==================== BIRTH CERTIFICATE PORTAL SYSTEM ==================== */
 const BD_DISTRICTS = {
@@ -2407,10 +2646,6 @@ function renderAdminVisitorsList(){
 $('#adminVisitorSearch').addEventListener('input', renderAdminVisitorsList);
 async function deleteVisitorLog(id){ await deleteDoc(doc(db,'visitors',id)); loadAdminVisitorsAndCustomers(); }
 
-$('#adminJobForm').addEventListener('submit', async e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(e.currentTarget).entries()); await addDoc(collection(db,'jobs'),{title:d.title.trim(),category:d.category,deadline:d.deadline.trim(),link:d.link.trim(),description:d.description.trim(),createdAt:serverTimestamp()}); e.currentTarget.reset(); loadAdminJobs(); loadPublicJobs(); });
-async function loadAdminJobs(){ try{const s=await getDocs(collection(db,'jobs')); $('#adminJobsList').innerHTML=s.docs.map(d=>`<div class="order-row"><div class="order-row-top"><b>${escapeHtml(d.data().title)}</b><button type="button" class="btn danger btn-sm" onclick="deleteJobCircular('${d.id}')">Delete</button></div></div>`).join('');}catch{} }
-async function deleteJobCircular(id){ await deleteDoc(doc(db,'jobs',id)); loadAdminJobs(); loadPublicJobs(); }
-
 async function uploadSettingImage(type, btn) {
   const f=(type==='logo'?$('#setLogoFile'):$('#setBannerFile')).files?.[0]; if(!f){alert('Select an image file first.');return;}
   btn.disabled=true; btn.textContent='Uploading...';
@@ -2435,6 +2670,9 @@ applyLanguage(currentLang, false);
 
 Object.assign(window, {
   showGateLoginBox, toggleGatePass, switchGateMode, setSignupRole, recheckCurrentUserStatus, switchPendingStaffToCustomer,
+  switchJobPortal, viewJobCircular, startCustomerJobRequest, startJobApplication, addJobEducationRow, jobChangeStep, saveJobDraft, submitJobApplication,
+  loadApplicantJobDashboard, editJobDraft, deleteJobDraft, downloadJobApplicantCopy, trackJobApplication,
+  resetAdminJobForm, editAdminJob, toggleAdminJobPublish, adminViewJobApplication, adminUpdateJobStatus, adminPublishJobExtras, adminDeleteJobApplication,
   logoutUser, openPage, markAllNotifsRead, handleNotificationClick, toggleLiveChat, orderService, applyJob,
   printPaper, addInvoiceRow, trackThisOrder, toggleOrderPayBox, submitCustomerOrderPayment, toggleEditProfile,
   loadCustomerOrders, loadAdminOrders, editServiceItem, resetServiceForm, deleteServiceItem, openAdminChatThread,
