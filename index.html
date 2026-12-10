@@ -39,6 +39,7 @@ main{flex:1;display:flex;flex-direction:column}a{text-decoration:none;color:inhe
 .acc-type-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .acc-type-btn{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:11px;text-align:left;cursor:pointer;transition:.2s}.acc-type-btn.active{border-color:var(--accent);background:var(--accent-soft)}.acc-type-btn b{display:block;font-size:13px}.acc-type-btn small{font-size:11px;color:var(--muted)}
 .gate-status-card{background:var(--surface);color:var(--ink);border-radius:22px;padding:32px;max-width:540px;width:100%;margin:auto;text-align:center;box-shadow:0 28px 70px rgba(0,0,0,.35)}
+.pass-wrap{position:relative;display:flex;align-items:center}.pass-wrap input{padding-right:42px}.pass-eye{position:absolute;right:8px;background:transparent;border:0;cursor:pointer;font-size:15px;color:var(--muted);padding:4px 6px}
 #appShell{display:none;flex-direction:column;min-height:100vh}#appShell.unlocked{display:flex}
 .topbar{background:var(--topbar-bg);color:#d7e1f5;font-size:12px;padding:8px 0}.toprow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.topbar a{color:#fff}
 header{position:sticky;top:0;z-index:40;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -50,7 +51,7 @@ header{position:sticky;top:0;z-index:40;background:var(--header-bg);backdrop-fil
 .notif-head{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--bg-soft)}.notif-list{overflow-y:auto;max-height:370px;display:grid}.notif-item{padding:12px 15px;border:0;border-bottom:1px solid var(--line);display:flex;gap:11px;align-items:flex-start;cursor:pointer;text-align:left;background:var(--surface);color:var(--ink);width:100%}.notif-item.unread{background:var(--accent-soft)}.notif-ico{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-size:16px;flex-shrink:0}.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:6px}
 .page-bar-wrap{border-top:1px solid var(--line);background:var(--bg-soft);padding:10px 0}.page-bar{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}.page-bar::-webkit-scrollbar{display:none}.page-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.2s;flex-shrink:0}.page-btn.active{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 6px 16px var(--accent-shadow)}
 .theme-controls{display:flex;align-items:center;gap:6px;background:var(--bg-soft);border:1px solid var(--line);padding:4px 7px;border-radius:999px}.color-dots{display:flex;align-items:center;gap:5px;padding-right:6px;border-right:1px solid var(--line)}.color-dot{width:15px;height:15px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}.color-dot.active{border-color:var(--ink);transform:scale(1.15)}.dot-blue{background:linear-gradient(135deg,#356dff,#27c7d9)}.dot-emerald{background:linear-gradient(135deg,#0ea572,#14b8a6)}.dot-violet{background:linear-gradient(135deg,#7c3aed,#ec4899)}.dot-amber{background:linear-gradient(135deg,#ea580c,#f59e0b)}.mode-btn{background:transparent;border:0;color:var(--ink);cursor:pointer;font-size:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}.lang-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink);cursor:pointer;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:999px;white-space:nowrap}
-.btn{border:0;border-radius:var(--btn-radius);padding:11px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s;font-size:13px}.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}.btn-sm{padding:8px 13px;font-size:12px;border-radius:9px}.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 9px 22px var(--accent-shadow)}.outline{background:var(--surface);border:1px solid var(--line);color:var(--ink)}.outline:hover{border-color:var(--accent);color:var(--accent)}.danger{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}.success-btn{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}
+.btn{border:0;border-radius:var(--btn-radius);padding:11px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s;font-size:13px}.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}.btn-sm{padding:8px 13px;font-size:12px;border-radius:9px}.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 9px 22px var(--accent-shadow)}.outline{background:var(--surface);border:1px solid var(--line);color:var(--ink)}.outline:hover{border-color:var(--accent);color:var(--accent)}.danger{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}.success-btn{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}.warn-btn{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
 .page-view{display:none;animation:fadePage .25s ease}.page-view.active{display:block}@keyframes fadePage{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .page-banner{background:var(--hero-grad);color:#fff;padding:34px 0}.banner-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.back-home-btn{background:#ffffff1c;border:1px solid #ffffff38;color:#fff;padding:7px 13px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer}.breadcrumb{font-size:12px;color:#cbd5e1}.page-banner h1{margin:0 0 8px;font-size:clamp(25px,3.6vw,38px)}.page-banner p{margin:0;color:#dbeafe;max-width:640px;font-size:14px;line-height:1.7}
 .page-pager-wrap{margin-top:auto;border-top:1px solid var(--line);background:var(--bg-soft);padding:18px 0}.page-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.pager-info{font-size:12px;font-weight:800;color:var(--muted)}
@@ -74,14 +75,31 @@ header{position:sticky;top:0;z-index:40;background:var(--header-bg);backdrop-fil
 .payment-guide-box{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;line-height:1.7;margin:8px 0}.pay-inline-box{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}.track-search{display:flex;gap:10px;margin:14px 0 18px}.track-search input{flex:1;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:11px 13px;outline:none}
 .profile-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}.profile-user{display:flex;align-items:center;gap:12px}.avatar-circle{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;overflow:hidden;flex-shrink:0;border:2px solid var(--line)}.avatar-circle img{width:100%;height:100%;object-fit:cover}.profile-meta-pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;font-size:12px;color:var(--muted)}.profile-meta-pills span{background:var(--bg-soft);border:1px solid var(--line);padding:5px 10px;border-radius:8px}
 .admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.admin-stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}.admin-stat b{font-size:23px;display:block;color:var(--accent)}.admin-stat small{color:var(--muted);font-size:12px}.order-row{border:1px solid var(--line);padding:15px;border-radius:14px;margin-top:12px;font-size:12.5px;background:var(--surface)}.order-row-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.order-details-text{color:var(--ink);background:var(--bg-soft);padding:10px 12px;border-radius:9px;margin:8px 0;line-height:1.6}.file-chip-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.file-chip{display:inline-flex;align-items:center;gap:5px;background:var(--accent-soft);color:var(--accent);padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:700}.file-chip.delivery{background:#d1fae5;color:#065f46}.admin-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.admin-controls select,.admin-controls input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12px;background:var(--surface2);color:var(--ink)}.admin-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:18px}.upload-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}.setting-preview-box{margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:var(--bg-soft);display:flex;align-items:center;gap:12px}.setting-preview-box img{max-height:70px;max-width:240px;object-fit:contain;border-radius:8px;background:#fff;padding:3px}.settings-divider{grid-column:1/-1;border-top:1px solid var(--line);margin:8px 0 2px;padding-top:12px;font-size:13px;font-weight:900;color:var(--accent)}
-.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10.5px;font-weight:900;text-transform:uppercase}.badge-pending{background:#fff4e5;color:#b86b00}.badge-progress{background:#e8f1ff;color:#2457d6}.badge-completed{background:#e7faf2;color:#087a56}.badge-cancelled{background:#fdecec;color:#c62828}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10.5px;font-weight:900;text-transform:uppercase}.badge-pending{background:#fff4e5;color:#b86b00}.badge-progress{background:#e8f1ff;color:#2457d6}.badge-completed{background:#e7faf2;color:#087a56}.badge-cancelled{background:#fdecec;color:#c62828}.badge-draft{background:#f1f5f9;color:#475569}
 .admin-chat-grid{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}.chat-thread-list{border:1px solid var(--line);border-radius:16px;background:var(--surface);max-height:500px;overflow-y:auto;padding:10px;display:grid;gap:8px}.chat-thread-item{border:1px solid var(--line);border-radius:12px;padding:11px;cursor:pointer;text-align:left;background:var(--surface2);color:var(--ink)}.chat-thread-item.active{border-color:var(--accent);background:var(--accent-soft)}.chat-window-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);display:flex;flex-direction:column;height:500px;overflow:hidden}.chat-window-head{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--bg-soft)}.chat-messages{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:var(--bg)}.chat-bubble{max-width:78%;padding:10px 13px;border-radius:14px;font-size:12.5px;line-height:1.5;word-wrap:break-word}.chat-bubble.me{align-self:flex-end;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border-bottom-right-radius:4px}.chat-bubble.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:4px}.chat-bubble small{display:block;font-size:10px;opacity:.75;margin-top:4px}.chat-input-bar{padding:10px;border-top:1px solid var(--line);display:flex;gap:8px;background:var(--surface)}.chat-input-bar input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface2);color:var(--ink);outline:none}
 .floating-actions{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}.float-row{display:flex;gap:10px;align-items:center}.float-wa-btn{background:#25D366;color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:800;font-size:13px;box-shadow:0 10px 26px rgba(37,211,102,.35);display:inline-flex;align-items:center;gap:7px;cursor:pointer}.float-chat-btn{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:13px;box-shadow:0 10px 26px var(--accent-shadow);display:inline-flex;align-items:center;gap:7px;cursor:pointer}.live-chat-popup{width:min(360px,92vw);height:460px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 60px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden}.live-chat-popup.open{display:flex;animation:fadePage .2s ease}.live-chat-header{background:var(--hero-grad);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}.live-chat-close{background:#ffffff24;border:0;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-weight:900}
-.modal-backdrop{position:fixed;inset:0;background:rgba(6,10,20,.65);backdrop-filter:blur(6px);z-index:120;display:none;place-items:center;padding:18px}.modal-backdrop.open{display:grid}.modal-box{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:420px;width:100%;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.35)}.toast-container{position:fixed;left:18px;bottom:18px;z-index:110;display:grid;gap:8px;max-width:340px}.toast-pill{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:12.5px;box-shadow:0 14px 34px rgba(0,0,0,.22);animation:fadePage .2s ease}
+.modal-backdrop{position:fixed;inset:0;background:rgba(6,10,20,.65);backdrop-filter:blur(6px);z-index:120;display:none;place-items:center;padding:18px;overflow-y:auto}.modal-backdrop.open{display:grid}.modal-box{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:420px;width:100%;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.35)}.modal-box.modal-lg{max-width:860px;text-align:left;max-height:90vh;overflow-y:auto}.toast-container{position:fixed;left:18px;bottom:18px;z-index:110;display:grid;gap:8px;max-width:340px}.toast-pill{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:12.5px;box-shadow:0 14px 34px rgba(0,0,0,.22);animation:fadePage .2s ease}
+/* BIRTH CERTIFICATE GOVT PORTAL STYLES */
+.gov-portal-banner{background:linear-gradient(125deg,#064e3b,#047857 60%,#0f766e);color:#fff;padding:28px 0;border-bottom:4px solid #10b981}
+.gov-emblem-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.gov-emblem{width:52px;height:52px;border-radius:50%;background:#ffffff22;border:2px solid #a7f3d0;display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.bc-stats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:18px}
+.bc-stat-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:14px;padding:14px;text-align:center}.bc-stat-card b{display:block;font-size:22px;color:var(--navy)}.bc-stat-card small{font-size:11px;color:var(--muted);font-weight:700}
+.bc-stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.bc-step-btn{background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink);transition:.2s}
+.bc-step-btn .step-num{width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:12px;flex-shrink:0}
+.bc-step-btn.active{border-color:var(--green);background:rgba(18,168,120,.10)}.bc-step-btn.active .step-num{background:var(--green);color:#fff}
+.bc-step-btn.done .step-num{background:#047857;color:#fff}
+.bc-step-pane{display:none}.bc-step-pane.active{display:block;animation:fadePage .2s ease}
+.bc-section-box{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:18px;margin-bottom:16px}
+.bc-section-title{margin:0 0 14px;font-size:14.5px;color:#047857;border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;align-items:center;gap:8px}
+[data-theme="dark"] .bc-section-title{color:#34d399}
+.bc-form-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.bc-summary-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}.bc-summary-table th,.bc-summary-table td{border:1px solid var(--line);padding:8px 10px;text-align:left}.bc-summary-table th{background:var(--bg-soft);width:32%;color:var(--muted)}
+.bc-field-err input,.bc-field-err select{border-color:var(--danger)!important;box-shadow:0 0 0 3px rgba(220,38,38,.12)!important}
 footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}.footer-grid h4{color:white;margin-top:0}.footer-grid p,.footer-grid a,.footer-link-btn{font-size:12px;color:#aab9d4;line-height:1.9;background:none;border:0;padding:0;text-align:left;cursor:pointer;display:block}.footer-bottom{border-top:1px solid #ffffff1a;margin-top:26px;padding-top:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#91a2c1;font-size:11px}
-@media(max-width:1020px){.gate-container,.hero-grid,.two-col,.order-wrap,.contact-grid,.track-grid,.tools-workspace,.admin-chat-grid{grid-template-columns:1fr}.order-info{position:static}.hub-grid{grid-template-columns:1fr 1fr}.admin-stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.nav-actions .primary,.layout-select{display:none}.service-grid,.jobs,.pricing-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full,.settings-divider{grid-column:auto}.footer-grid{grid-template-columns:1fr 1fr}.track-search{flex-direction:column}.invoice-row{grid-template-columns:1fr 1fr}.float-wa-btn span,.float-chat-btn span{display:none}}
-@media(max-width:480px){.service-grid,.jobs,.pricing-grid,.footer-grid,.hub-grid,.acc-type-grid{grid-template-columns:1fr}.hero-buttons .btn{width:100%}.color-dots{display:none}}
+@media(max-width:1020px){.gate-container,.hero-grid,.two-col,.order-wrap,.contact-grid,.track-grid,.tools-workspace,.admin-chat-grid{grid-template-columns:1fr}.order-info{position:static}.hub-grid{grid-template-columns:1fr 1fr}.admin-stats{grid-template-columns:repeat(2,1fr)}.bc-stats-grid{grid-template-columns:repeat(3,1fr)}.bc-stepper{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.nav-actions .primary,.layout-select{display:none}.service-grid,.jobs,.pricing-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full,.settings-divider{grid-column:auto}.footer-grid{grid-template-columns:1fr 1fr}.track-search{flex-direction:column}.invoice-row{grid-template-columns:1fr 1fr}.float-wa-btn span,.float-chat-btn span{display:none}.bc-stats-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.service-grid,.jobs,.pricing-grid,.footer-grid,.hub-grid,.acc-type-grid,.bc-stepper{grid-template-columns:1fr}.hero-buttons .btn{width:100%}.color-dots{display:none}}
 </style>
 </head>
 <body>
@@ -122,7 +140,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
 
       <form id="gateLoginForm" class="form-grid">
         <div class="field full"><label data-i18n="lbl_email">Email *</label><input id="gLoginEmail" type="email" required placeholder="name@example.com"></div>
-        <div class="field full"><label data-i18n="lbl_pass">Password *</label><input id="gLoginPass" type="password" required minlength="6" placeholder="••••••"></div>
+        <div class="field full"><label data-i18n="lbl_pass">Password *</label><div class="pass-wrap"><input id="gLoginPass" type="password" required minlength="6" placeholder="••••••"><button type="button" class="pass-eye" onclick="toggleGatePass('gLoginPass',this)" title="Show/Hide Password">👁️</button></div></div>
         <div class="field full" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap">
           <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:12px"><input type="checkbox" id="gRememberMe" style="width:auto"><span data-i18n="lbl_remember">Remember my email & stay signed in</span></label>
           <button type="button" style="background:none;border:0;color:var(--accent);font-size:12px;font-weight:800;cursor:pointer" onclick="switchGateMode('reset')" data-i18n="tab_reset">Forgot Password</button>
@@ -141,7 +159,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
         <div class="field"><label data-i18n="lbl_full_name">Full Name *</label><input id="gRegName" required></div>
         <div class="field"><label data-i18n="lbl_mobile">Mobile *</label><input id="gRegPhone" type="tel" required></div>
         <div class="field"><label data-i18n="lbl_email">Email *</label><input id="gRegEmail" type="email" required></div>
-        <div class="field"><label data-i18n="lbl_pass">Password *</label><input id="gRegPass" type="password" required minlength="6"></div>
+        <div class="field"><label data-i18n="lbl_pass">Password *</label><div class="pass-wrap"><input id="gRegPass" type="password" required minlength="6"><button type="button" class="pass-eye" onclick="toggleGatePass('gRegPass',this)" title="Show/Hide Password">👁️</button></div></div>
         <div class="field full"><label data-i18n="lbl_address">Address</label><input id="gRegAddress"></div>
 
         <div id="staffCvFields" class="field full" style="display:none">
@@ -199,6 +217,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
   <div class="page-bar-wrap"><div class="container page-bar" id="pageBar">
     <button type="button" class="page-btn active" data-page="home" data-i18n="page_home">🏠 Home</button>
     <button type="button" class="page-btn" data-page="services" data-i18n="page_services">⚡ Services</button>
+    <button type="button" class="page-btn" data-page="birth" data-i18n="page_birth">👶 Birth Reg.</button>
     <button type="button" class="page-btn" data-page="jobs" data-i18n="page_jobs">📢 Job Circular</button>
     <button type="button" class="page-btn" data-page="tools" data-i18n="page_tools">🛠️ CV & Tools</button>
     <button type="button" class="page-btn" data-page="pricing" data-i18n="page_pricing">💎 Pricing</button>
@@ -217,18 +236,18 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
         <span class="eyebrow"><span class="dot"></span> <span id="heroEyebrowText">DIGITAL SERVICE CENTER</span></span>
         <h1><span id="heroTitleMain">Make Your Digital Work</span> <span id="heroTitleHighlight">Simple & Smart.</span></h1>
         <p id="heroDescText">Computer Operator, Graphics Design & Online Application services with File Upload, Payment Verification, Live Chat & Admin Management.</p>
-        <div class="hero-buttons"><button type="button" class="btn primary" data-i18n="hero_btn_order" onclick="openPage('order')">Place an Order →</button><button type="button" class="btn outline" data-i18n="hero_btn_services" onclick="openPage('services')">Explore Services</button><button type="button" class="btn outline" data-i18n="hero_btn_tools" onclick="openPage('tools')">Free Tools</button></div>
+        <div class="hero-buttons"><button type="button" class="btn primary" data-i18n="hero_btn_order" onclick="openPage('order')">Place an Order →</button><button type="button" class="btn outline" data-i18n="hero_btn_birth" onclick="openPage('birth')">👶 Birth Certificate Portal</button><button type="button" class="btn outline" data-i18n="hero_btn_services" onclick="openPage('services')">Explore Services</button></div>
         <div class="hero-stats"><div class="stat"><strong>Live Cloud</strong><span>Firebase + Cloudinary</span></div><div class="stat"><strong>Live Chat</strong><span>WhatsApp + Direct</span></div><div class="stat"><strong>Payments</strong><span>bKash / Nagad / Rocket</span></div></div>
       </div>
       <div class="hero-card">
         <div class="hero-card-head"><b data-i18n="hero_card_title">Jump To Any Page</b><span class="live">● ONLINE</span></div>
         <div class="service-preview">
+          <button type="button" class="preview" onclick="openPage('birth')"><i>👶</i><b data-i18n="page_birth">Birth Reg.</b><small>Online Form & PDF</small></button>
           <button type="button" class="preview" onclick="openPage('services')"><i>⚡</i><b data-i18n="page_services">Services</b><small>Typing, PDF, Design</small></button>
           <button type="button" class="preview" onclick="openPage('tools')"><i>🛠️</i><b data-i18n="page_tools">CV & Tools</b><small>CV, Invoice, Receipt</small></button>
           <button type="button" class="preview" onclick="openPage('order')"><i>📤</i><b data-i18n="page_order">Order & Pay</b><small>Upload & Payment</small></button>
-          <button type="button" class="preview" onclick="openPage('track')"><i>👤</i><b data-i18n="page_track">Profile</b><small>Track & Download</small></button>
         </div>
-        <div class="hero-note">✓ Live Chat · ✓ Payment Verification · ✓ Secure Delivery</div>
+        <div class="hero-note">✓ Live Chat · ✓ Payment Verification · ✓ Birth Reg. Portal</div>
       </div>
     </div></div>
 
@@ -245,12 +264,13 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary btn-sm" onclick="openPage('order')" data-i18n="nav_order_now">📝 Order Now</button><button type="button" class="btn outline btn-sm" onclick="toggleLiveChat(true)" data-i18n="flt_chat">💬 Live Chat</button></div>
     </div></div></div>
 
-    <div class="trustbar"><div class="container trust"><span>✓ Cloud Order Storage</span><span>💳 bKash / Nagad / Rocket</span><span>💬 Real-time Live Chat</span><span>👤 Protected Profile</span></div></div>
+    <div class="trustbar"><div class="container trust"><span>✓ Cloud Order Storage</span><span>👶 Birth Reg. Online Portal</span><span>💳 bKash / Nagad / Rocket</span><span>💬 Real-time Live Chat</span></div></div>
 
     <div class="page-section"><div class="container">
       <span class="kicker" data-i18n="dir_kicker">ALL PAGES</span><h2 style="margin:8px 0 4px" data-i18n="dir_title">Select a Feature Page</h2>
       <div class="hub-grid">
         <button type="button" class="hub-btn" onclick="openPage('services')"><span>⚡</span><b data-i18n="page_services">Services</b><small>Browse & filter services</small></button>
+        <button type="button" class="hub-btn" onclick="openPage('birth')" style="border-color:#10b98166"><span>👶</span><b data-i18n="page_birth">Birth Reg. Portal</b><small>Step-by-Step Govt style form & PDF</small></button>
         <button type="button" class="hub-btn" onclick="openPage('jobs')"><span>📢</span><b data-i18n="page_jobs">Job Circulars</b><small>Govt, Private & Admission</small></button>
         <button type="button" class="hub-btn" onclick="openPage('tools')"><span>🛠️</span><b data-i18n="page_tools">CV & Doc Tools</b><small>CV, Receipt, Invoice</small></button>
         <button type="button" class="hub-btn" onclick="openPage('pricing')"><span>💎</span><b data-i18n="page_pricing">Pricing</b><small>Packages & quotes</small></button>
@@ -267,6 +287,234 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
     <div class="page-section"><div class="container">
       <div class="filter-bar"><div class="tabs" id="serviceTabs"><button type="button" class="tab-btn active" data-filter="all" data-i18n="srv_tab_all">All</button><button type="button" class="tab-btn" data-filter="computer" data-i18n="srv_tab_comp">Computer</button><button type="button" class="tab-btn" data-filter="design" data-i18n="srv_tab_des">Design</button><button type="button" class="tab-btn" data-filter="online" data-i18n="srv_tab_onl">Online</button></div><input type="text" id="serviceSearch" class="search-input" placeholder="Search services..."></div>
       <div class="service-grid" id="serviceGrid"></div>
+    </div></div>
+  </section>
+
+  <!-- BIRTH CERTIFICATE PORTAL -->
+  <section class="page-view" id="page-birth">
+    <div class="gov-portal-banner">
+      <div class="container">
+        <div class="banner-top">
+          <button type="button" class="back-home-btn" data-i18n="back_home" onclick="openPage('home')">← Home</button>
+          <div class="breadcrumb" data-i18n="bc_breadcrumb">Birth Registration Online Application Portal</div>
+        </div>
+        <div class="gov-emblem-row">
+          <div class="gov-emblem">👶</div>
+          <div>
+            <h1 style="margin:0 0 6px;font-size:clamp(22px,3.2vw,34px)" data-i18n="bc_banner_t">জন্ম নিবন্ধন অনলাইন আবেদন পোর্টাল | Birth Certificate Portal</h1>
+            <p style="margin:0;color:#d1fae5;font-size:13.5px;max-width:740px" data-i18n="bc_banner_p">ধাপে ধাপে আবেদন ফর্ম পূরণ করুন, Draft হিসেবে সংরক্ষণ করুন, Final Submit করে আবেদন ট্র্যাক করুন এবং A4 PDF ডাউনলোড করুন।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-section"><div class="container">
+      <!-- CUSTOMER BIRTH DASHBOARD STATS -->
+      <div class="bc-stats-grid">
+        <div class="bc-stat-card"><b id="bcStatAll">0</b><small data-i18n="bc_st_all">মোট আবেদন (All)</small></div>
+        <div class="bc-stat-card"><b id="bcStatDraft">0</b><small data-i18n="bc_st_draft">খসড়া (Draft)</small></div>
+        <div class="bc-stat-card"><b id="bcStatPending">0</b><small data-i18n="bc_st_sub">দাখিলকৃত (Submitted)</small></div>
+        <div class="bc-stat-card"><b id="bcStatReview">0</b><small data-i18n="bc_st_rev">যাচাইাধীন (Under Review)</small></div>
+        <div class="bc-stat-card"><b id="bcStatApproved">0</b><small data-i18n="bc_st_app">অনুমোদিত (Approved)</small></div>
+        <div class="bc-stat-card"><b id="bcStatRejected">0</b><small data-i18n="bc_st_rej">বাতিল (Rejected)</small></div>
+      </div>
+
+      <!-- CUSTOMER PANEL TABS -->
+      <div class="filter-bar">
+        <div class="tabs" id="bcCustomerTabs">
+          <button type="button" class="tab-btn active" data-bctab="form" onclick="switchBirthTab('form',this)" data-i18n="bc_tab_new">➕ New Application</button>
+          <button type="button" class="tab-btn" data-bctab="all" onclick="switchBirthTab('all',this)" data-i18n="bc_tab_my">📋 My Applications</button>
+          <button type="button" class="tab-btn" data-bctab="Draft" onclick="switchBirthTab('Draft',this)" data-i18n="bc_tab_draft">📝 Drafts</button>
+          <button type="button" class="tab-btn" data-bctab="Submitted" onclick="switchBirthTab('Submitted',this)" data-i18n="bc_tab_sub">⏳ Submitted</button>
+          <button type="button" class="tab-btn" data-bctab="Approved" onclick="switchBirthTab('Approved',this)" data-i18n="bc_tab_app">✅ Approved</button>
+          <button type="button" class="tab-btn" data-bctab="Rejected" onclick="switchBirthTab('Rejected',this)" data-i18n="bc_tab_rej">❌ Rejected</button>
+        </div>
+        <button type="button" class="btn outline btn-sm" onclick="bcLoadCustomerApps()">↻ Refresh</button>
+      </div>
+
+      <!-- PANE 1: STEP-BY-STEP APPLICATION FORM -->
+      <div id="bcFormContainer" class="form-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+          <div>
+            <span class="job-tag" id="bcFormModeTag">NEW BIRTH CERTIFICATE APPLICATION</span>
+            <h2 style="margin:6px 0 2px" id="bcFormHeading">জন্ম নিবন্ধন আবেদন ফর্ম (Step-by-Step)</h2>
+            <small style="color:var(--muted)" id="bcFormSubInfo">তারকাচিহ্নিত (*) ঘরগুলো Final Submit এর জন্য আবশ্যক। যেকোনো সময় Save Draft করে রাখতে পারেন।</small>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn outline btn-sm" id="bcResetNewBtn" onclick="bcStartFreshForm()" style="display:none">+ Start Brand New</button>
+          </div>
+        </div>
+
+        <!-- 4 STEP PROGRESS BAR -->
+        <div class="bc-stepper" id="bcStepper">
+          <button type="button" class="bc-step-btn active" data-step="1" onclick="bcGoStep(1)"><span class="step-num">১</span><div><b>ব্যক্তিগত তথ্য</b><small style="display:block;font-size:11px;color:var(--muted)">Applicant Info</small></div></button>
+          <button type="button" class="bc-step-btn" data-step="2" onclick="bcGoStep(2)"><span class="step-num">২</span><div><b>ঠিকানা</b><small style="display:block;font-size:11px;color:var(--muted)">Address Details</small></div></button>
+          <button type="button" class="bc-step-btn" data-step="3" onclick="bcGoStep(3)"><span class="step-num">৩</span><div><b>পিতা ও মাতার তথ্য</b><small style="display:block;font-size:11px;color:var(--muted)">Parents Details</small></div></button>
+          <button type="button" class="bc-step-btn" data-step="4" onclick="bcGoStep(4)"><span class="step-num">৪</span><div><b>ডকুমেন্ট ও চূড়ান্ত দাখিল</b><small style="display:block;font-size:11px;color:var(--muted)">Docs & Submit</small></div></button>
+        </div>
+
+        <form id="bcApplicationForm" novalidate>
+          <input type="hidden" id="bcCurrentDocId">
+
+          <!-- STEP 1: PERSONAL INFO -->
+          <div class="bc-step-pane active" id="bcStepPane1">
+            <div class="bc-section-box">
+              <h4 class="bc-section-title">👤 নিবন্ধনাধীন ব্যক্তির তথ্য (Applicant's Information)</h4>
+              <div class="form-grid">
+                <div class="field"><label>নাম (বাংলায়)ঃ *</label><input id="bc_nameBn" placeholder="উদাহরণ: মোঃ আরিফ হোসেন" required></div>
+                <div class="field"><label>Name (English): *</label><input id="bc_nameEn" placeholder="Example: MD. ARIF HOSSAIN" required></div>
+                <div class="field"><label>বাবা-মায়ের কততম সন্তানঃ *</label>
+                  <select id="bc_childOrder" required>
+                    <option value="">নির্বাচন করুন / Select</option>
+                    <option value="১ম (1st)">১ম সন্তান (1st)</option>
+                    <option value="২য় (2nd)">২য় সন্তান (2nd)</option>
+                    <option value="৩য় (3rd)">৩য় সন্তান (3rd)</option>
+                    <option value="৪র্থ (4th)">৪র্থ সন্তান (4th)</option>
+                    <option value="৫ম (5th)">৫ম সন্তান (5th)</option>
+                    <option value="৬ষ্ঠ বা ততোধিক (6th+)">৬ষ্ঠ বা ততোধিক (6th+)</option>
+                  </select>
+                </div>
+                <div class="field"><label>লিঙ্গঃ (Gender) *</label>
+                  <select id="bc_gender" required>
+                    <option value="">নির্বাচন করুন / Select</option>
+                    <option value="পুরুষ (Male)">পুরুষ (Male)</option>
+                    <option value="মহিলা (Female)">মহিলা (Female)</option>
+                    <option value="তৃতীয় লিঙ্গ (Other)">তৃতীয় লিঙ্গ (Other)</option>
+                  </select>
+                </div>
+                <div class="field"><label>Date of Birth (জন্ম তারিখ): *</label><input id="bc_dob" type="date" required></div>
+                <div class="field"><label>মোবাইল নম্বরঃ (Mobile) *</label><input id="bc_mobile" type="tel" placeholder="01XXXXXXXXX" required></div>
+                <div class="field"><label>ইমেইল (Email):</label><input id="bc_email" type="email" placeholder="name@example.com"></div>
+                <div class="field"><label>আবেদনকারীর ছবি (Applicant Photo):</label><input id="bc_photoFile" type="file" accept="image/*"><small id="bc_photoSavedInfo"></small></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: ADDRESS INFO -->
+          <div class="bc-step-pane" id="bcStepPane2">
+            <div class="bc-section-box">
+              <h4 class="bc-section-title">📍 জন্মস্থান ও স্থায়ী/বর্তমান ঠিকানা (Address Information)</h4>
+              <div class="form-grid">
+                <div class="field"><label>বিভাগঃ (Division) *</label>
+                  <select id="bc_division" required>
+                    <option value="">বিভাগ নির্বাচন করুন</option>
+                    <option value="ঢাকা (Dhaka)">ঢাকা (Dhaka)</option>
+                    <option value="চট্টগ্রাম (Chattogram)">চট্টগ্রাম (Chattogram)</option>
+                    <option value="রাজশাহী (Rajshahi)">রাজশাহী (Rajshahi)</option>
+                    <option value="খুলনা (Khulna)">খুলনা (Khulna)</option>
+                    <option value="বরিশাল (Barishal)">বরিশাল (Barishal)</option>
+                    <option value="সিলেট (Sylhet)">সিলেট (Sylhet)</option>
+                    <option value="রংপুর (Rangpur)">রংপুর (Rangpur)</option>
+                    <option value="ময়মনসিংহ (Mymensingh)">ময়মনসিংহ (Mymensingh)</option>
+                  </select>
+                </div>
+                <div class="field"><label>জেলাঃ (District) *</label>
+                  <select id="bc_district" required>
+                    <option value="">প্রথমে বিভাগ নির্বাচন করুন</option>
+                  </select>
+                </div>
+                <div class="field"><label>সিটি কর্পোরেশন/ক্যান্টনমেন্ট/উপজেলাঃ *</label><input id="bc_upazila" placeholder="উদাহরণ: সাভার / ঢাকা উত্তর সিটি" required></div>
+                <div class="field"><label>ইউনিয়ন/পৌরসভা/ওয়ার্ড/অঞ্চলঃ *</label><input id="bc_unionPourashava" placeholder="উদাহরণ: সাভার পৌরসভা / বিরুলিয়া" required></div>
+                <div class="field"><label>ওয়ার্ড নংঃ (Ward No.) *</label><input id="bc_wardNo" placeholder="উদাহরণ: ০৫ / 05" required></div>
+                <div class="field"><label>ডাকঘরঃ (বাংলায়) *</label><input id="bc_postOfficeBn" placeholder="উদাহরণ: সাভার" required></div>
+                <div class="field"><label>Post office: (English) *</label><input id="bc_postOfficeEn" placeholder="Example: Savar" required></div>
+                <div class="field"><label>গ্রামঃ (বাংলায়) *</label><input id="bc_villageBn" placeholder="উদাহরণ: ব্যাংক কলোনী" required></div>
+                <div class="field"><label>Village: (English) *</label><input id="bc_villageEn" placeholder="Example: Bank Colony" required></div>
+                <div class="field"><label>বাসা/হোল্ডিং নংঃ (বাংলায়)</label><input id="bc_holdingBn" placeholder="উদাহরণ: বাড়ি নং-১২, রোড-০৩"></div>
+                <div class="field"><label>House/Holding No: (English)</label><input id="bc_holdingEn" placeholder="Example: House-12, Road-03"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: FATHER & MOTHER INFO -->
+          <div class="bc-step-pane" id="bcStepPane3">
+            <div class="bc-section-box">
+              <h4 class="bc-section-title">👨 পিতার তথ্য (Father's Information)</h4>
+              <div class="form-grid">
+                <div class="field"><label>পিতার নাম (বাংলায়)ঃ *</label><input id="bc_fatherNameBn" placeholder="উদাহরণ: মোঃ করিম উদ্দিন" required></div>
+                <div class="field"><label>Father's Name (English): *</label><input id="bc_fatherNameEn" placeholder="Example: MD. KARIM UDDIN" required></div>
+                <div class="field"><label>Birth (17) number (১৭ ডিজিট):</label><input id="bc_fatherBrn" maxlength="17" inputmode="numeric" placeholder="17 Digit Birth Reg. No."><small>যদি জন্ম নিবন্ধন নম্বর থাকে তবে ১৭ ডিজিট লিখুন</small></div>
+                <div class="field"><label>Date of Birth (পিতার জন্ম তারিখ):</label><input id="bc_fatherDob" type="date"></div>
+                <div class="field"><label>NID No (জাতীয় পরিচয়পত্র নং):</label><input id="bc_fatherNid" inputmode="numeric" placeholder="10 or 17 Digit NID"></div>
+                <div class="field"><label>পিতার জাতীয়তাঃ (Nationality) *</label>
+                  <select id="bc_fatherNationality" required>
+                    <option value="বাংলাদেশী (Bangladeshi)">বাংলাদেশী (Bangladeshi)</option>
+                    <option value="অন্যান্য (Other)">অন্যান্য (Other)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="bc-section-box">
+              <h4 class="bc-section-title">👩 মাতার তথ্য (Mother's Information)</h4>
+              <div class="form-grid">
+                <div class="field"><label>মাতার নাম (বাংলায়)ঃ *</label><input id="bc_motherNameBn" placeholder="উদাহরণ: মোছাঃ রহিমা বেগম" required></div>
+                <div class="field"><label>Mother's Name (English): *</label><input id="bc_motherNameEn" placeholder="Example: MST. RAHIMA BEGUM" required></div>
+                <div class="field"><label>Birth (17) number (১৭ ডিজিট):</label><input id="bc_motherBrn" maxlength="17" inputmode="numeric" placeholder="17 Digit Birth Reg. No."><small>যদি জন্ম নিবন্ধন নম্বর থাকে তবে ১৭ ডিজিট লিখুন</small></div>
+                <div class="field"><label>Date of Birth (মাতার জন্ম তারিখ):</label><input id="bc_motherDob" type="date"></div>
+                <div class="field"><label>NID No (জাতীয় পরিচয়পত্র নং):</label><input id="bc_motherNid" inputmode="numeric" placeholder="10 or 17 Digit NID"></div>
+                <div class="field"><label>মাতার জাতীয়তাঃ (Nationality) *</label>
+                  <select id="bc_motherNationality" required>
+                    <option value="বাংলাদেশী (Bangladeshi)">বাংলাদেশী (Bangladeshi)</option>
+                    <option value="অন্যান্য (Other)">অন্যান্য (Other)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: DOCUMENTS & FINAL SUBMIT -->
+          <div class="bc-step-pane" id="bcStepPane4">
+            <div class="bc-section-box">
+              <h4 class="bc-section-title">📎 যোগাযোগ, প্রয়োজনীয় ডকুমেন্ট ও চূড়ান্ত যাচাই</h4>
+              <div class="form-grid">
+                <div class="field"><label>যোগাযোগের মোবাইল নম্বরঃ *</label><input id="bc_contactMobile" type="tel" required placeholder="01XXXXXXXXX"></div>
+                <div class="field"><label>যোগাযোগের ইমেইলঃ</label><input id="bc_contactEmail" type="email" placeholder="name@example.com"></div>
+                <div class="field full"><label>প্রয়োজনীয় অন্যান্য তথ্য (Other Information / Note):</label><textarea id="bc_otherInfo" placeholder="যেমন: হাসপাতাল/টিকা কার্ডের তথ্য, হোল্ডিং ট্যাক্স বা অতিরিক্ত নির্দেশনা..."></textarea></div>
+                <div class="field full">
+                  <label>প্রয়োজনীয় ডকুমেন্ট আপলোড (টিকা কার্ড / পিতা-মাতার এনআইডি / জন্ম সনদ / হোল্ডিং রসিদ):</label>
+                  <input id="bc_docFiles" type="file" multiple accept="image/*,.pdf">
+                  <small>একাধিক ফাইল বাছাই করতে পারবেন (সর্বোচ্চ ১০ মেগাবাইট/ফাইল)</small>
+                  <div id="bc_uploadedFilesList" style="margin-top:8px"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bc-section-box">
+              <h4 class="bc-section-title">👁️ আবেদনের সংক্ষিপ্ত প্রিভিউ (Application Summary)</h4>
+              <div id="bcLiveReviewBox"></div>
+              <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin-top:14px;font-size:12.5px;font-weight:700">
+                <input type="checkbox" id="bcConfirmCheck" style="width:auto;margin-top:3px">
+                <span>আমি সজ্ঞানে ঘোষণা করছি যে, এই আবেদনে প্রদত্ত সকল তথ্য সঠিক ও সত্য। চূড়ান্ত দাখিল (Final Submit) করার পর আমি আর এই তথ্য পরিবর্তন করতে পারবো না।</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- NAVIGATION & DRAFT / SUBMIT BUTTONS -->
+          <div class="bc-form-actions">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn outline" id="bcPrevBtn" onclick="bcPrevStep()" style="display:none">← পূর্ববর্তী ধাপ</button>
+              <button type="button" class="btn warn-btn" id="bcSaveDraftBtn" onclick="bcSaveDraft(this)">💾 Save Draft (খসড়া সংরক্ষণ)</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn primary" id="bcNextBtn" onclick="bcNextStep()">পরবর্তী ধাপ →</button>
+              <button type="submit" class="btn success-btn" id="bcFinalSubmitBtn" style="display:none">✅ Final Submit & Lock →</button>
+            </div>
+          </div>
+
+          <div class="msg-box msg-success" id="bcFormSuccess"></div>
+          <div class="msg-box msg-error" id="bcFormError"></div>
+        </form>
+      </div>
+
+      <!-- PANE 2: CUSTOMER APPLICATIONS LIST -->
+      <div id="bcListContainer" class="admin-box" style="display:none;margin-top:0">
+        <div class="filter-bar" style="margin-bottom:12px">
+          <h3 style="margin:0" id="bcListHeading">আমার জন্ম নিবন্ধন আবেদনসমূহ</h3>
+          <input type="text" id="bcCustomerSearch" class="search-input" placeholder="Search Application ID / Name...">
+        </div>
+        <div id="bcCustomerAppsList"></div>
+      </div>
     </div></div>
   </section>
 
@@ -392,7 +640,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
     <div class="page-section"><div class="container">
       <div id="adminDeniedBox" class="auth-card" style="display:none;max-width:520px;margin:auto"><h3 style="color:var(--danger)">Access Denied</h3><button type="button" class="btn primary" onclick="openPage('home')">← Home</button></div>
       <div id="adminDashboard" style="display:none">
-        <div class="filter-bar"><div><span class="job-tag" id="adminRoleBadge">ADMIN</span> <span style="font-size:13px;margin-left:8px;color:var(--muted)" id="adminUserEmail"></span></div><div style="display:flex;gap:8px"><button type="button" class="btn outline btn-sm" onclick="loadAdminOrders()">↻ Refresh</button><button type="button" class="btn danger btn-sm" onclick="logoutUser()">Logout</button></div></div>
+        <div class="filter-bar"><div><span class="job-tag" id="adminRoleBadge">ADMIN</span> <span style="font-size:13px;margin-left:8px;color:var(--muted)" id="adminUserEmail"></span></div><div style="display:flex;gap:8px"><button type="button" class="btn outline btn-sm" onclick="loadAdminOrders();bcAdminLoadApps();">↻ Refresh</button><button type="button" class="btn danger btn-sm" onclick="logoutUser()">Logout</button></div></div>
         <div class="admin-stats" id="adminStatsRow">
           <div class="admin-stat"><b id="totalOrders">0</b><small>Total Orders</small></div>
           <div class="admin-stat"><b id="pendingOrders">0</b><small>Active Orders</small></div>
@@ -401,6 +649,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
         </div>
         <div class="tabs" style="margin-bottom:18px" id="adminSectionTabs">
           <button type="button" class="tab-btn active" data-atab="orders" onclick="switchAdminTab('orders',this)">📦 Orders & Delivery</button>
+          <button type="button" class="tab-btn" data-atab="birth" onclick="switchAdminTab('birth',this)">👶 Birth Reg. <span id="bcAdminPendingBadge"></span></button>
           <button type="button" class="tab-btn" data-atab="services" onclick="switchAdminTab('services',this)">⚡ Manage Services</button>
           <button type="button" class="tab-btn" data-atab="chats" onclick="switchAdminTab('chats',this)">💬 Live Chat <span id="adminChatUnreadBadge"></span></button>
           <button type="button" class="tab-btn admin-only-tab" data-atab="staff" onclick="switchAdminTab('staff',this)">💼 Staff Requests <span id="staffPendingBadge"></span></button>
@@ -413,6 +662,38 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
         <div id="adminTab-orders">
           <div class="filter-bar"><div class="tabs" id="adminOrderFilterTabs"><button type="button" class="tab-btn active" data-ostatus="all">All</button><button type="button" class="tab-btn" data-ostatus="Pending">Pending</button><button type="button" class="tab-btn" data-ostatus="In Progress">In Progress</button><button type="button" class="tab-btn" data-ostatus="Completed">Completed</button><button type="button" class="tab-btn admin-only-tab" data-ostatus="pay_pending">💳 Verify Payment</button></div><input type="text" id="adminOrderSearch" class="search-input" placeholder="Search ID, name, TrxID..."></div>
           <div id="adminOrders"></div>
+        </div>
+
+        <!-- ADMIN BIRTH CERTIFICATE MANAGEMENT TAB -->
+        <div id="adminTab-birth" style="display:none">
+          <div class="bc-stats-grid">
+            <div class="bc-stat-card"><b id="bcAdmStatTotal">0</b><small>Total Applications</small></div>
+            <div class="bc-stat-card"><b id="bcAdmStatPending">0</b><small>Pending / Review</small></div>
+            <div class="bc-stat-card"><b id="bcAdmStatApproved">0</b><small>Approved</small></div>
+            <div class="bc-stat-card"><b id="bcAdmStatRejected">0</b><small>Rejected</small></div>
+            <div class="bc-stat-card"><b id="bcAdmStatCustomers">0</b><small>Total Customers</small></div>
+            <div class="bc-stat-card"><b id="bcAdmStatDrafts">0</b><small>Draft Applications</small></div>
+          </div>
+
+          <div class="admin-box" style="margin-top:0">
+            <div class="filter-bar" style="margin-bottom:12px">
+              <div class="tabs" id="bcAdmFilterTabs">
+                <button type="button" class="tab-btn active" data-bcstatus="all" onclick="bcAdminFilterStatus('all',this)">All</button>
+                <button type="button" class="tab-btn" data-bcstatus="Pending" onclick="bcAdminFilterStatus('Pending',this)">Pending</button>
+                <button type="button" class="tab-btn" data-bcstatus="Under Review" onclick="bcAdminFilterStatus('Under Review',this)">Under Review</button>
+                <button type="button" class="tab-btn" data-bcstatus="Approved" onclick="bcAdminFilterStatus('Approved',this)">Approved</button>
+                <button type="button" class="tab-btn" data-bcstatus="Rejected" onclick="bcAdminFilterStatus('Rejected',this)">Rejected</button>
+                <button type="button" class="tab-btn" data-bcstatus="Draft" onclick="bcAdminFilterStatus('Draft',this)">Drafts</button>
+                <button type="button" class="tab-btn admin-only-tab" data-bcstatus="customers" onclick="bcAdminFilterStatus('customers',this)">👥 Manage Customers</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <input type="text" id="bcAdminSearch" class="search-input" placeholder="Search App ID, Name, Phone..." style="min-width:190px">
+                <button type="button" class="btn success-btn btn-sm admin-only-tab" onclick="bcAdminExportBackup()">💾 Backup JSON</button>
+                <button type="button" class="btn outline btn-sm" onclick="bcAdminLoadApps()">↻ Refresh</button>
+              </div>
+            </div>
+            <div id="bcAdminList"></div>
+          </div>
         </div>
 
         <div id="adminTab-services" style="display:none">
@@ -498,13 +779,26 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
 
 <footer><div class="container"><div class="footer-grid">
   <div><button type="button" class="brand" style="color:white" onclick="openPage('home')"><span class="brandmark" id="footerBrandMark">D</span><span><span id="footerBrandName">DREAM IT</span><small id="footerBrandSub" style="color:#9fb3d5">DIGITAL SERVICE CENTER</small></span></button><p id="footerDescText"></p></div>
-  <div><h4>Pages</h4><button type="button" class="footer-link-btn" onclick="openPage('home')">Home</button><button type="button" class="footer-link-btn" onclick="openPage('services')">Services</button><button type="button" class="footer-link-btn" onclick="openPage('jobs')">Job Circular</button><button type="button" class="footer-link-btn" onclick="openPage('pricing')">Pricing</button></div>
+  <div><h4>Pages</h4><button type="button" class="footer-link-btn" onclick="openPage('home')">Home</button><button type="button" class="footer-link-btn" onclick="openPage('services')">Services</button><button type="button" class="footer-link-btn" onclick="openPage('birth')">Birth Reg. Portal</button><button type="button" class="footer-link-btn" onclick="openPage('jobs')">Job Circular</button><button type="button" class="footer-link-btn" onclick="openPage('pricing')">Pricing</button></div>
   <div><h4>Utilities</h4><button type="button" class="footer-link-btn" onclick="openPage('tools')">CV Maker</button><button type="button" class="footer-link-btn" onclick="openPage('order')">Order Form</button><button type="button" class="footer-link-btn" onclick="openPage('track')">Profile & Orders</button></div>
   <div><h4>Support</h4><button type="button" class="footer-link-btn" onclick="openPage('contact')">Contact</button><a id="footerWaLink" href="https://wa.me/8801954315686" target="_blank">WhatsApp</a><button type="button" class="footer-link-btn" onclick="logoutUser()">Sign Out</button></div>
 </div><div class="footer-bottom"><span>© <span id="year"></span> <span id="footerBrandCopy">DREAM IT</span>. All rights reserved.</span><span>Protected Firebase & Cloudinary Edition</span></div></div></footer>
 </div>
 
+<!-- IDLE LOGOUT MODAL -->
 <div class="modal-backdrop" id="idleWarningModal"><div class="modal-box"><div style="font-size:38px;margin-bottom:8px">🔒</div><h3 style="margin:0 0 8px" data-i18n="idle_t">Security Auto-Logout Warning</h3><p style="font-size:13px;color:var(--muted)" data-i18n="idle_p">You will be logged out due to inactivity in:</p><div style="font-size:32px;font-weight:900;color:var(--danger);margin:10px 0"><span id="idleCountdownSec">60</span>s</div><div style="display:flex;gap:10px;justify-content:center"><button type="button" class="btn primary" onclick="stayLoggedIn()" data-i18n="idle_stay">Stay Logged In</button><button type="button" class="btn danger" onclick="logoutUser()" data-i18n="idle_logout">Logout Now</button></div></div></div>
+
+<!-- READ-ONLY VIEW / ADMIN EDIT / HISTORY MODAL FOR BIRTH CERTIFICATE -->
+<div class="modal-backdrop" id="bcDetailModal">
+  <div class="modal-box modal-lg">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px">
+      <h3 style="margin:0" id="bcModalTitle">Application Details</h3>
+      <button type="button" class="btn outline btn-sm" onclick="closeBcModal()">✕ Close</button>
+    </div>
+    <div id="bcModalBody"></div>
+  </div>
+</div>
+
 <div class="toast-container" id="toastContainer"></div>
 
 <script type="module">
@@ -541,9 +835,9 @@ const I18N = {
     btn_create_acc:'Create Account →', reset_desc:'Enter your registered email to receive a reset link/code.', btn_send_reset:'Send Reset Link to Email →',
     tab_login:'Login', tab_signup:'Create Account', tab_reset:'Forgot Password', notif_title:'🔔 Notifications', notif_mark_all:'Mark all read',
     idle_t:'Security Auto-Logout Warning', idle_p:'You will be logged out due to inactivity in:', idle_stay:'Stay Logged In', idle_logout:'Logout Now',
-    nav_order_now:'📝 Order Now', page_home:'🏠 Home', page_services:'⚡ Services', page_jobs:'📢 Job Circular', page_tools:'🛠️ CV & Tools',
+    nav_order_now:'📝 Order Now', page_home:'🏠 Home', page_services:'⚡ Services', page_birth:'👶 Birth Reg.', page_jobs:'📢 Job Circular', page_tools:'🛠️ CV & Tools',
     page_pricing:'💎 Pricing', page_order:'📝 Order Form', page_track:'👤 Profile & Orders', page_contact:'📞 Contact', page_admin:'⚙️ Admin / Staff',
-    back_home:'← Home', hero_btn_order:'Place an Order →', hero_btn_services:'Explore Services', hero_btn_tools:'Free Tools', hero_card_title:'Jump To Any Page',
+    back_home:'← Home', hero_btn_order:'Place an Order →', hero_btn_birth:'👶 Birth Certificate Portal', hero_btn_services:'Explore Services', hero_btn_tools:'Free Tools', hero_card_title:'Jump To Any Page',
     dir_kicker:'ALL PAGES', dir_title:'Select a Feature Page', srv_banner_t:'Our Digital Services', srv_banner_p:'Filter by category and click any card to order.',
     srv_tab_all:'All', srv_tab_comp:'Computer', srv_tab_des:'Design', srv_tab_onl:'Online', job_banner_t:'Job Circulars', job_banner_p:'Live recruitment notices & support.',
     tool_banner_t:'CV & Document Studio', tool_banner_p:'Create, preview and print/save PDFs in your browser.', prc_banner_t:'Pricing & Packages',
@@ -551,7 +845,12 @@ const I18N = {
     lbl_address:'Address', lbl_pass:'Password *', lbl_srv_cat:'Service *', lbl_srv_det:'Details *', lbl_del_date:'Delivery Date', lbl_ref_files:'Reference Files',
     ord_pay_chk:'💳 Submit advance payment now', ord_confirm_chk:'I confirm the info is correct.', ord_submit_btn:'Submit Live Order →',
     trk_banner_t:'Profile, Orders & Payment', trk_card_t:'Track & Pay by Order ID', trk_check_btn:'Check', my_ord_hist:'My Order History',
-    adm_banner_t:'Admin & Management Staff Panel', chat_intro:'Start a live chat with our staff team:', chat_start_btn:'Start Live Chat →', flt_wa:'WhatsApp', flt_chat:'Live Chat'
+    adm_banner_t:'Admin & Management Staff Panel', chat_intro:'Start a live chat with our staff team:', chat_start_btn:'Start Live Chat →', flt_wa:'WhatsApp', flt_chat:'Live Chat',
+    bc_breadcrumb:'Birth Registration Online Application Portal',
+    bc_banner_t:'Birth Certificate Online Application Portal',
+    bc_banner_p:'Fill out the step-by-step form, save drafts anytime, submit for review, track status, and download official A4 PDF.',
+    bc_st_all:'Total Apps', bc_st_draft:'Drafts', bc_st_sub:'Submitted', bc_st_rev:'Under Review', bc_st_app:'Approved', bc_st_rej:'Rejected',
+    bc_tab_new:'➕ New Application', bc_tab_my:'📋 My Applications', bc_tab_draft:'📝 Drafts', bc_tab_sub:'⏳ Submitted', bc_tab_app:'✅ Approved', bc_tab_rej:'❌ Rejected'
   },
   bn: {
     gate_checking:'নিরাপদ সেশন যাচাই হচ্ছে...', gate_wait:'আপনার অ্যাকাউন্ট যাচাই করা হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন।',
@@ -563,9 +862,9 @@ const I18N = {
     btn_create_acc:'নতুন অ্যাকাউন্ট তৈরি করুন →', reset_desc:'আপনার ইমেইল লিখুন। পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হবে।', btn_send_reset:'ইমেইলে রিসেট লিংক পাঠান →',
     tab_login:'লগইন', tab_signup:'নতুন অ্যাকাউন্ট', tab_reset:'পাসওয়ার্ড ভুলে গেছেন', notif_title:'🔔 নোটিফিকেশন', notif_mark_all:'সব পঠিত করুন',
     idle_t:'সিকিউরিটি অটো-লগআউট সতর্কতা', idle_p:'নিষ্ক্রিয় থাকায় স্বয়ংক্রিয়ভাবে লগআউট হবে:', idle_stay:'লগইন থাকুন', idle_logout:'লগআউট',
-    nav_order_now:'📝 অর্ডার করুন', page_home:'🏠 হোম', page_services:'⚡ সার্ভিসসমূহ', page_jobs:'📢 চাকরির বিজ্ঞপ্তি', page_tools:'🛠️ সিভি ও টুলস',
+    nav_order_now:'📝 অর্ডার করুন', page_home:'🏠 হোম', page_services:'⚡ সার্ভিসসমূহ', page_birth:'👶 জন্ম নিবন্ধন', page_jobs:'📢 চাকরির বিজ্ঞপ্তি', page_tools:'🛠️ সিভি ও টুলস',
     page_pricing:'💎 মূল্য তালিকা', page_order:'📝 অর্ডার ফর্ম', page_track:'👤 প্রোফাইল ও অর্ডার', page_contact:'📞 যোগাযোগ', page_admin:'⚙️ অ্যাডমিন / স্টাফ',
-    back_home:'← হোম', hero_btn_order:'অর্ডার করুন →', hero_btn_services:'সার্ভিস দেখুন', hero_btn_tools:'ফ্রি টুলস', hero_card_title:'যেকোনো পেজে যান',
+    back_home:'← হোম', hero_btn_order:'অর্ডার করুন →', hero_btn_birth:'👶 জন্ম নিবন্ধন পোর্টাল', hero_btn_services:'সার্ভিস দেখুন', hero_btn_tools:'ফ্রি টুলস', hero_card_title:'যেকোনো পেজে যান',
     dir_kicker:'সকল পেজ', dir_title:'ফিচার পেজ বেছে নিন', srv_banner_t:'আমাদের ডিজিটাল সার্ভিসসমূহ', srv_banner_p:'ক্যাটাগরি বাছাই করে অর্ডার করুন।',
     srv_tab_all:'সব', srv_tab_comp:'কম্পিউটার', srv_tab_des:'ডিজাইন', srv_tab_onl:'অনলাইন', job_banner_t:'চাকরির বিজ্ঞপ্তি', job_banner_p:'নিয়োগ বিজ্ঞপ্তি ও আবেদন সহায়তা।',
     tool_banner_t:'সিভি ও ডকুমেন্ট স্টুডিও', tool_banner_p:'ব্রাউজারেই তৈরি ও পিডিএফ প্রিন্ট করুন।', prc_banner_t:'মূল্য তালিকা ও প্যাকেজ',
@@ -573,7 +872,12 @@ const I18N = {
     lbl_address:'ঠিকানা', lbl_pass:'পাসওয়ার্ড *', lbl_srv_cat:'সার্ভিস *', lbl_srv_det:'বিবরণ *', lbl_del_date:'ডেলিভারির তারিখ', lbl_ref_files:'রেফারেন্স ফাইল',
     ord_pay_chk:'💳 এখনই অগ্রিম পেমেন্ট জমা দিতে চাই', ord_confirm_chk:'আমি নিশ্চিত করছি সকল তথ্য সঠিক।', ord_submit_btn:'অর্ডার জমা দিন →',
     trk_banner_t:'প্রোফাইল, অর্ডার ও পেমেন্ট', trk_card_t:'অর্ডার আইডি দিয়ে ট্র্যাক ও পেমেন্ট', trk_check_btn:'যাচাই', my_ord_hist:'আমার অর্ডারের তালিকা',
-    adm_banner_t:'অ্যাডমিন ও ম্যানেজমেন্ট স্টাফ প্যানেল', chat_intro:'আমাদের স্টাফ টিমের সাথে কথা বলুন:', chat_start_btn:'চ্যাট শুরু করুন →', flt_wa:'হোয়াটসঅ্যাপ', flt_chat:'লাইভ চ্যাট'
+    adm_banner_t:'অ্যাডমিন ও ম্যানেজমেন্ট স্টাফ প্যানেল', chat_intro:'আমাদের স্টাফ টিমের সাথে কথা বলুন:', chat_start_btn:'চ্যাট শুরু করুন →', flt_wa:'হোয়াটসঅ্যাপ', flt_chat:'লাইভ চ্যাট',
+    bc_breadcrumb:'জন্ম নিবন্ধন অনলাইন আবেদন পোর্টাল',
+    bc_banner_t:'জন্ম নিবন্ধন অনলাইন আবেদন পোর্টাল | Birth Certificate Portal',
+    bc_banner_p:'ধাপে ধাপে আবেদন ফর্ম পূরণ করুন, Draft হিসেবে সংরক্ষণ করুন, Final Submit করে আবেদন ট্র্যাক করুন এবং A4 PDF ডাউনলোড করুন।',
+    bc_st_all:'মোট আবেদন', bc_st_draft:'খসড়া (Draft)', bc_st_sub:'দাখিলকৃত', bc_st_rev:'যাচাইাধীন', bc_st_app:'অনুমোদিত', bc_st_rej:'বাতিল',
+    bc_tab_new:'➕ নতুন আবেদন', bc_tab_my:'📋 আমার আবেদন', bc_tab_draft:'📝 খসড়া (Draft)', bc_tab_sub:'⏳ দাখিলকৃত', bc_tab_app:'✅ অনুমোদিত', bc_tab_rej:'❌ বাতিল'
   }
 };
 
@@ -702,7 +1006,11 @@ async function loadSiteSettings() {
   } catch {}
 }
 
-function statusBadge(s) { const l=(s||'Pending').toLowerCase(); const c=l==='in progress'?'badge-progress':l==='completed'?'badge-completed':l==='cancelled'?'badge-cancelled':'badge-pending'; return `<span class="badge ${c}">${escapeHtml(s||'Pending')}</span>`; }
+function statusBadge(s) {
+  const l=(s||'Pending').toLowerCase();
+  const c=(l==='in progress'||l==='under review')?'badge-progress':(l==='completed'||l==='approved')?'badge-completed':(l==='cancelled'||l==='rejected')?'badge-cancelled':l==='draft'?'badge-draft':'badge-pending';
+  return `<span class="badge ${c}">${escapeHtml(s||'Pending')}</span>`;
+}
 function paymentBadge(s) { const l=(s||'Unpaid').toLowerCase(); const c=(l.includes('paid')||l.includes('verified'))?'badge-completed':l.includes('reject')?'badge-cancelled':l==='unpaid'?'badge-progress':'badge-pending'; return `<span class="badge ${c}">💳 ${escapeHtml(s||'Unpaid')}</span>`; }
 function generateOrderId() { const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return `DI-${Date.now().toString().slice(-5)}${c[Math.floor(Math.random()*c.length)]}${c[Math.floor(Math.random()*c.length)]}`; }
 async function uploadToCloudinary(file) {
@@ -722,11 +1030,82 @@ function showToast(title, body) {
   $('#toastContainer').appendChild(el); setTimeout(()=>el.remove(), 4800);
 }
 
-/* ==================== AUTH GATE ==================== */
+/* ==================== AUTH GATE (FRIENDLY ERRORS LIKE STANDARD WEBSITES) ==================== */
 let gateSignupRole='customer', currentUserRole='customer', currentCustomerProfile={};
 function showGateLoginBox() { $('#gateLoadingCard').style.display='none'; $('#gateStaffStatusCard').style.display='none'; $('#gateAuthBox').style.display='grid'; }
 setTimeout(()=>{ if ($('#gateLoadingCard').style.display!=='none') $('#forceOpenGateBtn').style.display='inline-flex'; }, 2000);
 setTimeout(()=>{ if ($('#gateLoadingCard').style.display!=='none' && !auth.currentUser) showGateLoginBox(); }, 4000);
+
+function toggleGatePass(inputId, btn) {
+  const inp = $('#' + inputId); if (!inp) return;
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.textContent = show ? '🙈' : '👁️';
+}
+
+function getFriendlyAuthError(err, mode='login') {
+  const code = (err?.code || '').toLowerCase();
+  const bn = currentLang === 'bn';
+  let msg = '';
+  let showActions = false;
+
+  if (code === 'auth/invalid-credential' || code === 'auth/invalid-login-credentials') {
+    msg = bn
+      ? '❌ আপনার ইমেইল অথবা পাসওয়ার্ড ভুল হয়েছে, অথবা এই ইমেইলে কোনো অ্যাকাউন্ট খোলা নেই। অনুগ্রহ করে সঠিক তথ্য দিন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।'
+      : '❌ Incorrect email or password, or no account exists with this email. Please check your details or create a new account.';
+    showActions = mode === 'login';
+  } else if (code === 'auth/user-not-found') {
+    msg = bn
+      ? '❌ এই ইমেইল দিয়ে কোনো অ্যাকাউন্ট খুঁজে পাওয়া যায়নি। অনুগ্রহ করে প্রথমে নতুন অ্যাকাউন্ট তৈরি করুন।'
+      : '❌ No account found with this email address. Please create a new account first.';
+    showActions = mode === 'login';
+  } else if (code === 'auth/wrong-password') {
+    msg = bn
+      ? '❌ আপনার পাসওয়ার্ডটি সঠিক নয়! অনুগ্রহ করে সঠিক পাসওয়ার্ড দিন অথবা পাসওয়ার্ড রিসেট করুন।'
+      : '❌ Incorrect password! Please try again or reset your password.';
+    showActions = mode === 'login';
+  } else if (code === 'auth/invalid-email') {
+    msg = bn
+      ? '⚠️ অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা লিখুন (যেমন: name@gmail.com)।'
+      : '⚠️ Please enter a valid email address (e.g., name@gmail.com).';
+  } else if (code === 'auth/email-already-in-use') {
+    msg = bn
+      ? '⚠️ এই ইমেইল দিয়ে আগেই একটি অ্যাকাউন্ট তৈরি করা আছে। অনুগ্রহ করে লগইন করুন।'
+      : '⚠️ An account with this email already exists. Please sign in instead.';
+  } else if (code === 'auth/weak-password') {
+    msg = bn
+      ? '⚠️ পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।'
+      : '⚠️ Password must be at least 6 characters long.';
+  } else if (code === 'auth/too-many-requests') {
+    msg = bn
+      ? '⏳ অতিরিক্ত ভুল চেষ্টার কারণে সাময়িকভাবে লগইন বন্ধ আছে। কিছুক্ষণ পর চেষ্টা করুন অথবা পাসওয়ার্ড রিসেট করুন।'
+      : '⏳ Too many failed attempts. Please wait a few minutes or reset your password.';
+    showActions = mode === 'login';
+  } else if (code === 'auth/user-disabled') {
+    msg = bn
+      ? '🚫 আপনার অ্যাকাউন্টটি সাময়িকভাবে বন্ধ করা হয়েছে। সাপোর্টে যোগাযোগ করুন।'
+      : '🚫 This account has been disabled. Please contact support.';
+  } else if (code === 'auth/network-request-failed') {
+    msg = bn
+      ? '🌐 ইন্টারনেট সংযোগে সমস্যা হচ্ছে! নেটওয়ার্ক চেক করে আবার চেষ্টা করুন।'
+      : '🌐 Network connection error! Please check your internet and try again.';
+  } else {
+    msg = bn
+      ? '❌ লগইন বা রেজিস্ট্রেশন সম্পন্ন করা যায়নি। অনুগ্রহ করে তথ্য যাচাই করে আবার চেষ্টা করুন।'
+      : '❌ Unable to complete request. Please check your details and try again.';
+  }
+
+  let html = `<div>${escapeHtml(msg)}</div>`;
+  if (showActions) {
+    html += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button type="button" class="btn outline btn-sm" onclick="switchGateMode('signup')">${bn?'➕ নতুন অ্যাকাউন্ট তৈরি করুন':'➕ Create New Account'}</button>
+      <button type="button" class="btn outline btn-sm" onclick="switchGateMode('reset')">${bn?'🔑 পাসওয়ার্ড ভুলে গেছেন?':'🔑 Forgot Password?'}</button>
+    </div>`;
+  } else if (code === 'auth/email-already-in-use') {
+    html += `<div style="margin-top:8px"><button type="button" class="btn outline btn-sm" onclick="switchGateMode('login')">${bn?'🔐 লগইন পেজে যান':'🔐 Go to Login'}</button></div>`;
+  }
+  return html;
+}
 
 function switchGateMode(m) {
   $('#gTabLogin').classList.toggle('active',m==='login'); $('#gTabSignup').classList.toggle('active',m==='signup'); $('#gTabReset').classList.toggle('active',m==='reset');
@@ -748,7 +1127,10 @@ $('#gateLoginForm').addEventListener('submit', async e => {
     if (rm) localStorage.setItem('dreamit_remember_email', em); else localStorage.removeItem('dreamit_remember_email');
     await setPersistence(auth, rm ? browserLocalPersistence : browserSessionPersistence);
     await signInWithEmailAndPassword(auth, em, pw); $('#gLoginPass').value='';
-  } catch (err) { $('#gateErrorMsg').style.display='block'; $('#gateErrorMsg').textContent=err.message; }
+  } catch (err) {
+    $('#gateErrorMsg').style.display='block';
+    $('#gateErrorMsg').innerHTML=getFriendlyAuthError(err, 'login');
+  }
   finally { btn.disabled=false; }
 });
 
@@ -768,7 +1150,10 @@ $('#gateSignupForm').addEventListener('submit', async e => {
     }
     await setDoc(doc(db,'users',cred.user.uid), uDoc);
     e.currentTarget.reset(); setSignupRole('customer');
-  } catch (err) { $('#gateErrorMsg').style.display='block'; $('#gateErrorMsg').textContent=err.message; }
+  } catch (err) {
+    $('#gateErrorMsg').style.display='block';
+    $('#gateErrorMsg').innerHTML=getFriendlyAuthError(err, 'signup');
+  }
   finally { btn.disabled=false; btn.textContent=t('btn_create_acc'); }
 });
 
@@ -779,7 +1164,10 @@ $('#gateResetForm').addEventListener('submit', async e => {
     const email=$('#gResetEmail').value.trim(); await sendPasswordResetEmail(auth, email);
     $('#gateSuccessMsg').style.display='block';
     $('#gateSuccessMsg').textContent=currentLang==='bn'?`পাসওয়ার্ড রিসেট লিংক ${email} ঠিকানায় পাঠানো হয়েছে! Inbox/Spam চেক করুন।`:`Reset link sent to ${email}! Check Inbox/Spam to set a new password.`;
-  } catch (err) { $('#gateErrorMsg').style.display='block'; $('#gateErrorMsg').textContent=err.message; }
+  } catch (err) {
+    $('#gateErrorMsg').style.display='block';
+    $('#gateErrorMsg').innerHTML=getFriendlyAuthError(err, 'reset');
+  }
   finally { btn.disabled=false; }
 });
 
@@ -841,15 +1229,15 @@ function resetIdleTimer() {
 function stayLoggedIn() { clearInterval(countdownTimerId); $('#idleWarningModal').classList.remove('open'); resetIdleTimer(); }
 ['click','mousemove','keydown','scroll','touchstart'].forEach(ev=>window.addEventListener(ev, resetIdleTimer, {passive:true}));
 function clearSensitiveDOM() {
-  adminOrdersCache=[]; adminVisitorsCache=[]; allNotificationsCache=[];
-  ['#adminOrders','#customerOrdersList','#adminVisitorsList','#adminCustomersList','#adminChatMessages','#liveChatMessages','#trackResult'].forEach(s=>{if($(s))$(s).innerHTML='';});
-  $('#liveChatPopup').classList.remove('open'); $('#notifDropdown').classList.remove('open'); $('#idleWarningModal').classList.remove('open');
+  adminOrdersCache=[]; adminVisitorsCache=[]; allNotificationsCache=[]; bcCustomerAppsCache=[]; bcAdminAppsCache=[];
+  ['#adminOrders','#customerOrdersList','#adminVisitorsList','#adminCustomersList','#adminChatMessages','#liveChatMessages','#trackResult','#bcCustomerAppsList','#bcAdminList'].forEach(s=>{if($(s))$(s).innerHTML='';});
+  $('#liveChatPopup').classList.remove('open'); $('#notifDropdown').classList.remove('open'); $('#idleWarningModal').classList.remove('open'); $('#bcDetailModal').classList.remove('open');
   clearTimeout(idleTimerId); clearInterval(countdownTimerId);
 }
 async function logoutUser() { clearSensitiveDOM(); await signOut(auth); }
 
 /* ==================== ROUTER & VISITORS ==================== */
-const PAGES=[{id:'home',key:'page_home'},{id:'services',key:'page_services'},{id:'jobs',key:'page_jobs'},{id:'tools',key:'page_tools'},{id:'pricing',key:'page_pricing'},{id:'order',key:'page_order'},{id:'track',key:'page_track'},{id:'contact',key:'page_contact'},{id:'admin',key:'page_admin'}];
+const PAGES=[{id:'home',key:'page_home'},{id:'services',key:'page_services'},{id:'birth',key:'page_birth'},{id:'jobs',key:'page_jobs'},{id:'tools',key:'page_tools'},{id:'pricing',key:'page_pricing'},{id:'order',key:'page_order'},{id:'track',key:'page_track'},{id:'contact',key:'page_contact'},{id:'admin',key:'page_admin'}];
 const getCurrentActivePage = () => { const el=$('.page-view.active'); return el?el.id.replace('page-',''):'home'; };
 function updatePagePager(id) {
   const vis=PAGES.filter(p=>p.id!=='admin'||currentUserRole!=='customer'), idx=vis.findIndex(p=>p.id===id); if(idx<0)return;
@@ -862,7 +1250,7 @@ function openPage(id, scroll=true) {
   $$('.page-view').forEach(p=>p.classList.remove('active')); const tg=$('#page-'+id); if(tg)tg.classList.add('active');
   $$('#pageBar .page-btn').forEach(b=>b.classList.toggle('active', b.dataset.page===id));
   updatePagePager(id);
-  if(id==='jobs')loadPublicJobs(); if(id==='services')loadPublicServices();
+  if(id==='jobs')loadPublicJobs(); if(id==='services')loadPublicServices(); if(id==='birth')bcLoadCustomerApps();
   trackVisitorPage(id);
   try{history.replaceState(null,'','#'+id);}catch{} if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -923,6 +1311,773 @@ function renderJobsGrid(){
 }
 $$('#jobTabs .tab-btn').forEach(b=>b.addEventListener('click',()=>{$$('#jobTabs .tab-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeJobCat=b.dataset.jfilter;renderJobsGrid();}));
 $('#jobSearch').addEventListener('input', renderJobsGrid);
+
+/* ==================== BIRTH CERTIFICATE PORTAL SYSTEM ==================== */
+const BD_DISTRICTS = {
+  'ঢাকা (Dhaka)': ['ঢাকা (Dhaka)','গাজীপুর (Gazipur)','নারায়ণগঞ্জ (Narayanganj)','টাঙ্গাইল (Tangail)','নরসিংদী (Narsingdi)','মুন্সিগঞ্জ (Munshiganj)','মানিকগঞ্জ (Manikganj)','ফরিদপুর (Faridpur)','গোপালগঞ্জ (Gopalganj)','মাদারীপুর (Madaripur)','শরীয়তপুর (Shariatpur)','রাজবাড়ী (Rajbari)','কিশোরগঞ্জ (Kishoreganj)'],
+  'চট্টগ্রাম (Chattogram)': ['চট্টগ্রাম (Chattogram)','কক্সবাজার (Coxs Bazar)','কুমিল্লা (Cumilla)','ব্রাহ্মণবাড়িয়া (Brahmanbaria)','চাঁদপুর (Chandpur)','লক্ষ্মীপুর (Lakshmipur)','নোয়াখালী (Noakhali)','ফেনী (Feni)','খাগড়াছড়ি (Khagrachhari)','রাঙ্গামাটি (Rangamati)','বান্দরবান (Bandarban)'],
+  'রাজশাহী (Rajshahi)': ['রাজশাহী (Rajshahi)','বগুড়া (Bogura)','পাবনা (Pabna)','সিরাজগঞ্জ (Sirajganj)','নাটোর (Natore)','নওগাঁ (Naogaon)','চাঁপাইনবাবগঞ্জ (Chapainawabganj)','জয়পুরহাট (Joypurhat)'],
+  'খুলনা (Khulna)': ['খুলনা (Khulna)','যশোর (Jashore)','সাতক্ষীরা (Satkhira)','বাগেরহাট (Bagerhat)','ঝিনাইদহ (Jhenaidah)','মাগুরা (Magura)','নড়াইল (Narail)','কুষ্টিয়া (Kushtia)','চুয়াডাঙ্গা (Chuadanga)','মেহেরপুর (Meherpur)'],
+  'বরিশাল (Barishal)': ['বরিশাল (Barishal)','ভোলা (Bhola)','পটুয়াখালী (Patuakhali)','পিরোজপুর (Pirojpur)','ঝালকাঠি (Jhalokati)','বরগুনা (Barguna)'],
+  'সিলেট (Sylhet)': ['সিলেট (Sylhet)','মৌলভীবাজার (Moulvibazar)','হবিগঞ্জ (Habiganj)','সুনামগঞ্জ (Sunamganj)'],
+  'রংপুর (Rangpur)': ['রংপুর (Rangpur)','দিনাজপুর (Dinajpur)','গাইবান্ধা (Gaibandha)','কুড়িগ্রাম (Kurigram)','লালমনিরহাট (Lalmonirhat)','নীলফামারী (Nilphamari)','পঞ্চগড় (Panchagarh)','ঠাকুরগাঁও (Thakurgaon)'],
+  'ময়মনসিংহ (Mymensingh)': ['ময়মনসিংহ (Mymensingh)','জামালপুর (Jamalpur)','নেত্রকোণা (Netrokona)','শেরপুর (Sherpur)']
+};
+
+const BC_FIELDS = [
+  'nameBn','nameEn','childOrder','gender','dob','mobile','email',
+  'division','district','upazila','unionPourashava','wardNo','postOfficeBn','postOfficeEn','villageBn','villageEn','holdingBn','holdingEn',
+  'fatherNameBn','fatherNameEn','fatherBrn','fatherDob','fatherNid','fatherNationality',
+  'motherNameBn','motherNameEn','motherBrn','motherDob','motherNid','motherNationality',
+  'contactMobile','contactEmail','otherInfo'
+];
+
+let bcCurrentStep = 1;
+let bcCustomerAppsCache = [];
+let bcActiveTab = 'form';
+let bcEditingUploadedDocs = [];
+let bcEditingPhotoUrl = '';
+
+function bcPopulateDistricts(divisionVal, selectedDistrict='') {
+  const sel = $('#bc_district'); if (!sel) return;
+  const dists = BD_DISTRICTS[divisionVal] || [];
+  sel.innerHTML = dists.length
+    ? `<option value="">জেলা নির্বাচন করুন</option>` + dists.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('')
+    : `<option value="">প্রথমে বিভাগ নির্বাচন করুন</option>`;
+  if (selectedDistrict) sel.value = selectedDistrict;
+}
+$('#bc_division')?.addEventListener('change', e => bcPopulateDistricts(e.target.value));
+$('#bc_mobile')?.addEventListener('input', e => { if (!$('#bc_contactMobile').value) $('#bc_contactMobile').value = e.target.value; });
+$('#bc_email')?.addEventListener('input', e => { if (!$('#bc_contactEmail').value) $('#bc_contactEmail').value = e.target.value; });
+
+function bcCollectFormData() {
+  const data = {};
+  BC_FIELDS.forEach(f => { data[f] = ($('#bc_' + f)?.value || '').trim(); });
+  return data;
+}
+function bcFillFormData(data = {}, docId = '', photoUrl = '', docs = []) {
+  $('#bcCurrentDocId').value = docId || '';
+  bcEditingPhotoUrl = photoUrl || '';
+  bcEditingUploadedDocs = Array.isArray(docs) ? [...docs] : [];
+  bcPopulateDistricts(data.division || '', data.district || '');
+  BC_FIELDS.forEach(f => {
+    const el = $('#bc_' + f);
+    if (el) el.value = data[f] ?? (f.includes('Nationality') ? 'বাংলাদেশী (Bangladeshi)' : '');
+  });
+  $('#bc_photoSavedInfo').innerHTML = bcEditingPhotoUrl ? `✅ সংরক্ষিত ছবি আছে (<a href="${escapeHtml(bcEditingPhotoUrl)}" target="_blank" style="color:var(--accent)">দেখুন</a>)` : '';
+  bcRenderFormDocsList();
+}
+function bcRenderFormDocsList() {
+  const box = $('#bc_uploadedFilesList'); if (!box) return;
+  box.innerHTML = bcEditingUploadedDocs.length
+    ? bcEditingUploadedDocs.map((f, idx) => `<span class="file-chip" style="margin-right:6px;margin-bottom:6px"><a href="${escapeHtml(f.url)}" target="_blank">📎 ${escapeHtml(f.name)}</a> <button type="button" style="background:none;border:0;color:var(--danger);cursor:pointer;font-weight:900" onclick="bcRemoveFormFile(${idx})">✕</button></span>`).join('')
+    : '';
+}
+function bcRemoveFormFile(idx) { bcEditingUploadedDocs.splice(idx, 1); bcRenderFormDocsList(); }
+
+function bcStartFreshForm() {
+  bcFillFormData({}, '', '', []);
+  $('#bcApplicationForm').reset();
+  $('#bc_fatherNationality').value = 'বাংলাদেশী (Bangladeshi)';
+  $('#bc_motherNationality').value = 'বাংলাদেশী (Bangladeshi)';
+  $('#bc_photoFile').value = ''; $('#bc_docFiles').value = '';
+  $('#bcFormModeTag').textContent = 'NEW BIRTH CERTIFICATE APPLICATION';
+  $('#bcFormHeading').textContent = 'জন্ম নিবন্ধন আবেদন ফর্ম (Step-by-Step)';
+  $('#bcResetNewBtn').style.display = 'none';
+  $('#bcFormSuccess').style.display = 'none'; $('#bcFormError').style.display = 'none';
+  bcGoStep(1);
+}
+
+function bcGoStep(step) {
+  bcCurrentStep = step;
+  for (let i = 1; i <= 4; i++) {
+    $('#bcStepPane' + i).classList.toggle('active', i === step);
+    const btn = $(`#bcStepper [data-step="${i}"]`);
+    btn.classList.toggle('active', i === step);
+    btn.classList.toggle('done', i < step);
+  }
+  $('#bcPrevBtn').style.display = step > 1 ? 'inline-flex' : 'none';
+  $('#bcNextBtn').style.display = step < 4 ? 'inline-flex' : 'none';
+  $('#bcFinalSubmitBtn').style.display = step === 4 ? 'inline-flex' : 'none';
+  if (step === 4) bcRenderLiveSummary();
+}
+
+function bcValidateStep(step) {
+  let reqIds = [];
+  if (step === 1) reqIds = ['bc_nameBn','bc_nameEn','bc_childOrder','bc_gender','bc_dob','bc_mobile'];
+  if (step === 2) reqIds = ['bc_division','bc_district','bc_upazila','bc_unionPourashava','bc_wardNo','bc_postOfficeBn','bc_postOfficeEn','bc_villageBn','bc_villageEn'];
+  if (step === 3) reqIds = ['bc_fatherNameBn','bc_fatherNameEn','bc_fatherNationality','bc_motherNameBn','bc_motherNameEn','bc_motherNationality'];
+  if (step === 4) reqIds = ['bc_contactMobile'];
+
+  $$('#bcApplicationForm .bc-field-err').forEach(el => el.classList.remove('bc-field-err'));
+  for (const id of reqIds) {
+    const el = $('#' + id);
+    if (!el || !el.value.trim()) {
+      el?.closest('.field')?.classList.add('bc-field-err');
+      el?.focus();
+      return `ধাপ ${step}-এর আবশ্যক (*) তথ্যগুলো সঠিকভাবে পূরণ করুন।`;
+    }
+  }
+  if (step === 3) {
+    const fb = $('#bc_fatherBrn').value.trim(), mb = $('#bc_motherBrn').value.trim();
+    if (fb && !/^\d{17}$/.test(fb)) { $('#bc_fatherBrn').closest('.field').classList.add('bc-field-err'); return 'পিতার Birth (17) number অবশ্যই ১৭ সংখ্যার হতে হবে।'; }
+    if (mb && !/^\d{17}$/.test(mb)) { $('#bc_motherBrn').closest('.field').classList.add('bc-field-err'); return 'মাতার Birth (17) number অবশ্যই ১৭ সংখ্যার হতে হবে।'; }
+  }
+  return '';
+}
+
+function bcNextStep() {
+  $('#bcFormError').style.display = 'none';
+  const err = bcValidateStep(bcCurrentStep);
+  if (err) { $('#bcFormError').style.display = 'block'; $('#bcFormError').textContent = err; return; }
+  bcGoStep(Math.min(4, bcCurrentStep + 1));
+}
+function bcPrevStep() { $('#bcFormError').style.display = 'none'; bcGoStep(Math.max(1, bcCurrentStep - 1)); }
+
+function bcRenderLiveSummary() {
+  const d = bcCollectFormData();
+  $('#bcLiveReviewBox').innerHTML = `<table class="bc-summary-table">
+    <tr><th>নাম (বাংলা / English)</th><td>${escapeHtml(d.nameBn)} / <b>${escapeHtml(d.nameEn)}</b></td></tr>
+    <tr><th>জন্ম তারিখ ও লিঙ্গ</th><td>${escapeHtml(d.dob)} · ${escapeHtml(d.gender)} · সন্তান: ${escapeHtml(d.childOrder)}</td></tr>
+    <tr><th>ঠিকানা</th><td>বাসা: ${escapeHtml(d.holdingBn||'-')}, গ্রাম: ${escapeHtml(d.villageBn)}, ডাকঘর: ${escapeHtml(d.postOfficeBn)}, ওয়ার্ড: ${escapeHtml(d.wardNo)}, ${escapeHtml(d.unionPourashava)}, ${escapeHtml(d.upazila)}, ${escapeHtml(d.district)}, ${escapeHtml(d.division)}</td></tr>
+    <tr><th>পিতার তথ্য</th><td>${escapeHtml(d.fatherNameBn)} (${escapeHtml(d.fatherNameEn)}) · BRN: ${escapeHtml(d.fatherBrn||'-')} · NID: ${escapeHtml(d.fatherNid||'-')}</td></tr>
+    <tr><th>মাতার তথ্য</th><td>${escapeHtml(d.motherNameBn)} (${escapeHtml(d.motherNameEn)}) · BRN: ${escapeHtml(d.motherBrn||'-')} · NID: ${escapeHtml(d.motherNid||'-')}</td></tr>
+    <tr><th>যোগাযোগ ও ডকুমেন্ট</th><td>☎ ${escapeHtml(d.contactMobile||d.mobile)} · ✉ ${escapeHtml(d.contactEmail||d.email||'-')} · ফাইল: ${bcEditingUploadedDocs.length + ($('#bc_docFiles').files?.length||0)} টি</td></tr>
+  </table>`;
+}
+
+async function bcUploadPendingFiles(btn) {
+  let photoUrl = bcEditingPhotoUrl;
+  const pFile = $('#bc_photoFile').files?.[0];
+  if (pFile) {
+    if (btn) btn.textContent = 'Uploading Photo...';
+    photoUrl = (await uploadToCloudinary(pFile)).url;
+    bcEditingPhotoUrl = photoUrl;
+    $('#bc_photoFile').value = '';
+  }
+  const dFiles = [...($('#bc_docFiles').files || [])];
+  for (let i = 0; i < dFiles.length; i++) {
+    if (btn) btn.textContent = `Uploading Doc ${i+1}/${dFiles.length}...`;
+    bcEditingUploadedDocs.push(await uploadToCloudinary(dFiles[i]));
+  }
+  if (dFiles.length) { $('#bc_docFiles').value = ''; bcRenderFormDocsList(); }
+  return { photoUrl, documents: [...bcEditingUploadedDocs] };
+}
+
+async function bcSaveDraft(btn) {
+  const u = auth.currentUser; if (!u) return;
+  if (currentCustomerProfile.isBlocked) { alert('Your account is currently restricted. Contact Admin.'); return; }
+  $('#bcFormError').style.display = 'none'; $('#bcFormSuccess').style.display = 'none';
+  const origTxt = btn.textContent; btn.disabled = true; btn.textContent = 'Saving Draft...';
+  try {
+    const formData = bcCollectFormData();
+    if (!formData.nameBn && !formData.nameEn) throw new Error('খসড়া (Draft) সেভ করার জন্য অন্তত বাংলা বা ইংরেজি নাম লিখুন।');
+    const { photoUrl, documents } = await bcUploadPendingFiles(btn);
+    let docId = $('#bcCurrentDocId').value.trim();
+    const isNew = !docId;
+    if (!docId) docId = 'BC-' + Date.now().toString().slice(-6) + Math.random().toString(36).slice(2,5).toUpperCase();
+
+    const existing = bcCustomerAppsCache.find(x => x.docId === docId);
+    if (existing?.isLocked) throw new Error('এই আবেদনটি ইতোমধ্যে Final Submit করা হয়েছে এবং লক রয়েছে।');
+
+    const payload = {
+      docId,
+      applicationId: existing?.applicationId || ('DRAFT-' + docId.slice(-5)),
+      customerUid: u.uid,
+      customerEmail: u.email || '',
+      customerAccountName: currentCustomerProfile.name || u.displayName || '',
+      status: 'Draft',
+      isLocked: false,
+      formData,
+      applicantPhotoUrl: photoUrl,
+      documents,
+      updatedAtMs: Date.now(),
+      updatedAtText: new Date().toLocaleString()
+    };
+    if (isNew) {
+      payload.completedFiles = [];
+      payload.adminNote = '';
+      payload.editHistory = [];
+      payload.createdAtMs = Date.now();
+      payload.createdAtText = new Date().toLocaleString();
+      payload.createdAt = serverTimestamp();
+    }
+    await setDoc(doc(db, 'birthApplications', docId), payload, { merge: true });
+    $('#bcCurrentDocId').value = docId;
+    $('#bcFormModeTag').textContent = 'EDITING DRAFT: ' + payload.applicationId;
+    $('#bcResetNewBtn').style.display = 'inline-flex';
+    $('#bcFormSuccess').style.display = 'block';
+    $('#bcFormSuccess').innerHTML = `✅ <b>Draft সংরক্ষিত হয়েছে!</b> (${escapeHtml(payload.applicationId)}) — পরে যেকোনো সময় Draft থেকে পুনরায় এডিট করে Final Submit করতে পারবেন।`;
+    showToast('💾 Draft Saved', payload.applicationId);
+    await bcLoadCustomerApps();
+  } catch (err) {
+    $('#bcFormError').style.display = 'block'; $('#bcFormError').textContent = err.message;
+  } finally {
+    btn.disabled = false; btn.textContent = origTxt;
+  }
+}
+
+$('#bcApplicationForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const u = auth.currentUser; if (!u) return;
+  if (currentCustomerProfile.isBlocked) { alert('Your account is currently restricted. Contact Admin.'); return; }
+  $('#bcFormError').style.display = 'none'; $('#bcFormSuccess').style.display = 'none';
+
+  for (let s = 1; s <= 4; s++) {
+    const err = bcValidateStep(s);
+    if (err) { bcGoStep(s); $('#bcFormError').style.display = 'block'; $('#bcFormError').textContent = err; return; }
+  }
+  if (!$('#bcConfirmCheck').checked) {
+    $('#bcFormError').style.display = 'block';
+    $('#bcFormError').textContent = 'অনুগ্রহ করে ঘোষণা বক্সে (Checkbox) টিক দিন।';
+    return;
+  }
+  if (!confirm('Final Submit করার পর আপনি আর আবেদনটি পরিবর্তন (Edit) করতে পারবেন না। আপনি কি নিশ্চিত?')) return;
+
+  const btn = $('#bcFinalSubmitBtn'); btn.disabled = true; btn.textContent = 'Submitting...';
+  try {
+    const formData = bcCollectFormData();
+    const { photoUrl, documents } = await bcUploadPendingFiles(btn);
+    let docId = $('#bcCurrentDocId').value.trim();
+    const isNew = !docId;
+    if (!docId) docId = 'BC-' + Date.now().toString().slice(-6) + Math.random().toString(36).slice(2,5).toUpperCase();
+    const existing = bcCustomerAppsCache.find(x => x.docId === docId);
+    if (existing?.isLocked) throw new Error('এই আবেদনটি আগেই Final Submit করা হয়েছে।');
+
+    const appId = 'BDRIS-' + new Date().getFullYear() + '-' + Math.floor(10000 + Math.random() * 89999);
+    const payload = {
+      docId,
+      applicationId: appId,
+      customerUid: u.uid,
+      customerEmail: u.email || '',
+      customerAccountName: currentCustomerProfile.name || u.displayName || '',
+      status: 'Pending',
+      isLocked: true,
+      formData,
+      applicantPhotoUrl: photoUrl,
+      documents,
+      submittedAtMs: Date.now(),
+      submittedAtText: new Date().toLocaleString(),
+      updatedAtMs: Date.now(),
+      updatedAtText: new Date().toLocaleString()
+    };
+    if (isNew) {
+      payload.completedFiles = [];
+      payload.adminNote = '';
+      payload.editHistory = [];
+      payload.createdAtMs = Date.now();
+      payload.createdAtText = new Date().toLocaleString();
+      payload.createdAt = serverTimestamp();
+    }
+    await setDoc(doc(db, 'birthApplications', docId), payload, { merge: true });
+    await createNotification({
+      targetRole: 'admin', targetUid: null, icon: '👶',
+      title: `New Birth Reg. App: ${appId}`,
+      body: `${formData.nameBn} (${formData.nameEn}) submitted birth registration application.`,
+      linkPage: 'admin', linkTab: 'birth', refId: appId
+    });
+
+    bcStartFreshForm();
+    $('#bcFormSuccess').style.display = 'block';
+    $('#bcFormSuccess').innerHTML = `🎉 <b>আবেদন চূড়ান্তভাবে দাখিল (Final Submit) হয়েছে!</b><br>Application ID: <b>${escapeHtml(appId)}</b> · Status: <b>Pending Review</b><br><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn primary btn-sm" onclick="bcPrintApplicationPdf('${escapeHtml(docId)}')">🖨️ Download A4 PDF</button><button type="button" class="btn outline btn-sm" onclick="switchBirthTab('all')">📋 View My Applications</button></div>`;
+    showToast('✅ Application Submitted', appId);
+    await bcLoadCustomerApps();
+  } catch (err) {
+    $('#bcFormError').style.display = 'block'; $('#bcFormError').textContent = err.message;
+  } finally {
+    btn.disabled = false; btn.textContent = '✅ Final Submit & Lock →';
+  }
+});
+
+function switchBirthTab(tab, btnEl=null) {
+  bcActiveTab = tab;
+  $$('#bcCustomerTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.bctab === tab));
+  if (btnEl) btnEl.classList.add('active');
+  const isForm = tab === 'form';
+  $('#bcFormContainer').style.display = isForm ? 'block' : 'none';
+  $('#bcListContainer').style.display = isForm ? 'none' : 'block';
+  if (!isForm) bcRenderCustomerAppsList();
+}
+
+async function bcLoadCustomerApps() {
+  const u = auth.currentUser; if (!u) return;
+  try {
+    const snap = await getDocs(query(collection(db, 'birthApplications'), where('customerUid', '==', u.uid)));
+    bcCustomerAppsCache = snap.docs.map(d => ({ docId: d.id, ...d.data() })).sort((a,b) => (b.updatedAtMs||b.createdAtMs||0) - (a.updatedAtMs||a.createdAtMs||0));
+    $('#bcStatAll').textContent = bcCustomerAppsCache.length;
+    $('#bcStatDraft').textContent = bcCustomerAppsCache.filter(x => x.status === 'Draft').length;
+    $('#bcStatPending').textContent = bcCustomerAppsCache.filter(x => x.status === 'Pending').length;
+    $('#bcStatReview').textContent = bcCustomerAppsCache.filter(x => x.status === 'Under Review').length;
+    $('#bcStatApproved').textContent = bcCustomerAppsCache.filter(x => x.status === 'Approved').length;
+    $('#bcStatRejected').textContent = bcCustomerAppsCache.filter(x => x.status === 'Rejected').length;
+    if (bcActiveTab !== 'form') bcRenderCustomerAppsList();
+  } catch (err) {
+    if ($('#bcCustomerAppsList')) $('#bcCustomerAppsList').innerHTML = `<p style="color:var(--danger);font-size:12.5px">${escapeHtml(err.message)}</p>`;
+  }
+}
+
+$('#bcCustomerSearch')?.addEventListener('input', bcRenderCustomerAppsList);
+
+function bcRenderCustomerAppsList() {
+  const box = $('#bcCustomerAppsList'); if (!box) return;
+  const q = ($('#bcCustomerSearch')?.value || '').toLowerCase();
+  const list = bcCustomerAppsCache.filter(a => {
+    const st = a.status || 'Draft';
+    const tabMatch = bcActiveTab === 'all' ? true
+      : bcActiveTab === 'Submitted' ? (st === 'Pending' || st === 'Under Review')
+      : st === bcActiveTab;
+    const textMatch = ((a.applicationId||'') + ' ' + (a.formData?.nameBn||'') + ' ' + (a.formData?.nameEn||'') + ' ' + (a.formData?.mobile||'')).toLowerCase().includes(q);
+    return tabMatch && textMatch;
+  });
+
+  box.innerHTML = list.length ? list.map(a => {
+    const d = a.formData || {};
+    const locked = !!a.isLocked;
+    return `<div class="order-row">
+      <div class="order-row-top">
+        <span><b>${escapeHtml(a.applicationId || a.docId)}</b> — ${escapeHtml(d.nameBn || 'অসম্পূর্ণ আবেদন')} (${escapeHtml(d.nameEn || '-')})</span>
+        <div style="display:flex;gap:6px;align-items:center">${locked ? '<span class="job-tag">🔒 LOCKED</span>' : ''} ${statusBadge(a.status)}</div>
+      </div>
+      <div style="font-size:12px;color:var(--muted)">জন্ম তারিখ: <b>${escapeHtml(d.dob||'-')}</b> · মোবাইল: <b>${escapeHtml(d.mobile||'-')}</b> · জেলা: <b>${escapeHtml(d.district||'-')}</b></div>
+      ${a.adminNote ? `<div class="order-details-text"><b>Admin Remark:</b> ${escapeHtml(a.adminNote)}</div>` : ''}
+      ${a.completedFiles?.length ? `<div style="margin-top:8px"><b style="font-size:11.5px;color:#065f46">✅ সম্পন্নকৃত সনদ/ডকুমেন্ট ডাউনলোড করুন:</b>${renderFilesChips(a.completedFiles, true)}</div>` : ''}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        ${!locked ? `<button type="button" class="btn primary btn-sm" onclick="bcEditDraft('${escapeHtml(a.docId)}')">✏️ Edit Draft</button>` : ''}
+        <button type="button" class="btn outline btn-sm" onclick="bcViewApplication('${escapeHtml(a.docId)}', false)">👁️ View Details</button>
+        ${locked ? `<button type="button" class="btn success-btn btn-sm" onclick="bcPrintApplicationPdf('${escapeHtml(a.docId)}')">🖨️ Download PDF</button>` : ''}
+        ${!locked ? `<button type="button" class="btn danger btn-sm" onclick="bcDeleteDraft('${escapeHtml(a.docId)}')">Delete Draft</button>` : ''}
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">${a.submittedAtText ? 'Submitted: ' + escapeHtml(a.submittedAtText) : 'Last Saved: ' + escapeHtml(a.updatedAtText || a.createdAtText || '')}</div>
+    </div>`;
+  }).join('') : '<p style="font-size:13px;color:var(--muted)">এই তালিকায় কোনো আবেদন পাওয়া যায়নি।</p>';
+}
+
+function bcEditDraft(docId) {
+  const a = bcCustomerAppsCache.find(x => x.docId === docId); if (!a || a.isLocked) return;
+  bcFillFormData(a.formData || {}, a.docId, a.applicantPhotoUrl || '', a.documents || []);
+  $('#bcFormModeTag').textContent = 'EDITING DRAFT: ' + (a.applicationId || a.docId);
+  $('#bcFormHeading').textContent = 'খসড়া আবেদন এডিট করুন (Edit Draft)';
+  $('#bcResetNewBtn').style.display = 'inline-flex';
+  switchBirthTab('form');
+  bcGoStep(1);
+}
+
+async function bcDeleteDraft(docId) {
+  const a = bcCustomerAppsCache.find(x => x.docId === docId); if (!a || a.isLocked) return;
+  if (!confirm('আপনি কি নিশ্চিতভাবে এই Draft আবেদনটি ডিলিট করতে চান?')) return;
+  await deleteDoc(doc(db, 'birthApplications', docId));
+  if ($('#bcCurrentDocId').value === docId) bcStartFreshForm();
+  await bcLoadCustomerApps();
+}
+
+function bcFindAppById(docId) {
+  return bcAdminAppsCache.find(x => x.docId === docId) || bcCustomerAppsCache.find(x => x.docId === docId);
+}
+
+function bcBuildApplicationSummaryHtml(a) {
+  const d = a.formData || {};
+  return `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+    <div><b>Application ID:</b> ${escapeHtml(a.applicationId || a.docId)}<br><small style="color:var(--muted)">Submitted: ${escapeHtml(a.submittedAtText || 'Draft')}</small></div>
+    <div>${statusBadge(a.status)}</div>
+  </div>
+  ${a.applicantPhotoUrl ? `<div style="margin-bottom:12px"><img src="${escapeHtml(a.applicantPhotoUrl)}" style="width:90px;height:105px;object-fit:cover;border-radius:8px;border:1px solid var(--line)"></div>` : ''}
+  <table class="bc-summary-table">
+    <tr><th>নাম (বাংলা)</th><td>${escapeHtml(d.nameBn)}</td></tr>
+    <tr><th>Name (English)</th><td>${escapeHtml(d.nameEn)}</td></tr>
+    <tr><th>সন্তান ক্রম / লিঙ্গ / জন্ম তারিখ</th><td>${escapeHtml(d.childOrder)} · ${escapeHtml(d.gender)} · ${escapeHtml(d.dob)}</td></tr>
+    <tr><th>মোবাইল / ইমেইল</th><td>${escapeHtml(d.mobile)} / ${escapeHtml(d.email||'-')}</td></tr>
+    <tr><th>বিভাগ / জেলা / উপজেলা</th><td>${escapeHtml(d.division)} · ${escapeHtml(d.district)} · ${escapeHtml(d.upazila)}</td></tr>
+    <tr><th>ইউনিয়ন/পৌরসভা / ওয়ার্ড</th><td>${escapeHtml(d.unionPourashava)} · ওয়ার্ড: ${escapeHtml(d.wardNo)}</td></tr>
+    <tr><th>ডাকঘর (বাংলা / English)</th><td>${escapeHtml(d.postOfficeBn)} / ${escapeHtml(d.postOfficeEn)}</td></tr>
+    <tr><th>গ্রাম (বাংলা / English)</th><td>${escapeHtml(d.villageBn)} / ${escapeHtml(d.villageEn)}</td></tr>
+    <tr><th>বাসা/হোল্ডিং (বাংলা / English)</th><td>${escapeHtml(d.holdingBn||'-')} / ${escapeHtml(d.holdingEn||'-')}</td></tr>
+    <tr><th>পিতার নাম (বাংলা / English)</th><td>${escapeHtml(d.fatherNameBn)} / ${escapeHtml(d.fatherNameEn)}</td></tr>
+    <tr><th>পিতার BRN(17) / DOB / NID / জাতীয়তা</th><td>${escapeHtml(d.fatherBrn||'-')} · ${escapeHtml(d.fatherDob||'-')} · NID: ${escapeHtml(d.fatherNid||'-')} · ${escapeHtml(d.fatherNationality)}</td></tr>
+    <tr><th>মাতার নাম (বাংলা / English)</th><td>${escapeHtml(d.motherNameBn)} / ${escapeHtml(d.motherNameEn)}</td></tr>
+    <tr><th>মাতার BRN(17) / DOB / NID / জাতীয়তা</th><td>${escapeHtml(d.motherBrn||'-')} · ${escapeHtml(d.motherDob||'-')} · NID: ${escapeHtml(d.motherNid||'-')} · ${escapeHtml(d.motherNationality)}</td></tr>
+    <tr><th>যোগাযোগ ও অন্যান্য তথ্য</th><td>${escapeHtml(d.contactMobile)} · ${escapeHtml(d.contactEmail||'-')}<br>${escapeHtml(d.otherInfo||'-')}</td></tr>
+    <tr><th>সংযুক্ত ডকুমেন্ট</th><td>${renderFilesChips(a.documents, false) || 'কোনো ডকুমেন্ট নেই'}</td></tr>
+    ${a.completedFiles?.length ? `<tr><th>সম্পন্নকৃত ফাইল (Admin Uploaded)</th><td>${renderFilesChips(a.completedFiles, true)}</td></tr>` : ''}
+    ${a.adminNote ? `<tr><th>Admin Note</th><td>${escapeHtml(a.adminNote)}</td></tr>` : ''}
+  </table>`;
+}
+
+function bcViewApplication(docId) {
+  const a = bcFindAppById(docId); if (!a) return;
+  $('#bcModalTitle').textContent = `📄 Application: ${a.applicationId || a.docId}`;
+  $('#bcModalBody').innerHTML = bcBuildApplicationSummaryHtml(a) + `<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button type="button" class="btn primary btn-sm" onclick="bcPrintApplicationPdf('${escapeHtml(a.docId)}')">🖨️ Print / Download A4 PDF</button><button type="button" class="btn outline btn-sm" onclick="closeBcModal()">Close</button></div>`;
+  $('#bcDetailModal').classList.add('open');
+}
+function closeBcModal() { $('#bcDetailModal').classList.remove('open'); }
+
+function bcPrintApplicationPdf(docId) {
+  const a = bcFindAppById(docId); if (!a) return;
+  const d = a.formData || {};
+  const s = currentSiteSettings;
+  const w = window.open('', '_blank');
+  if (!w) { alert('PDF দেখতে অনুগ্রহ করে Pop-up allow করুন।'); return; }
+  const logoHtml = s.logoUrl ? `<img src="${escapeHtml(s.logoUrl)}" style="height:54px;object-fit:contain">` : `<div style="width:50px;height:50px;border-radius:10px;background:#047857;color:#fff;display:grid;place-items:center;font-weight:900;font-size:24px">${escapeHtml((s.brandName||'D')[0])}</div>`;
+  const docsList = (a.documents || []).map((f, i) => `${i+1}. ${escapeHtml(f.name)}`).join('<br>') || 'None';
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(a.applicationId || a.docId)} - Birth Application</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 12mm; }
+    body { font-family: 'Hind Siliguri', Arial, sans-serif; color:#111827; font-size:12px; line-height:1.45; margin:0; padding:10px; }
+    .head { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #047857; padding-bottom:10px; margin-bottom:12px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .title-box { text-align:center; background:#ecfdf5; border:1px solid #a7f3d0; padding:8px; border-radius:6px; margin-bottom:12px; }
+    .title-box h2 { margin:0; font-size:16px; color:#065f46; }
+    .meta-bar { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; gap:12px; }
+    .meta-info { flex:1; border:1px solid #cbd5e1; padding:8px 10px; border-radius:6px; background:#f8fafc; }
+    .photo { width:92px; height:108px; border:1px solid #94a3b8; border-radius:6px; object-fit:cover; }
+    h3 { font-size:13px; color:#065f46; margin:10px 0 4px; border-left:4px solid #047857; padding-left:7px; }
+    table { width:100%; border-collapse:collapse; margin-bottom:8px; }
+    th, td { border:1px solid #cbd5e1; padding:5px 8px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; width:26%; font-weight:700; }
+    .status { display:inline-block; padding:2px 8px; border-radius:12px; font-weight:700; border:1px solid #047857; color:#047857; font-size:11px; }
+    .sign-row { display:flex; justify-content:space-between; margin-top:26px; padding-top:10px; font-size:11px; }
+    .no-print { text-align:center; margin-bottom:12px; }
+    @media print { .no-print { display:none; } body { padding:0; } }
+  </style></head><body>
+  <div class="no-print"><button onclick="window.print()" style="padding:8px 18px;background:#047857;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer">🖨️ Print / Save as A4 PDF</button></div>
+  <div class="head">
+    <div class="brand">${logoHtml}<div><b style="font-size:17px">${escapeHtml(s.brandName)}</b><div style="font-size:11px;color:#475569">${escapeHtml(s.brandSubtitle)}</div><div style="font-size:10.5px;color:#64748b">☎ ${escapeHtml(s.phone)} | ✉ ${escapeHtml(s.email)}</div></div></div>
+    <div style="text-align:right"><div style="font-size:11px;color:#64748b">Print Date: ${escapeHtml(new Date().toLocaleDateString())}</div><div class="status">Status: ${escapeHtml(a.status)}</div></div>
+  </div>
+  <div class="title-box"><h2>জন্ম নিবন্ধন অনলাইন আবেদন ফর্ম / Birth Registration Application Copy</h2></div>
+  <div class="meta-bar">
+    <div class="meta-info">
+      <b>Application ID:</b> ${escapeHtml(a.applicationId || a.docId)}<br>
+      <b>Applicant Account:</b> ${escapeHtml(a.customerAccountName || '-')} (${escapeHtml(a.customerEmail || '-')})<br>
+      <b>Submission Date & Time:</b> ${escapeHtml(a.submittedAtText || a.updatedAtText || '-')}
+    </div>
+    ${a.applicantPhotoUrl ? `<img class="photo" src="${escapeHtml(a.applicantPhotoUrl)}">` : ''}
+  </div>
+  <h3>১. নিবন্ধনাধীন ব্যক্তির তথ্য (Applicant's Information)</h3>
+  <table>
+    <tr><th>নাম (বাংলা)</th><td>${escapeHtml(d.nameBn)}</td><th>Name (English)</th><td>${escapeHtml(d.nameEn)}</td></tr>
+    <tr><th>জন্ম তারিখ</th><td>${escapeHtml(d.dob)}</td><th>লিঙ্গ / সন্তান ক্রম</th><td>${escapeHtml(d.gender)} / ${escapeHtml(d.childOrder)}</td></tr>
+    <tr><th>মোবাইল</th><td>${escapeHtml(d.mobile)}</td><th>ইমেইল</th><td>${escapeHtml(d.email||'-')}</td></tr>
+  </table>
+  <h3>২. ঠিকানা (Address Information)</h3>
+  <table>
+    <tr><th>বিভাগ</th><td>${escapeHtml(d.division)}</td><th>জেলা</th><td>${escapeHtml(d.district)}</td></tr>
+    <tr><th>সিটি কর্পোরেশন/উপজেলা</th><td>${escapeHtml(d.upazila)}</td><th>ইউনিয়ন/পৌরসভা/ওয়ার্ড</th><td>${escapeHtml(d.unionPourashava)} (ওয়ার্ড: ${escapeHtml(d.wardNo)})</td></tr>
+    <tr><th>ডাকঘর (বাংলা / English)</th><td>${escapeHtml(d.postOfficeBn)} / ${escapeHtml(d.postOfficeEn)}</td><th>গ্রাম (বাংলা / English)</th><td>${escapeHtml(d.villageBn)} / ${escapeHtml(d.villageEn)}</td></tr>
+    <tr><th>বাসা/হোল্ডিং (বাংলা)</th><td>${escapeHtml(d.holdingBn||'-')}</td><th>House/Holding (English)</th><td>${escapeHtml(d.holdingEn||'-')}</td></tr>
+  </table>
+  <h3>৩. পিতা ও মাতার তথ্য (Parents' Information)</h3>
+  <table>
+    <tr><th>পিতার নাম (বাংলা / Eng)</th><td>${escapeHtml(d.fatherNameBn)} / ${escapeHtml(d.fatherNameEn)}</td><th>পিতার জাতীয়তা</th><td>${escapeHtml(d.fatherNationality)}</td></tr>
+    <tr><th>পিতার Birth (17) No.</th><td>${escapeHtml(d.fatherBrn||'-')}</td><th>পিতার DOB / NID</th><td>${escapeHtml(d.fatherDob||'-')} / ${escapeHtml(d.fatherNid||'-')}</td></tr>
+    <tr><th>মাতার নাম (বাংলা / Eng)</th><td>${escapeHtml(d.motherNameBn)} / ${escapeHtml(d.motherNameEn)}</td><th>মাতার জাতীয়তা</th><td>${escapeHtml(d.motherNationality)}</td></tr>
+    <tr><th>মাতার Birth (17) No.</th><td>${escapeHtml(d.motherBrn||'-')}</td><th>মাতার DOB / NID</th><td>${escapeHtml(d.motherDob||'-')} / ${escapeHtml(d.motherNid||'-')}</td></tr>
+  </table>
+  <h3>৪. যোগাযোগ, অন্যান্য তথ্য ও সংযুক্ত ডকুমেন্ট</h3>
+  <table>
+    <tr><th>যোগাযোগের নম্বর / ইমেইল</th><td>${escapeHtml(d.contactMobile)} / ${escapeHtml(d.contactEmail||'-')}</td></tr>
+    <tr><th>অন্যান্য তথ্য</th><td>${escapeHtml(d.otherInfo||'-')}</td></tr>
+    <tr><th>সংযুক্ত ডকুমেন্টসমূহ</th><td>${docsList}</td></tr>
+    ${a.adminNote ? `<tr><th>Admin Remarks</th><td>${escapeHtml(a.adminNote)}</td></tr>` : ''}
+  </table>
+  <div class="sign-row">
+    <div>আবেদনকারীর স্বাক্ষর ও তারিখ<br><br>______________________</div>
+    <div style="text-align:right">কর্তৃপক্ষ / যাচাইকারীর স্বাক্ষর<br><br>______________________</div>
+  </div>
+  </body></html>`);
+  w.document.close();
+}
+
+/* ==================== ADMIN BIRTH CERTIFICATE MANAGEMENT ==================== */
+let bcAdminAppsCache = [];
+let bcAdminUsersCache = [];
+let bcAdminFilter = 'all';
+
+async function bcAdminLoadApps() {
+  if (!['staff','admin','superadmin'].includes(currentUserRole)) return;
+  try {
+    const snap = await getDocs(collection(db, 'birthApplications'));
+    bcAdminAppsCache = snap.docs.map(d => ({ docId: d.id, ...d.data() })).sort((a,b) => (b.updatedAtMs||b.createdAtMs||0) - (a.updatedAtMs||a.createdAtMs||0));
+    if (['admin','superadmin'].includes(currentUserRole)) {
+      const us = await getDocs(collection(db, 'users'));
+      bcAdminUsersCache = us.docs.map(d => d.data()).sort((a,b) => (b.createdAtMs||0) - (a.createdAtMs||0));
+    }
+    const pendingCnt = bcAdminAppsCache.filter(x => x.status === 'Pending' || x.status === 'Under Review').length;
+    $('#bcAdminPendingBadge').innerHTML = pendingCnt ? `<span class="badge badge-pending" style="margin-left:4px">${pendingCnt}</span>` : '';
+    $('#bcAdmStatTotal').textContent = bcAdminAppsCache.length;
+$('#bcAdmStatPending').textContent = pendingCnt;
+    $('#bcAdmStatApproved').textContent = bcAdminAppsCache.filter(x => x.status === 'Approved').length;
+    $('#bcAdmStatRejected').textContent = bcAdminAppsCache.filter(x => x.status === 'Rejected').length;
+    $('#bcAdmStatCustomers').textContent = bcAdminUsersCache.length || new Set(bcAdminAppsCache.map(x => x.customerUid)).size;
+    $('#bcAdmStatDrafts').textContent = bcAdminAppsCache.filter(x => x.status === 'Draft').length;
+    bcAdminRenderList();
+  } catch (err) {
+    if ($('#bcAdminList')) $('#bcAdminList').innerHTML = `<div class="msg-box msg-error" style="display:block">${escapeHtml(err.message)}</div>`;
+  }
+}
+
+function bcAdminFilterStatus(status, btn) {
+  bcAdminFilter = status;
+  $$('#bcAdmFilterTabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  bcAdminRenderList();
+}
+$('#bcAdminSearch')?.addEventListener('input', bcAdminRenderList);
+
+function bcAdminRenderList() {
+  const box = $('#bcAdminList'); if (!box) return;
+  const q = ($('#bcAdminSearch')?.value || '').toLowerCase();
+  const isAdm = ['admin','superadmin'].includes(currentUserRole);
+
+  if (bcAdminFilter === 'customers') {
+    if (!isAdm) { box.innerHTML = '<p style="color:var(--muted)">Admin access required.</p>'; return; }
+    const users = bcAdminUsersCache.filter(u => ((u.name||'') + ' ' + (u.email||'') + ' ' + (u.phone||'')).toLowerCase().includes(q));
+    box.innerHTML = users.length ? users.map(u => {
+      const appCount = bcAdminAppsCache.filter(a => a.customerUid === u.uid).length;
+      return `<div class="order-row">
+        <div class="order-row-top">
+          <span><b>${escapeHtml(u.name || 'User')}</b> · ${escapeHtml(u.phone || '-')} <span class="job-tag">${escapeHtml(u.accountType || 'customer')}</span> ${u.isBlocked ? '<span class="badge badge-cancelled">BLOCKED</span>' : '<span class="badge badge-completed">ACTIVE</span>'}</span>
+          <small style="color:var(--muted)">Applications: <b>${appCount}</b></small>
+        </div>
+        <div style="font-size:12px;color:var(--muted)">Email: ${escapeHtml(u.email || '-')} · Address: ${escapeHtml(u.address || '-')}</div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <button type="button" class="btn ${u.isBlocked ? 'success-btn' : 'danger'} btn-sm" onclick="bcAdminToggleCustomerLock('${escapeHtml(u.uid)}', ${!u.isBlocked})">${u.isBlocked ? '✓ Unblock Customer' : '🚫 Restrict Customer'}</button>
+        </div>
+      </div>`;
+    }).join('') : '<p style="font-size:13px;color:var(--muted)">No customers found.</p>';
+    return;
+  }
+
+  const list = bcAdminAppsCache.filter(a => {
+    const st = a.status || 'Draft';
+    const stMatch = bcAdminFilter === 'all' ? true : st === bcAdminFilter;
+    const txMatch = ((a.applicationId||'') + ' ' + (a.docId||'') + ' ' + (a.formData?.nameBn||'') + ' ' + (a.formData?.nameEn||'') + ' ' + (a.formData?.mobile||'') + ' ' + (a.customerEmail||'')).toLowerCase().includes(q);
+    return stMatch && txMatch;
+  });
+
+  box.innerHTML = list.length ? list.map(a => {
+    const d = a.formData || {};
+    const docId = escapeHtml(a.docId);
+    return `<div class="order-row">
+      <div class="order-row-top">
+        <span><b>${escapeHtml(a.applicationId || a.docId)}</b> — ${escapeHtml(d.nameBn || 'Draft')} (${escapeHtml(d.nameEn || '-')})</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">${a.isLocked ? '<span class="job-tag">🔒 LOCKED</span>' : ''} ${statusBadge(a.status)}</div>
+      </div>
+      <div><b>Customer:</b> ${escapeHtml(a.customerAccountName || '-')} (${escapeHtml(a.customerEmail || '-')}) · <b>Mobile:</b> ${escapeHtml(d.mobile || '-')} · <b>DOB:</b> ${escapeHtml(d.dob || '-')}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px"><b>Address:</b> ${escapeHtml(d.villageBn||'-')}, ${escapeHtml(d.unionPourashava||'-')}, ${escapeHtml(d.upazila||'-')}, ${escapeHtml(d.district||'-')} · <b>Parents:</b> ${escapeHtml(d.fatherNameBn||'-')} & ${escapeHtml(d.motherNameBn||'-')}</div>
+      ${a.adminNote ? `<div class="order-details-text"><b>Admin Note:</b> ${escapeHtml(a.adminNote)}</div>` : ''}
+      ${renderFilesChips(a.documents, false)}
+      ${a.completedFiles?.length ? `<div style="margin-top:8px"><b style="font-size:11.5px;color:#065f46">Completed Uploaded Certificate/File:</b>${renderFilesChips(a.completedFiles, true)}</div>` : ''}
+
+      <div class="admin-controls">
+        <button type="button" class="btn outline btn-sm" onclick="bcViewApplication('${docId}')">👁️ View</button>
+        <button type="button" class="btn primary btn-sm" onclick="bcAdminOpenEdit('${docId}')">✏️ Full Edit</button>
+        <button type="button" class="btn success-btn btn-sm" onclick="bcAdminQuickStatus('${docId}','Approved')">✓ Approve</button>
+        <button type="button" class="btn warn-btn btn-sm" onclick="bcAdminQuickStatus('${docId}','Under Review')">🔍 Review</button>
+        <button type="button" class="btn outline btn-sm" onclick="bcAdminQuickStatus('${docId}','Pending')">↺ Pending</button>
+        <button type="button" class="btn danger btn-sm" onclick="bcAdminQuickStatus('${docId}','Rejected')">✕ Reject</button>
+        <button type="button" class="btn outline btn-sm" onclick="bcPrintApplicationPdf('${docId}')">🖨️ PDF</button>
+        <button type="button" class="btn outline btn-sm" onclick="bcAdminViewHistory('${docId}')">📜 History (${(a.editHistory||[]).length})</button>
+        ${isAdm ? `<button type="button" class="btn danger btn-sm" onclick="bcAdminDeleteApp('${docId}')">Delete</button>` : ''}
+      </div>
+
+      <div class="admin-controls" style="border-top-style:solid">
+        <label style="font-size:11.5px;font-weight:800;color:var(--muted)">Upload Completed Certificate / Work:</label>
+        <input type="file" id="bc-adm-file-${docId}" style="max-width:220px">
+        <button type="button" class="btn success-btn btn-sm" onclick="bcAdminUploadCompleted('${docId}', this)">📤 Upload Completed Work</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">Submitted: ${escapeHtml(a.submittedAtText || 'Not Submitted (Draft)')} · Updated: ${escapeHtml(a.updatedAtText || '')}</div>
+    </div>`;
+  }).join('') : '<p style="font-size:13px;color:var(--muted)">No matching birth certificate applications.</p>';
+}
+
+function bcAdminOpenEdit(docId) {
+  const a = bcAdminAppsCache.find(x => x.docId === docId); if (!a) return;
+  const d = a.formData || {};
+  const divOptions = Object.keys(BD_DISTRICTS).map(div => `<option value="${escapeHtml(div)}" ${d.division===div?'selected':''}>${escapeHtml(div)}</option>`).join('');
+  const distList = BD_DISTRICTS[d.division] || [];
+  const distOptions = distList.map(dst => `<option value="${escapeHtml(dst)}" ${d.district===dst?'selected':''}>${escapeHtml(dst)}</option>`).join('');
+
+  $('#bcModalTitle').textContent = `✏️ Admin Edit: ${a.applicationId || a.docId}`;
+  $('#bcModalBody').innerHTML = `<form id="bcAdminEditForm" class="form-grid" onsubmit="bcAdminSaveEdit(event, '${escapeHtml(docId)}')">
+    <div class="field"><label>Status</label><select id="bcEd_status">
+      <option value="Draft" ${a.status==='Draft'?'selected':''}>Draft</option>
+      <option value="Pending" ${a.status==='Pending'?'selected':''}>Pending</option>
+      <option value="Under Review" ${a.status==='Under Review'?'selected':''}>Under Review</option>
+      <option value="Approved" ${a.status==='Approved'?'selected':''}>Approved</option>
+      <option value="Rejected" ${a.status==='Rejected'?'selected':''}>Rejected</option>
+    </select></div>
+    <div class="field"><label>Customer Lock Status</label><select id="bcEd_isLocked">
+      <option value="true" ${a.isLocked?'selected':''}>🔒 Locked (Read-only for Customer)</option>
+      <option value="false" ${!a.isLocked?'selected':''}>🔓 Unlocked (Customer Can Edit)</option>
+    </select></div>
+    <div class="field"><label>নাম (বাংলা)</label><input id="bcEd_nameBn" value="${escapeHtml(d.nameBn||'')}"></div>
+    <div class="field"><label>Name (English)</label><input id="bcEd_nameEn" value="${escapeHtml(d.nameEn||'')}"></div>
+    <div class="field"><label>কততম সন্তান</label><input id="bcEd_childOrder" value="${escapeHtml(d.childOrder||'')}"></div>
+    <div class="field"><label>লিঙ্গ</label><input id="bcEd_gender" value="${escapeHtml(d.gender||'')}"></div>
+    <div class="field"><label>Date of Birth</label><input id="bcEd_dob" type="date" value="${escapeHtml(d.dob||'')}"></div>
+    <div class="field"><label>মোবাইল</label><input id="bcEd_mobile" value="${escapeHtml(d.mobile||'')}"></div>
+    <div class="field"><label>ইমেইল</label><input id="bcEd_email" value="${escapeHtml(d.email||'')}"></div>
+    <div class="field"><label>বিভাগ</label><select id="bcEd_division" onchange="bcAdminEditDivChange(this.value)"><option value="">Select</option>${divOptions}</select></div>
+    <div class="field"><label>জেলা</label><select id="bcEd_district"><option value="">Select</option>${distOptions}</select></div>
+    <div class="field"><label>উপজেলা/সিটি কর্পোরেশন</label><input id="bcEd_upazila" value="${escapeHtml(d.upazila||'')}"></div>
+    <div class="field"><label>ইউনিয়ন/পৌরসভা</label><input id="bcEd_unionPourashava" value="${escapeHtml(d.unionPourashava||'')}"></div>
+    <div class="field"><label>ওয়ার্ড নং</label><input id="bcEd_wardNo" value="${escapeHtml(d.wardNo||'')}"></div>
+    <div class="field"><label>ডাকঘর (বাংলা)</label><input id="bcEd_postOfficeBn" value="${escapeHtml(d.postOfficeBn||'')}"></div>
+    <div class="field"><label>Post Office (English)</label><input id="bcEd_postOfficeEn" value="${escapeHtml(d.postOfficeEn||'')}"></div>
+    <div class="field"><label>গ্রাম (বাংলা)</label><input id="bcEd_villageBn" value="${escapeHtml(d.villageBn||'')}"></div>
+    <div class="field"><label>Village (English)</label><input id="bcEd_villageEn" value="${escapeHtml(d.villageEn||'')}"></div>
+    <div class="field"><label>বাসা/হোল্ডিং (বাংলা)</label><input id="bcEd_holdingBn" value="${escapeHtml(d.holdingBn||'')}"></div>
+    <div class="field"><label>House/Holding (English)</label><input id="bcEd_holdingEn" value="${escapeHtml(d.holdingEn||'')}"></div>
+    <div class="field"><label>পিতার নাম (বাংলা)</label><input id="bcEd_fatherNameBn" value="${escapeHtml(d.fatherNameBn||'')}"></div>
+    <div class="field"><label>Father's Name (English)</label><input id="bcEd_fatherNameEn" value="${escapeHtml(d.fatherNameEn||'')}"></div>
+    <div class="field"><label>Father Birth (17) No.</label><input id="bcEd_fatherBrn" value="${escapeHtml(d.fatherBrn||'')}"></div>
+    <div class="field"><label>Father DOB</label><input id="bcEd_fatherDob" type="date" value="${escapeHtml(d.fatherDob||'')}"></div>
+    <div class="field"><label>Father NID</label><input id="bcEd_fatherNid" value="${escapeHtml(d.fatherNid||'')}"></div>
+    <div class="field"><label>পিতার জাতীয়তা</label><input id="bcEd_fatherNationality" value="${escapeHtml(d.fatherNationality||'')}"></div>
+    <div class="field"><label>মাতার নাম (বাংলা)</label><input id="bcEd_motherNameBn" value="${escapeHtml(d.motherNameBn||'')}"></div>
+    <div class="field"><label>Mother's Name (English)</label><input id="bcEd_motherNameEn" value="${escapeHtml(d.motherNameEn||'')}"></div>
+    <div class="field"><label>Mother Birth (17) No.</label><input id="bcEd_motherBrn" value="${escapeHtml(d.motherBrn||'')}"></div>
+    <div class="field"><label>Mother DOB</label><input id="bcEd_motherDob" type="date" value="${escapeHtml(d.motherDob||'')}"></div>
+    <div class="field"><label>Mother NID</label><input id="bcEd_motherNid" value="${escapeHtml(d.motherNid||'')}"></div>
+    <div class="field"><label>মাতার জাতীয়তা</label><input id="bcEd_motherNationality" value="${escapeHtml(d.motherNationality||'')}"></div>
+    <div class="field"><label>Contact Mobile</label><input id="bcEd_contactMobile" value="${escapeHtml(d.contactMobile||'')}"></div>
+    <div class="field"><label>Contact Email</label><input id="bcEd_contactEmail" value="${escapeHtml(d.contactEmail||'')}"></div>
+    <div class="field full"><label>Other Info</label><textarea id="bcEd_otherInfo">${escapeHtml(d.otherInfo||'')}</textarea></div>
+    <div class="field full"><label>Admin Remark / Note (Visible to Customer)</label><textarea id="bcEd_adminNote">${escapeHtml(a.adminNote||'')}</textarea></div>
+    <div class="field full"><label>Edit Reason / History Note *</label><input id="bcEd_reason" required placeholder="e.g. Corrected English spelling & approved"></div>
+    <div class="field full" style="display:flex;flex-direction:row;gap:8px"><button type="submit" class="btn primary" id="bcAdmSaveEditBtn">💾 Save & Log Edit History</button><button type="button" class="btn outline" onclick="closeBcModal()">Cancel</button></div>
+  </form>`;
+  $('#bcDetailModal').classList.add('open');
+}
+
+function bcAdminEditDivChange(divVal) {
+  const sel = $('#bcEd_district'); if (!sel) return;
+  const dists = BD_DISTRICTS[divVal] || [];
+  sel.innerHTML = `<option value="">Select</option>` + dists.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+}
+
+async function bcAdminSaveEdit(e, docId) {
+  e.preventDefault();
+  const btn = $('#bcAdmSaveEditBtn'); btn.disabled = true; btn.textContent = 'Saving...';
+  try {
+    const a = bcAdminAppsCache.find(x => x.docId === docId);
+    const updatedData = {};
+    BC_FIELDS.forEach(f => { updatedData[f] = ($('#bcEd_' + f)?.value || '').trim(); });
+    const newStatus = $('#bcEd_status').value;
+    const isLocked = $('#bcEd_isLocked').value === 'true';
+    const adminNote = $('#bcEd_adminNote').value.trim();
+    const reason = $('#bcEd_reason').value.trim() || 'Admin edited form details';
+    const histEntry = { editedBy: auth.currentUser?.email || 'Admin', editedAtText: new Date().toLocaleString(), note: `Status: ${newStatus} — ${reason}` };
+    const newHist = [...(a?.editHistory || []), histEntry];
+
+    await updateDoc(doc(db, 'birthApplications', docId), {
+      formData: updatedData, status: newStatus, isLocked, adminNote,
+      editHistory: newHist, updatedAtMs: Date.now(), updatedAtText: new Date().toLocaleString()
+    });
+    if (a?.customerUid) {
+      await createNotification({
+        targetRole: 'user', targetUid: a.customerUid, icon: '👶',
+        title: `Birth App Updated: ${a.applicationId || docId}`,
+        body: `Status: ${newStatus}${adminNote ? ' · ' + adminNote : ''}`, linkPage: 'birth', refId: docId
+      });
+    }
+    closeBcModal();
+    showToast('✅ Application Updated', a?.applicationId || docId);
+    await bcAdminLoadApps();
+  } catch (err) { alert('Save failed: ' + err.message); }
+  finally { btn.disabled = false; }
+}
+
+async function bcAdminQuickStatus(docId, newStatus) {
+  const a = bcAdminAppsCache.find(x => x.docId === docId); if (!a) return;
+  const note = prompt(`Change status of ${a.applicationId || docId} to "${newStatus}"?\nOptional note for customer:`, a.adminNote || '');
+  if (note === null) return;
+  try {
+    const histEntry = { editedBy: auth.currentUser?.email || 'Admin', editedAtText: new Date().toLocaleString(), note: `Status changed from ${a.status} to ${newStatus}${note ? ' (' + note + ')' : ''}` };
+    await updateDoc(doc(db, 'birthApplications', docId), {
+      status: newStatus, adminNote: note.trim(),
+      editHistory: [...(a.editHistory || []), histEntry],
+      updatedAtMs: Date.now(), updatedAtText: new Date().toLocaleString()
+    });
+    if (a.customerUid) {
+      await createNotification({
+        targetRole: 'user', targetUid: a.customerUid,
+        icon: newStatus==='Approved' ? '✅' : newStatus==='Rejected' ? '❌' : '🔍',
+        title: `Birth Certificate ${newStatus}: ${a.applicationId || docId}`,
+        body: note.trim() || `Your application is now ${newStatus}.`, linkPage: 'birth', refId: docId
+      });
+    }
+    showToast('👶 Status Updated', `${a.applicationId || docId} → ${newStatus}`);
+    await bcAdminLoadApps();
+  } catch (err) { alert(err.message); }
+}
+
+async function bcAdminUploadCompleted(docId, btn) {
+  const file = $(`#bc-adm-file-${docId}`)?.files?.[0];
+  if (!file) { alert('প্রথমে সম্পন্নকৃত ফাইল (PDF বা ছবি) বাছাই করুন।'); return; }
+  btn.disabled = true; btn.textContent = 'Uploading...';
+  try {
+    const up = await uploadToCloudinary(file);
+    const a = bcAdminAppsCache.find(x => x.docId === docId);
+    const nf = [...(a?.completedFiles || []), { ...up, uploadedAt: new Date().toLocaleString() }];
+    const newStatus = (a?.status === 'Pending' || a?.status === 'Under Review' || a?.status === 'Draft') ? 'Approved' : a?.status;
+    const histEntry = { editedBy: auth.currentUser?.email || 'Admin', editedAtText: new Date().toLocaleString(), note: `Uploaded completed document: ${up.name}` };
+    await updateDoc(doc(db, 'birthApplications', docId), {
+      completedFiles: nf, status: newStatus,
+      editHistory: [...(a?.editHistory || []), histEntry],
+      updatedAtMs: Date.now(), updatedAtText: new Date().toLocaleString()
+    });
+    if (a?.customerUid) {
+      await createNotification({
+        targetRole: 'user', targetUid: a.customerUid, icon: '📥',
+        title: `Birth Certificate Ready: ${a.applicationId || docId}`,
+        body: `"${up.name}" is ready to download from Birth Reg. Portal!`, linkPage: 'birth', refId: docId
+      });
+    }
+    showToast('📤 Certificate Uploaded!', up.name);
+    await bcAdminLoadApps();
+  } catch (err) { alert('Upload error: ' + err.message); }
+  finally { btn.disabled = false; btn.textContent = '📤 Upload Completed Work'; }
+}
+
+function bcAdminViewHistory(docId) {
+  const a = bcAdminAppsCache.find(x => x.docId === docId); if (!a) return;
+  const hist = a.editHistory || [];
+  $('#bcModalTitle').textContent = `📜 Edit History: ${a.applicationId || docId}`;
+  $('#bcModalBody').innerHTML = hist.length
+    ? hist.slice().reverse().map(h => `<div class="order-row" style="margin-top:8px"><b>${escapeHtml(h.editedBy)}</b> · <small style="color:var(--muted)">${escapeHtml(h.editedAtText)}</small><div style="margin-top:4px">${escapeHtml(h.note)}</div></div>`).join('')
+    : '<p style="color:var(--muted);font-size:13px">No edits logged yet.</p>';
+  $('#bcDetailModal').classList.add('open');
+}
+
+async function bcAdminDeleteApp(docId) {
+  if (!confirm(`Delete Birth Application ${docId} permanently?`)) return;
+  await deleteDoc(doc(db, 'birthApplications', docId));
+  await bcAdminLoadApps();
+}
+
+async function bcAdminToggleCustomerLock(uid, block) {
+  await updateDoc(doc(db, 'users', uid), { isBlocked: block });
+  showToast(block ? '🚫 Customer Restricted' : '✓ Customer Active', uid);
+  await bcAdminLoadApps();
+}
+
+function bcAdminExportBackup() {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    totalApplications: bcAdminAppsCache.length,
+    applications: bcAdminAppsCache,
+    customersCount: bcAdminUsersCache.length
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `dreamit-birth-applications-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('💾 Backup Downloaded', `${bcAdminAppsCache.length} applications exported.`);
+}
 
 /* ==================== TOOLS ==================== */
 $$('.tool-item').forEach(i=>i.addEventListener('click',()=>{$$('.tool-item').forEach(x=>x.classList.remove('active'));$$('.tool-pane').forEach(p=>p.classList.remove('active'));i.classList.add('active');$('#pane-'+i.dataset.tool).classList.add('active');}));
@@ -1086,7 +2241,7 @@ async function evaluateUserSession(user) {
   const isPriv=['staff','admin','superadmin'].includes(role), isAdm=['admin','superadmin'].includes(role);
   $('#adminPageTabBtn').style.display=isPriv?'inline-flex':'none'; $('#hubAdminBtn').style.display=isPriv?'flex':'none';
 
-  await refreshCustomerProfileUI(user); loadCustomerOrders(); loadPublicServices(); startNotificationListener(user, role); resetIdleTimer();
+  await refreshCustomerProfileUI(user); loadCustomerOrders(); loadPublicServices(); bcLoadCustomerApps(); startNotificationListener(user, role); resetIdleTimer();
 
   if (isPriv) {
     $('#adminDeniedBox').style.display='none'; $('#adminDashboard').style.display='block';
@@ -1094,7 +2249,7 @@ async function evaluateUserSession(user) {
     $('#adminUserEmail').textContent=user.email||''; $('#superAdminTabBtn').style.display=role==='superadmin'?'inline-flex':'none';
     $('#adminStatsRow').style.display=isAdm?'grid':'none';
     $$('.admin-only-tab').forEach(el=>el.style.display=isAdm?'inline-flex':'none');
-    loadAdminOrders(); startAdminChatListener();
+    loadAdminOrders(); bcAdminLoadApps(); startAdminChatListener();
     if(isAdm){ loadStaffApplications(); loadAdminJobs(); loadAdminVisitorsAndCustomers(); if(role==='superadmin')loadAdminsList(); }
   } else { $('#adminDashboard').style.display='none'; $('#adminDeniedBox').style.display='block'; }
 
@@ -1105,8 +2260,8 @@ onAuthStateChanged(auth, evaluateUserSession);
 
 window.switchAdminTab = function(tab, btn) {
   $$('#adminSectionTabs .tab-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
-  ['orders','services','chats','staff','visitors','jobs','settings','superadmin'].forEach(t=>{ const el=$('#adminTab-'+t); if(el)el.style.display=t===tab?'block':'none'; });
-  if(tab==='visitors')loadAdminVisitorsAndCustomers(); if(tab==='staff')loadStaffApplications();
+  ['orders','birth','services','chats','staff','visitors','jobs','settings','superadmin'].forEach(t=>{ const el=$('#adminTab-'+t); if(el)el.style.display=t===tab?'block':'none'; });
+  if(tab==='visitors')loadAdminVisitorsAndCustomers(); if(tab==='staff')loadStaffApplications(); if(tab==='birth')bcAdminLoadApps();
 };
 
 async function loadStaffApplications() {
@@ -1279,13 +2434,18 @@ loadSiteSettings();
 applyLanguage(currentLang, false);
 
 Object.assign(window, {
-  showGateLoginBox, switchGateMode, setSignupRole, recheckCurrentUserStatus, switchPendingStaffToCustomer,
+  showGateLoginBox, toggleGatePass, switchGateMode, setSignupRole, recheckCurrentUserStatus, switchPendingStaffToCustomer,
   logoutUser, openPage, markAllNotifsRead, handleNotificationClick, toggleLiveChat, orderService, applyJob,
   printPaper, addInvoiceRow, trackThisOrder, toggleOrderPayBox, submitCustomerOrderPayment, toggleEditProfile,
   loadCustomerOrders, loadAdminOrders, editServiceItem, resetServiceForm, deleteServiceItem, openAdminChatThread,
   deleteActiveAdminChat, loadStaffApplications, handleStaffDecision, loadAdminVisitorsAndCustomers, deleteVisitorLog,
   deleteJobCircular, uploadSettingImage, clearSettingImage, resetSiteSettingsToDefault, verifyOrderPayment,
-  updateOrder, uploadDeliveryFile, deleteOrder, removeAdminRole, stayLoggedIn
+  updateOrder, uploadDeliveryFile, deleteOrder, removeAdminRole, stayLoggedIn,
+  switchBirthTab, bcStartFreshForm, bcGoStep, bcNextStep, bcPrevStep, bcSaveDraft, bcEditDraft, bcDeleteDraft,
+  bcViewApplication, closeBcModal, bcPrintApplicationPdf, bcLoadCustomerApps, bcRemoveFormFile,
+  bcAdminLoadApps, bcAdminFilterStatus, bcAdminOpenEdit, bcAdminEditDivChange, bcAdminSaveEdit,
+  bcAdminQuickStatus, bcAdminUploadCompleted, bcAdminViewHistory, bcAdminDeleteApp,
+  bcAdminToggleCustomerLock, bcAdminExportBackup
 });
 </script>
 </body>
