@@ -552,7 +552,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
           <h2 style="margin-top:0">📝 চাকরির আবেদন জমা দিন</h2>
           <p>আপনার কাছে থাকা সরকারি/বেসরকারি নিয়োগ বিজ্ঞপ্তি সংযুক্ত করুন। প্রয়োজনীয় তথ্য ও কাগজপত্র দিয়ে আবেদন জমা দিন। আপনার দেওয়া তথ্য ও কাগজপত্র যাচাই করে Admin মূল সরকারি/প্রতিষ্ঠানের ওয়েবসাইটে আবেদন সম্পন্ন করবেন।</p>
           <ul><li>মূল নিয়োগ বিজ্ঞপ্তির PDF/ছবি আপলোড</li><li>প্রতিষ্ঠান, পদ ও মূল বিজ্ঞপ্তির লিংক প্রদান</li><li>ব্যক্তিগত ও শিক্ষাগত তথ্য পূরণ</li><li>ছবি, স্বাক্ষর ও প্রয়োজনীয় কাগজপত্র সংযুক্ত</li><li>ড্যাশবোর্ডে আবেদনের অগ্রগতি দেখা</li></ul>
-          <button type="button" class="btn primary" onclick="startCustomerJobRequest()">🚀 Apply Now — নতুন আবেদন শুরু করুন</button>
+          <button type="button" class="btn primary" onclick="window.startCustomerJobRequest()">🚀 Apply Now — নতুন আবেদন শুরু করুন</button>
         </div>
       </div>
       <div id="jobPortal-apply" style="display:none">
@@ -1438,6 +1438,11 @@ function collectJobApplication(){
   data.noticeTitle=$('#jaNoticeTitle')?.value||'';data.noticeOrganization=$('#jaOrganization')?.value||'';data.noticeUrl=$('#jaNoticeUrl')?.value||'';
   data.education=[...$('#jobEducationRows').querySelectorAll('.job-edu-row')].map(row=>{const o={};row.querySelectorAll('[data-edu]').forEach(x=>o[x.dataset.edu]=x.value);return o;});
   data.assets=jobUploadedAssets;return data;
+}
+function renderJobUploadedFiles(){
+  const el=$('#jobUploadedFiles');
+  if(!el)return;
+  el.innerHTML=jobUploadedAssets.length?jobUploadedAssets.map(f=>`<div class="order-row"><b>${escapeHtml(f.name||'Uploaded file')}</b> · ${escapeHtml(f.kind||'file')}</div>`).join(''):'<small>এখনো কোনো ফাইল আপলোড করা হয়নি।</small>';
 }
 function renderJobStep(){
   $$('#jobApplicationForm [data-jpane]').forEach((p,i)=>p.style.display=i===jobCurrentStep?'block':'none');
@@ -2670,7 +2675,7 @@ applyLanguage(currentLang, false);
 
 Object.assign(window, {
   showGateLoginBox, toggleGatePass, switchGateMode, setSignupRole, recheckCurrentUserStatus, switchPendingStaffToCustomer,
-  switchJobPortal, viewJobCircular, startCustomerJobRequest, startJobApplication, addJobEducationRow, jobChangeStep, saveJobDraft, submitJobApplication,
+  switchJobPortal, viewJobCircular, startCustomerJobRequest, startJobApplication, addJobEducationRow, renderJobUploadedFiles, jobChangeStep, saveJobDraft, submitJobApplication,
   loadApplicantJobDashboard, editJobDraft, deleteJobDraft, downloadJobApplicantCopy, trackJobApplication,
   resetAdminJobForm, editAdminJob, toggleAdminJobPublish, adminViewJobApplication, adminUpdateJobStatus, adminPublishJobExtras, adminDeleteJobApplication,
   logoutUser, openPage, markAllNotifsRead, handleNotificationClick, toggleLiveChat, orderService, applyJob,
