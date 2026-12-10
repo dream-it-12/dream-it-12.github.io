@@ -146,6 +146,29 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
 .job-admin-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 @media(max-width:720px){.job-stepper{grid-template-columns:repeat(3,1fr)}.job-card-meta{grid-template-columns:1fr}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style id="nidExactMatchStyle">
+.nid-a4-sheet{width:196mm;min-height:85mm;background:#fff;color:#000;padding:8mm 6mm;margin:auto;font-family:'Noto Sans Bengali','Hind Siliguri',Arial,sans-serif;box-sizing:border-box}
+.nid-cards-pair{display:flex;justify-content:center;align-items:flex-start;gap:3.5mm}
+.nid-card-frame{width:88mm;height:55.5mm;border:1.1px solid #000!important;background:#fff;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}
+.nid-front-head{height:12.4mm;border-bottom:1px solid #000!important;display:flex;align-items:center;padding:.8mm 2mm;gap:1.5mm;flex-shrink:0}
+.nid-front-head-txt{flex:1;text-align:center;line-height:1.16}
+.nid-front-body{flex:1;display:flex;padding:1.8mm 2mm;gap:2.2mm;position:relative;overflow:hidden}
+.nid-watermark{position:absolute;right:10mm;top:2.5mm;width:29mm;height:29mm;opacity:.18;pointer-events:none;z-index:0}
+.nid-photo-col{width:18mm;display:flex;flex-direction:column;align-items:center;z-index:1;flex-shrink:0}
+.nid-photo-box{width:17.5mm;height:21.5mm;border:.5px solid #94a3b8;background:#f8fafc;overflow:hidden;display:grid;place-items:center}
+.nid-holder-sign{margin-top:1.4mm;width:17.5mm;height:6.5mm;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nid-info-col{flex:1;z-index:1;font-size:7.6pt;line-height:1.38;color:#000}
+.nid-info-grid{display:grid;grid-template-columns:10.5mm 1fr;row-gap:.6mm;align-items:baseline}
+.nid-info-inline{display:flex;gap:4px;align-items:baseline;margin-top:.8mm;white-space:nowrap}
+.nid-back-top{padding:1.4mm 2.4mm;border-bottom:1px solid #000!important;font-size:6.2pt;line-height:1.3;color:#000}
+.nid-back-addr{padding:1.3mm 2.4mm;border-bottom:1px solid #000!important;font-size:6.3pt;line-height:1.34;min-height:12mm;color:#000}
+.nid-back-meta{display:flex;align-items:flex-end;justify-content:space-between;padding:1mm 0 0 2.4mm;border-bottom:1px solid #000!important;font-size:6.2pt;color:#000;gap:4px}
+.nid-print-pill{background:#000;color:#fff;padding:.5mm 2mm;font-size:5.9pt;font-weight:700;white-space:nowrap;line-height:1.25}
+.nid-back-signs{display:flex;justify-content:space-between;align-items:flex-end;padding:.7mm 2.4mm .3mm;font-size:6.4pt;color:#000}
+.nid-barcode-wrap{padding:.5mm 2mm 1.3mm;margin-top:auto}
+.nid-barcode-wrap canvas{width:100%;height:10.5mm;display:block;image-rendering:pixelated}
+</style>
 </head>
 <body>
 
@@ -2619,5 +2642,161 @@ Object.assign(window, {
   nidAdminSavePayment, nidAdminQuickStatus, nidAdminOpenEdit, nidAdminSaveFullEdit, nidAdminDelete
 });
 </script>
+  <script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const app = getApp();
+const auth = getAuth(app);
+const db = getFirestore(app);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const EMBLEM_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="57" fill="#006a4e" stroke="#b91c1c" stroke-width="3"/><circle cx="60" cy="60" r="46" fill="#fffdf0" stroke="#ca8a04" stroke-width="2"/><circle cx="60" cy="60" r="34" fill="#e11d2a"/><path d="M53 38 L59 38 L62 43 L68 45 L67 51 L72 56 L68 62 L71 71 L68 81 L65 73 L61 68 L57 74 L52 72 L53 64 L48 58 L51 50 L47 45 Z" fill="#facc15"/><circle cx="43" cy="44" r="2.2" fill="#fff"/><circle cx="77" cy="44" r="2.2" fill="#fff"/><circle cx="43" cy="76" r="2.2" fill="#fff"/><circle cx="77" cy="76" r="2.2" fill="#fff"/><text x="60" y="21" font-size="8.5" font-weight="700" text-anchor="middle" fill="#006a4e">গণপ্রজাতন্ত্রী বাংলাদেশ</text><text x="60" y="103" font-size="8.5" font-weight="700" text-anchor="middle" fill="#006a4e">সরকার</text></svg>`;
+const WATERMARK_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="55" fill="none" stroke="#c8a23c" stroke-width="6"/><circle cx="60" cy="60" r="44" fill="#ebd68a" stroke="#c8a23c" stroke-width="2.5"/><circle cx="60" cy="60" r="30" fill="#dfc060"/><path d="M53 38 L59 38 L62 43 L68 45 L67 51 L72 56 L68 62 L71 71 L68 81 L65 73 L61 68 L57 74 L52 72 L53 64 L48 58 L51 50 L47 45 Z" fill="#fef3c7"/><text x="60" y="22" font-size="8" font-weight="700" text-anchor="middle" fill="#9a7b24">গণপ্রজাতন্ত্রী বাংলাদেশ</text><text x="60" y="102" font-size="8" font-weight="700" text-anchor="middle" fill="#9a7b24">সরকার</text></svg>`;
+const SIGN_SVG = `<svg viewBox="0 0 160 44" xmlns="http://www.w3.org/2000/svg"><path d="M18 35 C12 22, 24 10, 34 14 C40 17, 32 30, 44 26 C52 23, 58 10, 66 18 C72 24, 62 32, 74 26 C84 20, 92 14, 102 22 C110 28, 128 16, 144 18" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const toBn = s => String(s||'').replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const fmtDob = iso => { if(!iso)return ''; const p=iso.split('-'); if(p.length!==3)return iso; const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(p[1])-1]||p[1]; return `${p[2]} ${m} ${p[0]}`; };
+const fmtIssue = iso => { if(!iso){const d=new Date();return toBn(`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`);} const p=iso.split('-'); return p.length===3?toBn(`${p[2]}/${p[1]}/${p[0]}`):toBn(iso); };
+const cleanName = (n, fb='NID_Card') => String(n||'').replace(/\.pdf$/i,'').replace(/[^a-zA-Z0-9_\-\u0980-\u09FF ]+/g,'_').trim().replace(/\s+/g,'_') || fb;
+
+function buildSheet(r, canvasId) {
+  const d = r.data || {};
+  const signHtml = d.signUrl
+    ? `<img src="${esc(d.signUrl)}" crossorigin="anonymous" alt="Sign">`
+    : `<span style="font-family:'Noto Sans Bengali','Hind Siliguri',cursive;font-size:5.6pt;font-style:italic;color:#111827;white-space:nowrap">${esc(d.nameBn)}</span>`;
+  return `<div class="nid-a4-sheet" id="nidRenderTarget"><div class="nid-cards-pair">
+    <div class="nid-card-frame">
+      <div class="nid-front-head">
+        <div style="width:9.2mm;height:9.2mm;flex-shrink:0">${EMBLEM_SVG}</div>
+        <div class="nid-front-head-txt">
+          <div style="font-size:9pt;font-weight:700;color:#000">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</div>
+          <div style="font-size:6.2pt;font-weight:600;color:#006a4e">Government of the People's Republic of Bangladesh</div>
+          <div style="font-size:6.3pt;font-weight:700"><span style="color:#dc2626">National ID Card</span> <span style="color:#000">/ জাতীয় পরিচয় পত্র</span></div>
+        </div>
+      </div>
+      <div class="nid-front-body">
+        <div class="nid-watermark">${WATERMARK_SVG}</div>
+        <div class="nid-photo-col">
+          <div class="nid-photo-box">${d.photoUrl ? `<img src="${esc(d.photoUrl)}" crossorigin="anonymous" alt="Photo">` : ''}</div>
+          <div class="nid-holder-sign">${signHtml}</div>
+        </div>
+        <div class="nid-info-col">
+          <div class="nid-info-grid">
+            <span>নাম:</span><b style="font-size:8.8pt;font-weight:700">${esc(d.nameBn)}</b>
+            <span>Name:</span><span style="font-size:7.9pt">${esc(d.nameEn)}</span>
+            <span>পিতা:</span><span>${esc(d.fatherName)}</span>
+            <span>মাতা:</span><span>${esc(d.motherName)}</span>
+          </div>
+          <div class="nid-info-inline"><span>Date of Birth:</span><b style="color:#dc2626;font-weight:600">${esc(fmtDob(d.dob))}</b></div>
+          <div class="nid-info-inline"><span>ID NO:</span><b style="color:#dc2626;font-size:8.3pt;font-weight:700;letter-spacing:.2px">${esc(d.nidNo)}</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="nid-card-frame">
+      <div class="nid-back-top">এই কার্ডটি গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের সম্পত্তি। কার্ডটি ব্যবহারকারী ব্যতীত অন্য কোথাও পাওয়া গেলে নিকটস্থ পোস্ট অফিসে জমা দেবার জন্য অনুরোধ করা হলো।</div>
+      <div class="nid-back-addr">ঠিকানা: ${esc(d.fullAddress)}</div>
+      <div class="nid-back-meta">
+        <div style="padding-bottom:1mm">রক্তের গ্রুপ / Blood Group: <b style="color:#dc2626">${esc(d.bloodGroup || 'A+')}</b> &nbsp; জন্মস্থান: <span>${esc(d.birthPlace)}</span></div>
+        <span class="nid-print-pill">মূদ্রণ: ${esc(d.printNo || '০১')}</span>
+      </div>
+      <div class="nid-back-signs">
+        <div><div style="width:24mm;height:6.2mm;margin-left:3mm">${SIGN_SVG}</div><b style="font-weight:600">প্রদানকারী কর্তৃপক্ষের স্বাক্ষর</b></div>
+        <div style="padding-bottom:.5mm">প্রদানের তারিখ: <span>${esc(fmtIssue(d.issueDate))}</span></div>
+      </div>
+      <div class="nid-barcode-wrap"><canvas id="${esc(canvasId)}"></canvas></div>
+    </div>
+  </div></div>`;
+}
+
+function drawBarcode(canvas, r) {
+  if (!canvas) return;
+  const d = r.data || {};
+  const payload = `<pin>${d.nidNo||''}</pin><name>${(d.nameEn||'').toUpperCase()}</name><DOB>${fmtDob(d.dob)}</DOB><FP></FP><type>A</type><V>2.0</V><BG>${d.bloodGroup||''}</BG><ds>302C0214${(d.nidNo||'0000').repeat(6).slice(0,48)}021400AABBCCDD11223344556677889900</ds>`;
+  if (window.bwipjs) {
+    try { window.bwipjs.toCanvas(canvas, { bcid:'pdf417', text:payload, scale:2, height:10, columns:12, eclevel:4, includetext:false }); return; } catch {}
+  }
+  const ctx = canvas.getContext('2d'); canvas.width = 660; canvas.height = 84;
+  ctx.fillStyle = '#fff'; ctx.fillRect(0,0,660,84); ctx.fillStyle = '#000';
+  let seed = 2166136261;
+  for (let i = 0; i < payload.length; i++) { seed ^= payload.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+  const cols = 120, rows = 14, cw = 660 / cols, rh = 84 / rows;
+  for (let row = 0; row < rows; row++) {
+    ctx.fillRect(0, row*rh, 16, rh); ctx.fillRect(644, row*rh, 16, rh);
+    for (let col = 3; col < cols - 3; col++) {
+      seed = Math.imul(seed ^ (row*47 + col*13), 1664525) + 1013904223;
+      if ((seed >>> 30) & 1) ctx.fillRect(col * cw, row * rh, Math.ceil(cw), Math.ceil(rh));
+    }
+  }
+}
+
+async function fetchReqAndCheck(docId) {
+  const s = await getDoc(doc(db, 'nidRequests', docId));
+  if (!s.exists()) throw new Error('Request not found');
+  const r = { docId: s.id, ...s.data() };
+  let isPriv = false;
+  if (auth.currentUser) {
+    try { const ad = await getDoc(doc(db, 'admins', auth.currentUser.uid)); isPriv = ad.exists(); } catch {}
+  }
+  if (r.paymentStatus !== 'Completed' && !isPriv) throw new Error('🔒 পেমেন্ট Completed হলেই PDF দেখতে বা ডাউনলোড করতে পারবেন।');
+  return r;
+}
+
+window.nidOpenPreviewModal = async function(docId) {
+  try {
+    const r = await fetchReqAndCheck(docId);
+    document.querySelector('#bcModalTitle').textContent = `🪪 NID Auto PDF Preview — ${r.pdfFileName || r.docId}.pdf`;
+    document.querySelector('#bcModalBody').innerHTML = `<div class="nid-sheet-scroll">${buildSheet(r, 'nidPreviewBarcode')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button type="button" class="btn primary btn-sm" onclick="nidDownloadPdf('${esc(r.docId)}',this)">📥 Download PDF (${esc(r.pdfFileName||r.docId)}.pdf)</button>
+        <button type="button" class="btn success-btn btn-sm" onclick="nidPrintPdf('${esc(r.docId)}')">🖨️ Print / Save A4 PDF</button>
+      </div>`;
+    document.querySelector('#bcDetailModal').classList.add('open');
+    setTimeout(() => drawBarcode(document.getElementById('nidPreviewBarcode'), r), 60);
+  } catch (err) { alert(err.message); }
+};
+
+window.nidDownloadPdf = async function(docId, btn) {
+  const orig = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Generating PDF...'; }
+  try {
+    const r = await fetchReqAndCheck(docId);
+    if (!window.html2canvas || !window.jspdf?.jsPDF) { window.nidPrintPdf(docId); return; }
+    const holder = document.createElement('div');
+    holder.style.cssText = 'position:fixed;left:-9999px;top:0;width:210mm;background:#fff;z-index:-1;';
+    holder.innerHTML = buildSheet(r, 'nidOffscreenBarcode');
+    document.body.appendChild(holder);
+    drawBarcode(document.getElementById('nidOffscreenBarcode'), r);
+    await new Promise(res => setTimeout(res, 280));
+    const target = holder.querySelector('#nidRenderTarget');
+    const canvas = await window.html2canvas(target, { scale: 4, useCORS: true, allowTaint: false, backgroundColor: '#ffffff' });
+    const imgData = canvas.toDataURL('image/png');
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const imgW = 196;
+    const imgH = (canvas.height * imgW) / canvas.width;
+    pdf.addImage(imgData, 'PNG', 7, 10, imgW, imgH);
+    const fname = cleanName(r.pdfFileName, `NID_${r.data?.nidNo || r.docId}`) + '.pdf';
+    pdf.save(fname);
+    holder.remove();
+  } catch (err) { alert(err.message); } finally { if (btn) { btn.disabled = false; btn.textContent = orig; } }
+};
+
+window.nidPrintPdf = async function(docId) {
+  const w = window.open('', '_blank');
+  if (!w) { alert('Popup allow করুন।'); return; }
+  w.document.write('<p style="font-family:sans-serif;padding:20px">Loading NID Card...</p>');
+  try {
+    const r = await fetchReqAndCheck(docId);
+    const fname = cleanName(r.pdfFileName, `NID_${r.data?.nidNo || r.docId}`);
+    const sheetHtml = buildSheet(r, 'nidPrintBarcode');
+    w.document.open();
+    w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(fname)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:8mm}body{margin:0;padding:10px;background:#fff;font-family:'Noto Sans Bengali',Arial,sans-serif}.nid-a4-sheet{width:196mm;padding:6mm 4mm;margin:auto;box-sizing:border-box}.nid-cards-pair{display:flex;justify-content:center;align-items:flex-start;gap:3.5mm}.nid-card-frame{width:88mm;height:55.5mm;border:1.1px solid #000;background:#fff;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}.nid-front-head{height:12.4mm;border-bottom:1px solid #000;display:flex;align-items:center;padding:.8mm 2mm;gap:1.5mm;flex-shrink:0}.nid-front-head-txt{flex:1;text-align:center;line-height:1.16}.nid-front-body{flex:1;display:flex;padding:1.8mm 2mm;gap:2.2mm;position:relative;overflow:hidden}.nid-watermark{position:absolute;right:10mm;top:2.5mm;width:29mm;height:29mm;opacity:.18}.nid-photo-col{width:18mm;display:flex;flex-direction:column;align-items:center;z-index:1;flex-shrink:0}.nid-photo-box{width:17.5mm;height:21.5mm;border:.5px solid #94a3b8;overflow:hidden;display:grid;place-items:center}.nid-photo-box img{width:100%;height:100%;object-fit:cover}.nid-holder-sign{margin-top:1.4mm;width:17.5mm;height:6.5mm;display:flex;align-items:center;justify-content:center;overflow:hidden}.nid-holder-sign img{max-width:100%;max-height:100%;object-fit:contain}.nid-info-col{flex:1;z-index:1;font-size:7.6pt;line-height:1.38;color:#000}.nid-info-grid{display:grid;grid-template-columns:10.5mm 1fr;row-gap:.6mm}.nid-info-inline{display:flex;gap:4px;margin-top:.8mm;white-space:nowrap}.nid-back-top{padding:1.4mm 2.4mm;border-bottom:1px solid #000;font-size:6.2pt;line-height:1.3}.nid-back-addr{padding:1.3mm 2.4mm;border-bottom:1px solid #000;font-size:6.3pt;line-height:1.34;min-height:12mm}.nid-back-meta{display:flex;align-items:flex-end;justify-content:space-between;padding:1mm 0 0 2.4mm;border-bottom:1px solid #000;font-size:6.2pt}.nid-print-pill{background:#000;color:#fff;padding:.5mm 2mm;font-size:5.9pt;font-weight:700}.nid-back-signs{display:flex;justify-content:space-between;align-items:flex-end;padding:.7mm 2.4mm .3mm;font-size:6.4pt}.nid-barcode-wrap{padding:.5mm 2mm 1.3mm;margin-top:auto}.nid-barcode-wrap canvas{width:100%;height:10.5mm;display:block;image-rendering:pixelated}.np{text-align:center;margin-bottom:10px}@media print{.np{display:none}body{padding:0}}</style></head><body><div class="np"><button onclick="window.print()" style="padding:8px 18px;background:#1e3a8a;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer">🖨️ Print / Save as PDF (${esc(fname)}.pdf)</button></div>${sheetHtml}</body></html>`);
+    w.document.close();
+    setTimeout(() => { try { drawBarcode(w.document.getElementById('nidPrintBarcode'), r); } catch {} }, 180);
+  } catch (err) { w.close(); alert(err.message); }
+};
+  </script>
 </body>
 </html>
