@@ -288,7 +288,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
   <div class="page-bar-wrap"><div class="container page-bar" id="pageBar">
     <button type="button" class="page-btn active" data-page="home" data-i18n="page_home">🏠 Home</button>
     <button type="button" class="page-btn" data-page="services" data-i18n="page_services">⚡ Services</button>
-    <button type="button" class="page-btn" data-page="birth" data-i18n="page_birth">👶 Birth Reg.</button>
+    <button type="button" class="page-btn" data-page="ai" data-i18n="page_ai">✦ Dream-Chat AI</button>   <button type="button" class="page-btn" data-page="birth" data-i18n="page_birth">👶 Birth Reg.</button>
     <button type="button" class="page-btn" data-page="nid" data-i18n="page_nid">🪪 NID Card PDF</button>
     <button type="button" class="page-btn" data-page="jobs" data-i18n="page_jobs">📢 Job Circular</button>
     <button type="button" class="page-btn" data-page="tools" data-i18n="page_tools">🛠️ CV & Tools</button>
@@ -339,6 +339,7 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
     <div class="page-section"><div class="container">
       <span class="kicker" data-i18n="dir_kicker">ALL PAGES</span><h2 style="margin:8px 0 4px" data-i18n="dir_title">Select a Feature Page</h2>
       <div class="hub-grid">
+        <button type="button" class="hub-btn" onclick="openPage('ai')" style="border-color:var(--accent)"><span>✦</span><b data-i18n="page_ai">Dream-Chat AI</b><small>AI Chat, Coding, Writing & Voice</small></button>
         <button type="button" class="hub-btn" onclick="openPage('nid')" style="border-color:#38bdf888"><span>🪪</span><b data-i18n="page_nid">NID Card PDF</b><small>Auto-generated NID PDF & Rename (Paid)</small></button>
         <button type="button" class="hub-btn" onclick="openPage('birth')" style="border-color:#10b98166"><span>👶</span><b data-i18n="page_birth">Birth Reg. Portal</b><small>Step-by-Step Govt style form & PDF</small></button>
         <button type="button" class="hub-btn" onclick="openPage('services')"><span>⚡</span><b data-i18n="page_services">Services</b><small>Browse & filter services</small></button>
@@ -964,7 +965,7 @@ const I18N = {
     btn_create_acc:'নতুন অ্যাকাউন্ট তৈরি করুন →', reset_desc:'আপনার ইমেইল লিখুন। পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হবে।', btn_send_reset:'ইমেইলে রিসেট লিংক পাঠান →',
     tab_login:'লগইন', tab_signup:'নতুন অ্যাকাউন্ট', tab_reset:'পাসওয়ার্ড ভুলে গেছেন', notif_title:'🔔 নোটিফিকেশন', notif_mark_all:'সব পঠিত করুন',
     idle_t:'সিকিউরিটি অটো-লগআউট সতর্কতা', idle_p:'নিষ্ক্রিয় থাকায় স্বয়ংক্রিয়ভাবে লগআউট হবে:', idle_stay:'লগইন থাকুন', idle_logout:'লগআউট',
-    nav_order_now:'📝 অর্ডার করুন', page_home:'🏠 হোম', page_services:'⚡ সার্ভিসসমূহ', page_birth:'👶 জন্ম নিবন্ধন', page_nid:'🪪 NID কার্ড PDF', page_jobs:'📢 চাকরির বিজ্ঞপ্তি', page_tools:'🛠️ সিভি ও টুলস',
+    nav_order_now:'📝 অর্ডার করুন', page_home:'🏠 হোম', page_services:'⚡ সার্ভিসসমূহ', page_ai:'✦ Dream-Chat AI', page_birth:'👶 জন্ম নিবন্ধন', page_nid:'🪪 NID কার্ড PDF', page_jobs:'📢 চাকরির বিজ্ঞপ্তি', page_tools:'🛠️ সিভি ও টুলস',
     page_pricing:'💎 মূল্য তালিকা', page_order:'📝 অর্ডার ফর্ম', page_track:'👤 প্রোফাইল ও অর্ডার', page_contact:'📞 যোগাযোগ', page_admin:'⚙️ অ্যাডমিন / স্টাফ',
     back_home:'← হোম', hero_btn_order:'অর্ডার করুন →', hero_btn_nid:'🪪 NID অটো PDF', hero_btn_birth:'👶 জন্ম নিবন্ধন পোর্টাল', hero_btn_services:'সার্ভিস দেখুন', hero_card_title:'যেকোনো পেজে যান',
     dir_kicker:'সকল পেজ', dir_title:'ফিচার পেজ বেছে নিন', srv_banner_t:'আমাদের ডিজিটাল সার্ভিসসমূহ', srv_banner_p:'ক্যাটাগরি বাছাই করে অর্ডার করুন।',
@@ -1301,7 +1302,7 @@ function clearSensitiveDOM() {
 }
 async function logoutUser() { clearSensitiveDOM(); await signOut(auth); }
 
-const PAGES=[{id:'home',key:'page_home'},{id:'services',key:'page_services'},{id:'birth',key:'page_birth'},{id:'nid',key:'page_nid'},{id:'jobs',key:'page_jobs'},{id:'tools',key:'page_tools'},{id:'pricing',key:'page_pricing'},{id:'order',key:'page_order'},{id:'track',key:'page_track'},{id:'contact',key:'page_contact'},{id:'admin',key:'page_admin'}];
+const PAGES=[{id:'home',key:'page_home'},{id:'services',key:'page_services'},{id:'ai',key:'page_ai'},{id:'birth',key:'page_birth'},{id:'nid',key:'page_nid'},{id:'jobs',key:'page_jobs'},{id:'tools',key:'page_tools'},{id:'pricing',key:'page_pricing'},{id:'order',key:'page_order'},{id:'track',key:'page_track'},{id:'contact',key:'page_contact'},{id:'admin',key:'page_admin'}];
 const getCurrentActivePage = () => { const el=$('.page-view.active'); return el?el.id.replace('page-',''):'home'; };
 function updatePagePager(id) {
   const vis=PAGES.filter(p=>p.id!=='admin'||currentUserRole!=='customer'), idx=vis.findIndex(p=>p.id===id); if(idx<0)return;
@@ -2808,4 +2809,5 @@ window.nidPrintPdf = async function(docId) {
 <script type="module" src="cms-editor.js"></script>
 <script type="module" src="birth-portal-v2.js"></script>
 <script type="module" src="nid-portal-v2.js"></script>
+<script type="module" src="dream-chat.js"></script>
 </html>
