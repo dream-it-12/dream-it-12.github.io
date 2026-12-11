@@ -192,6 +192,13 @@ if (micBtn) {
   }
 }
 
+async function getTokenWithTimeout(user, ms = 10000) {
+  return Promise.race([
+    user.getIdToken(),
+    new Promise((_, reject) => setTimeout(() => reject(new Error("লগইন টোকেন পেতে দেরি হচ্ছে। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।")), ms)),
+  ]);
+}
+
 form?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const prompt = input.value.trim();
@@ -210,8 +217,12 @@ form?.addEventListener("submit", async (e) => {
   sendBtn.disabled = true;
   sendBtn.textContent = "...";
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 25000);
+
   try {
-    const token = await auth.currentUser.getIdToken();
+    const token = await getTokenWithTimeout(auth.currentUser, 10000);
+
     const response = await fetch(DREAM_CHAT_API_URL, {
       method: "POST",
       headers: {
@@ -219,21 +230,40 @@ form?.addEventListener("submit", async (e) => {
         Authorization: "Bearer " + token,
       },
       body: JSON.stringify({ tool: dreamChatTool, messages: dreamChatHistory }),
+      signal: controller.signal,
     });
 
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      throw new Error(data.error || `Server error (${response.status})`);
+    const rawText = await response.text();
+    let data = null;
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      data = null;
     }
 
-    const answer = String(data.reply || data.answer || "কোনো উত্তর পাওয়া যায়নি।");
+    if (!response.ok) {
+      const errMsg = data?.error || data?.message || rawText.slice(0, 150) || `Server error (${response.status})`;
+      throw new Error(`সার্ভার এরর (${response.status}): ${errMsg}`);
+    }
+
+    const answer = data
+      ? String(data.reply || data.answer || data.text || data.choices?.[0]?.message?.content || "কোনো উত্তর পাওয়া যায়নি।")
+      : (rawText.trim() || "কোনো উত্তর পাওয়া যায়নি।");
+
     loadingBubble.remove();
     appendMsg("assistant", answer);
     dreamChatHistory.push({ role: "assistant", content: answer });
   } catch (err) {
     loadingBubble.remove();
-    appendMsg("error", "⚠️ " + (err.message || "সংযোগে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।"));
+    let msg = err.message || "সংযোগে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।";
+    if (err.name === "AbortError") {
+      msg = "২৫ সেকেন্ড পার হয়ে গেছে (Timeout)। সার্ভার বা AI API থেকে কোনো উত্তর আসেনি।";
+    } else if (msg === "Failed to fetch") {
+      msg = "সার্ভারে কানেক্ট করা যাচ্ছে না (CORS বা নেটওয়ার্ক ব্লক)।";
+    }
+    appendMsg("error", "⚠️ " + msg);
   } finally {
+    clearTimeout(timeoutId);
     sendBtn.disabled = false;
     sendBtn.textContent = "Send ↑";
   }
