@@ -24,6 +24,8 @@ style.textContent = `
 .dream-chat-compose{padding:12px 14px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-end;background:var(--surface)}
 .dream-chat-compose textarea{flex:1;min-height:48px;max-height:140px;resize:vertical;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);font:inherit;font-size:13.5px;outline:none}
 .dream-chat-compose textarea:focus{border-color:var(--accent)}
+.dream-chat-attach-prev{display:none;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--line);background:var(--bg-soft);font-size:12px}
+.dream-chat-msg-img{max-width:100%;max-height:320px;border-radius:10px;margin-top:8px;display:block;border:1px solid var(--line)}
 .dream-chat-note{padding:0 16px 12px;color:var(--muted);font-size:11px}
 .dream-chat-pill{font-size:11px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--accent);background:var(--surface);font-weight:800}
 @media(max-width:760px){.dream-chat-shell{grid-template-columns:1fr}.dream-chat-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.dream-chat-tools h3,.dream-chat-plan-box{grid-column:1/-1}.dream-chat-main{min-height:62vh}.dream-chat-feed{padding:14px}.dream-chat-msg{max-width:95%}}
@@ -58,7 +60,7 @@ if (mainEl && !document.getElementById("page-ai")) {
             <button class="dream-chat-tool" type="button" data-ai-tool="writing">✍️ <span>Writing Assistant</span></button>
             <button class="dream-chat-tool" type="button" data-ai-tool="pdf">📄 <span>PDF / Doc Text</span></button>
             <button class="dream-chat-tool" type="button" data-ai-tool="voice">🎙️ <span>Voice Assistant</span></button>
-            <button class="dream-chat-tool" type="button" data-ai-tool="image">🎨 <span>Image Prompts</span></button>
+            <button class="dream-chat-tool" type="button" data-ai-tool="image">🎨 <span>AI Image / Logo</span></button>
             <div class="dream-chat-plan-box" style="margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft)">
               <b style="font-size:12.5px">Dream-Chat Engine</b>
               <p style="font-size:11.5px;color:var(--muted);margin:4px 0 0">Powered by DREAM IT Secure AI</p>
@@ -78,9 +80,12 @@ if (mainEl && !document.getElementById("page-ai")) {
             <div class="dream-chat-feed" id="dreamChatFeed" aria-live="polite">
               <div class="dream-chat-msg assistant">স্বাগতম Dream-Chat AI-তে! আমি তোমাকে প্রশ্নের উত্তর, বাংলা-ইংরেজি লেখা, আবেদনপত্র, এবং কোডিং-এর কাজে সাহায্য করতে পারব। কী জানতে চাও?</div>
             </div>
+            <div class="dream-chat-attach-prev" id="dreamChatAttachPrev"></div>
             <form class="dream-chat-compose" id="dreamChatForm">
+              <input type="file" id="dreamChatFile" accept="image/*,.pdf,.txt,.csv" hidden>
+              <button type="button" class="btn outline btn-sm" id="dreamChatAttachBtn" title="Upload Photo / PDF" style="padding:11px 12px">📎</button>
               <button type="button" class="btn outline btn-sm" id="dreamChatMicBtn" title="Speak" style="padding:11px 12px">🎙️</button>
-              <textarea id="dreamChatInput" maxlength="8000" placeholder="Dream-Chat-কে কিছু জিজ্ঞেস করো..." required></textarea>
+              <textarea id="dreamChatInput" maxlength="8000" placeholder="Dream-Chat-কে কিছু জিজ্ঞেস করো বা ছবি/PDF দাও..."></textarea>
               <button class="btn primary" id="dreamChatSend" type="submit">Send ↑</button>
             </form>
             <div class="dream-chat-note">AI উত্তর ভুল হতে পারে। গুরুত্বপূর্ণ তথ্য যাচাই করে নিও।</div>
@@ -111,13 +116,40 @@ const input = document.getElementById("dreamChatInput");
 const sendBtn = document.getElementById("dreamChatSend");
 const micBtn = document.getElementById("dreamChatMicBtn");
 
-function appendMsg(role, text) {
+function renderSafeFormattedText(container, text) {
+  container.textContent = "";
+  String(text || "").split("\n").forEach((line, idx, arr) => {
+    line.replace(/^\s*\*\s+/, "• ").split(/(\*\*[^*]+\*\*)/g).forEach((part) => {
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        const b = document.createElement("strong");
+        b.textContent = part.slice(2, -2);
+        container.appendChild(b);
+      } else container.appendChild(document.createTextNode(part));
+    });
+    if (idx < arr.length - 1) container.appendChild(document.createElement("br"));
+  });
+}
+
+function appendMsg(role, text, mediaUrl = "") { 
   const div = document.createElement("div");
   div.className = "dream-chat-msg " + role;
   const txtNode = document.createElement("div");
-  txtNode.textContent = text;
+  if (role === "assistant") renderSafeFormattedText(txtNode, text);
+  else txtNode.textContent = text;
   div.appendChild(txtNode);
-
+if (mediaUrl) {
+    const img = document.createElement("img");
+    img.className = "dream-chat-msg-img";
+    img.src = mediaUrl;
+    div.appendChild(img);
+    if (role === "assistant") {
+      const dl = document.createElement("a");
+      dl.href = mediaUrl; dl.download = "dream-ai-design.jpg";
+      dl.className = "btn outline btn-sm"; dl.style.marginTop = "8px";
+      dl.textContent = "📥 Download Design";
+      div.appendChild(dl);
+    }
+}
   if (role === "assistant") {
     const acts = document.createElement("div");
     acts.className = "dream-chat-actions";
@@ -173,20 +205,15 @@ document.getElementById("dreamChatNewBtn")?.addEventListener("click", () => {
 
 if (micBtn) {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRec) {
-    micBtn.style.display = "none";
-  } else {
+  if (!SpeechRec) micBtn.style.display = "none";
+  else {
+    let activeRec = null;
     micBtn.addEventListener("click", () => {
-      const rec = new SpeechRec();
-      rec.lang = "bn-BD";
-      rec.interimResults = false;
-      micBtn.textContent = "🔴";
-      rec.onresult = (ev) => {
-        const spoken = ev.results?.[0]?.[0]?.transcript || "";
-        if (spoken) input.value = (input.value ? input.value + " " : "") + spoken;
-      };
-      rec.onerror = () => {};
-      rec.onend = () => { micBtn.textContent = "🎙️"; };
+      if (activeRec) { try { activeRec.stop(); } catch {} activeRec = null; micBtn.textContent = "🎙️"; return; }
+      const rec = new SpeechRec(); activeRec = rec; rec.lang = "bn-BD"; rec.interimResults = false; micBtn.textContent = "🔴";
+      rec.onresult = (ev) => { const s = ev.results?.[0]?.[0]?.transcript || ""; if (s) input.value = (input.value ? input.value + " " : "") + s; };
+      rec.onerror = () => { activeRec = null; micBtn.textContent = "🎙️"; };
+      rec.onend = () => { activeRec = null; micBtn.textContent = "🎙️"; };
       rec.start();
     });
   }
@@ -198,27 +225,63 @@ async function getTokenWithTimeout(user, ms = 10000) {
     new Promise((_, reject) => setTimeout(() => reject(new Error("লগইন টোকেন পেতে দেরি হচ্ছে। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।")), ms)),
   ]);
 }
-
+let pendingAttachment = null, pendingPreviewUrl = "";
+const fileInp = document.getElementById("dreamChatFile");
+const attachPrev = document.getElementById("dreamChatAttachPrev");
+document.getElementById("dreamChatAttachBtn")?.addEventListener("click", () => fileInp?.click());
+function clearAttachment() {
+  pendingAttachment = null; pendingPreviewUrl = "";
+  if (fileInp) fileInp.value = "";
+  if (attachPrev) { attachPrev.style.display = "none"; attachPrev.innerHTML = ""; }
+}
+fileInp?.addEventListener("change", async (e) => {
+  const f = e.target.files?.[0]; if (!f) return;
+  if (f.size > 4 * 1024 * 1024) { alert("সর্বোচ্চ 4MB ফাইল আপলোড করা যাবে।"); clearAttachment(); return; }
+  if (f.type.startsWith("image/")) {
+    const url = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+    const img = new Image(); img.src = url;
+    await new Promise((res) => (img.onload = res));
+    const max = 1200, scale = Math.min(1, max / Math.max(img.width, img.height));
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    const comp = cv.toDataURL("image/jpeg", 0.82);
+    pendingPreviewUrl = comp;
+    pendingAttachment = { name: f.name, mimeType: "image/jpeg", data: comp.split(",")[1] };
+  } else if (f.type === "application/pdf") {
+    const b64 = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result.split(",")[1]); r.readAsDataURL(f); });
+    pendingPreviewUrl = "";
+    pendingAttachment = { name: f.name, mimeType: "application/pdf", data: b64 };
+  } else {
+    const txt = await f.text();
+    input.value = `[File: ${f.name}]\n${txt.slice(0, 6000)}\n\n` + input.value;
+    clearAttachment(); return;
+  }
+  attachPrev.style.display = "flex";
+  attachPrev.innerHTML = `<span>${pendingPreviewUrl ? "🖼️" : "📄"} <b>${f.name}</b></span><button type="button" class="btn danger btn-sm" id="dcClearAttBtn">✕</button>`;
+  document.getElementById("dcClearAttBtn").onclick = clearAttachment;
+});
 form?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const prompt = input.value.trim();
-  if (!prompt) return;
+  if (!prompt && !pendingAttachment) return;
+  const finalPrompt = prompt || "এই ছবি/ডকুমেন্টটি বিশ্লেষণ করে বিস্তারিত বলো।";
 
   if (!auth.currentUser) {
     alert("Dream-Chat AI ব্যবহার করতে প্রথমে লগইন করুন।");
     return;
   }
 
-  appendMsg("user", prompt);
-  dreamChatHistory.push({ role: "user", content: prompt });
-  input.value = "";
+  const sendAttachment = pendingAttachment; const sendPrevUrl = pendingPreviewUrl; clearAttachment();
+  appendMsg("user", finalPrompt, sendPrevUrl);
+  dreamChatHistory.push({ role: "user", content: finalPrompt });
 
   const loadingBubble = appendMsg("assistant", "⏳ চিন্তা করছি...");
   sendBtn.disabled = true;
   sendBtn.textContent = "...";
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 25000);
+  const timeoutId = setTimeout(() => controller.abort(), 55000);
 
   try {
     const token = await getTokenWithTimeout(auth.currentUser, 10000);
@@ -229,7 +292,7 @@ form?.addEventListener("submit", async (e) => {
         "Content-Type": "application/json",
         Authorization: "Bearer " + token,
       },
-      body: JSON.stringify({ tool: dreamChatTool, messages: dreamChatHistory }),
+      body: JSON.stringify({ tool: dreamChatTool, messages: dreamChatHistory.slice(-8), attachment: sendAttachment }),
       signal: controller.signal,
     });
 
@@ -249,15 +312,14 @@ form?.addEventListener("submit", async (e) => {
     const answer = data
       ? String(data.reply || data.answer || data.text || data.choices?.[0]?.message?.content || "কোনো উত্তর পাওয়া যায়নি।")
       : (rawText.trim() || "কোনো উত্তর পাওয়া যায়নি।");
-
-    loadingBubble.remove();
-    appendMsg("assistant", answer);
+loadingBubble.remove();
+    appendMsg("assistant", answer, data?.image || "");
     dreamChatHistory.push({ role: "assistant", content: answer });
   } catch (err) {
-    loadingBubble.remove();
+    loadingBubble.remove();dreamChatHistory.pop();
     let msg = err.message || "সংযোগে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।";
     if (err.name === "AbortError") {
-      msg = "২৫ সেকেন্ড পার হয়ে গেছে (Timeout)। সার্ভার বা AI API থেকে কোনো উত্তর আসেনি।";
+      msg = "৫৫ সেকেন্ড পার হয়ে গেছে (Timeout)। সার্ভার বা AI API থেকে কোনো উত্তর আসেনি।";
     } else if (msg === "Failed to fetch") {
       msg = "সার্ভারে কানেক্ট করা যাচ্ছে না (CORS বা নেটওয়ার্ক ব্লক)।";
     }

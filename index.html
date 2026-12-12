@@ -288,7 +288,9 @@ footer{background:var(--footer-bg);color:#d9e4f7;padding:42px 0 18px}.footer-gri
   <div class="page-bar-wrap"><div class="container page-bar" id="pageBar">
     <button type="button" class="page-btn active" data-page="home" data-i18n="page_home">🏠 Home</button>
     <button type="button" class="page-btn" data-page="services" data-i18n="page_services">⚡ Services</button>
-    <button type="button" class="page-btn" data-page="ai" data-i18n="page_ai">✦ Dream-Chat AI</button>   <button type="button" class="page-btn" data-page="birth" data-i18n="page_birth">👶 Birth Reg.</button>
+    <button type="button" class="page-btn" data-page="ai" data-i18n="page_ai">✦ Dream-Chat AI</button>
+    <button type="button" class="page-btn" data-page="design-studio" data-i18n="page_design_studio">🎨 Design Studio</button>
+    <button type="button" class="page-btn" data-page="birth" data-i18n="page_birth">👶 Birth Reg.</button>
     <button type="button" class="page-btn" data-page="nid" data-i18n="page_nid">🪪 NID Card PDF</button>
     <button type="button" class="page-btn" data-page="jobs" data-i18n="page_jobs">📢 Job Circular</button>
     <button type="button" class="page-btn" data-page="tools" data-i18n="page_tools">🛠️ CV & Tools</button>
@@ -1032,7 +1034,28 @@ $('#modeToggle').addEventListener('click', () => applyTheme(document.documentEle
 $$('[data-accent-btn]').forEach(b => b.addEventListener('click', () => applyAccent(b.dataset.accentBtn)));
 
 const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function setBrandMarkElement(el, url, name) {
+function buildSafePrintDoc(w, title, cssText, bodyHtml, fontUrl = '') {
+  const docu = w.document;
+  docu.open();
+  docu.write('<!DOCTYPE html>');
+  docu.close();
+  const meta = docu.createElement('meta');
+  meta.setAttribute('charset', 'UTF-8');
+  docu.head.appendChild(meta);
+  docu.title = title || 'Print';
+  if (fontUrl) {
+    const lnk = docu.createElement('link');
+    lnk.rel = 'stylesheet';
+    lnk.href = fontUrl;
+    docu.head.appendChild(lnk);
+  }
+  const st = docu.createElement('style');
+  st.textContent = cssText;
+  docu.head.appendChild(st);
+  docu.body.innerHTML = bodyHtml;
+}
+window.buildSafePrintDoc = buildSafePrintDoc;
+  function setBrandMarkElement(el, url, name) {
   if (!el) return;
   if (url && url.trim()) { el.classList.add('has-logo'); el.innerHTML=`<img src="${escapeHtml(url.trim())}" alt="Logo">`; }
   else { el.classList.remove('has-logo'); el.textContent=(name||'D').trim().charAt(0).toUpperCase()||'D'; }
@@ -1302,7 +1325,7 @@ function clearSensitiveDOM() {
 }
 async function logoutUser() { clearSensitiveDOM(); await signOut(auth); }
 
-const PAGES=[{id:'home',key:'page_home'},{id:'services',key:'page_services'},{id:'ai',key:'page_ai'},{id:'birth',key:'page_birth'},{id:'nid',key:'page_nid'},{id:'jobs',key:'page_jobs'},{id:'tools',key:'page_tools'},{id:'pricing',key:'page_pricing'},{id:'order',key:'page_order'},{id:'track',key:'page_track'},{id:'contact',key:'page_contact'},{id:'admin',key:'page_admin'}];
+const PAGES=[{id:'home',key:'page_home'},{id:'services',key:'page_services'},{id:'ai',key:'page_ai'},{id:'design-studio',key:'page_design_studio'},{id:'birth',key:'page_birth'},{id:'nid',key:'page_nid'},{id:'jobs',key:'page_jobs'},{id:'tools',key:'page_tools'},{id:'pricing',key:'page_pricing'},{id:'order',key:'page_order'},{id:'track',key:'page_track'},{id:'contact',key:'page_contact'},{id:'admin',key:'page_admin'}];
 const getCurrentActivePage = () => { const el=$('.page-view.active'); return el?el.id.replace('page-',''):'home'; };
 function updatePagePager(id) {
   const vis=PAGES.filter(p=>p.id!=='admin'||currentUserRole!=='customer'), idx=vis.findIndex(p=>p.id===id); if(idx<0)return;
@@ -1497,8 +1520,13 @@ function downloadJobApplicantCopy(id){
   const a=applicantJobCache.find(x=>x.id===id);if(!a)return;
   const w=window.open('','_blank');if(!w){alert('Popup allow করুন।');return;}
   const rows=jobFieldIds.map(k=>`<tr><th>${jobLabels[k]||k}</th><td>${escapeHtml(a[k]||'—')}</td></tr>`).join('');
-  w.document.write(`<html><head><meta charset="utf-8"><title>Applicant Copy ${escapeHtml(a.applicationId||'')}</title><style>body{font-family:Arial,'Hind Siliguri',sans-serif;padding:25px;color:#17223b}h2{text-align:center}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:7px;text-align:left}th{width:30%;background:#f2f5fa}@media print{button{display:none}}</style></head><body><h2>Applicant Copy / চাকরির আবেদন</h2><p><b>Application ID:</b> ${escapeHtml(a.applicationId||'')}<br><b>Job:</b> ${escapeHtml(a.jobTitle||'')}<br><b>Organization:</b> ${escapeHtml(a.organization||'')}</p><table>${rows}</table><button onclick="print()">Print / Save PDF</button></body></html>`);w.document.close();
-}
+  buildSafePrintDoc(
+    w,
+    `Applicant Copy ${a.applicationId||''}`,
+    `body{font-family:Arial,'Hind Siliguri',sans-serif;padding:25px;color:#17223b}h2{text-align:center}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:7px;text-align:left}th{width:30%;background:#f2f5fa}@media print{button{display:none}}`,
+    `<h2>Applicant Copy / চাকরির আবেদন</h2><p><b>Application ID:</b> ${escapeHtml(a.applicationId||'')}<br><b>Job:</b> ${escapeHtml(a.jobTitle||'')}<br><b>Organization:</b> ${escapeHtml(a.organization||'')}</p><table>${rows}</table><button onclick="print()">Print / Save PDF</button>`
+  );
+  }
 async function trackJobApplication(){
   const id=$('#jobTrackId').value.trim();if(!id)return;
   $('#jobTrackResult').textContent='Searching...';
@@ -1520,8 +1548,13 @@ async function adminViewJobApplication(id){
   const s=await getDoc(doc(db,'jobApplications',id));if(!s.exists())return;const a=s.data();
   const w=window.open('','_blank');if(!w)return;
   const files=(a.assets||[]).map(f=>`<p><b>${escapeHtml(f.kind||'File')}:</b> <a href="${escapeHtml(f.url)}" target="_blank">${escapeHtml(f.name||'Open')}</a></p>`).join('');
-  w.document.write(`<html><meta charset="utf-8"><body style="font-family:Arial;padding:20px"><h2>${escapeHtml(a.applicationId||'Draft')}</h2><p><b>Notice:</b> ${escapeHtml(a.noticeTitle||a.jobTitle||'')}</p>${files}<pre style="white-space:pre-wrap">${escapeHtml(JSON.stringify(a,null,2))}</pre></body></html>`);w.document.close();
-}
+  buildSafePrintDoc(
+    w,
+    a.applicationId||'Draft',
+    `body{font-family:Arial,sans-serif;padding:20px}`,
+    `<h2>${escapeHtml(a.applicationId||'Draft')}</h2><p><b>Notice:</b> ${escapeHtml(a.noticeTitle||a.jobTitle||'')}</p>${files}<pre style="white-space:pre-wrap">${escapeHtml(JSON.stringify(a,null,2))}</pre>`
+  );
+  }
 async function adminUpdateJobStatus(id){
   const ref=doc(db,'jobApplications',id),snap=await getDoc(ref);if(!snap.exists())return;const a=snap.data(),status=$(`#jobAdmStatus-${id}`).value,remarks=$(`#jobAdmRemark-${id}`).value.trim(),history=[...(a.statusHistory||[]),{status,at:new Date().toLocaleString(),by:auth.currentUser?.email||'Admin',remarks}];
   await updateDoc(ref,{status,adminRemarks:remarks,statusHistory:history,adminUpdatedAtMs:Date.now(),locked:true});loadAdminJobApplications();
@@ -1681,10 +1714,14 @@ function bcViewApplication(docId){
 function closeBcModal(){ $('#bcDetailModal').classList.remove('open'); }
 function bcPrintApplicationPdf(docId){
   const a=bcFindAppById(docId); if(!a)return; const d=a.formData||{}, s=currentSiteSettings, w=window.open('','_blank'); if(!w)return;
-  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(a.applicationId||a.docId)}</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:12mm}body{font-family:'Hind Siliguri',Arial,sans-serif;font-size:12px}table{width:100%;border-collapse:collapse;margin-bottom:8px}th,td{border:1px solid #cbd5e1;padding:5px 8px;text-align:left}th{background:#f1f5f9;width:26%}@media print{.np{display:none}}</style></head><body><div class="np"><button onclick="window.print()">🖨️ Print / Save PDF</button></div><h2>জন্ম নিবন্ধন আবেদন কপি (${escapeHtml(a.applicationId||a.docId)})</h2><p>Status: ${escapeHtml(a.status)} | ${escapeHtml(s.brandName)}</p><table><tr><th>নাম (বাংলা / Eng)</th><td>${escapeHtml(d.nameBn)} / ${escapeHtml(d.nameEn)}</td></tr><tr><th>জন্ম তারিখ / লিঙ্গ</th><td>${escapeHtml(d.dob)} / ${escapeHtml(d.gender)}</td></tr><tr><th>ঠিকানা</th><td>${escapeHtml(d.holdingBn||'')}, ${escapeHtml(d.villageBn)}, ${escapeHtml(d.postOfficeBn)}, ওয়ার্ড: ${escapeHtml(d.wardNo)}, ${escapeHtml(d.unionPourashava)}, ${escapeHtml(d.upazila)}, ${escapeHtml(d.district)}</td></tr><tr><th>পিতার তথ্য</th><td>${escapeHtml(d.fatherNameBn)} (${escapeHtml(d.fatherNameEn)}) · BRN: ${escapeHtml(d.fatherBrn||'-')} · NID: ${escapeHtml(d.fatherNid||'-')}</td></tr><tr><th>মাতার তথ্য</th><td>${escapeHtml(d.motherNameBn)} (${escapeHtml(d.motherNameEn)}) · BRN: ${escapeHtml(d.motherBrn||'-')} · NID: ${escapeHtml(d.motherNid||'-')}</td></tr></table></body></html>`);
-  w.document.close();
-}
-
+  buildSafePrintDoc(
+    w,
+    a.applicationId||a.docId,
+    `@page{size:A4;margin:12mm}body{font-family:'Hind Siliguri',Arial,sans-serif;font-size:12px}table{width:100%;border-collapse:collapse;margin-bottom:8px}th,td{border:1px solid #cbd5e1;padding:5px 8px;text-align:left}th{background:#f1f5f9;width:26%}@media print{.np{display:none}}`,
+    `<div class="np"><button onclick="window.print()">🖨️ Print / Save PDF</button></div><h2>জন্ম নিবন্ধন আবেদন কপি (${escapeHtml(a.applicationId||a.docId)})</h2><p>Status: ${escapeHtml(a.status)} | ${escapeHtml(s.brandName)}</p><table><tr><th>নাম (বাংলা / Eng)</th><td>${escapeHtml(d.nameBn)} / ${escapeHtml(d.nameEn)}</td></tr><tr><th>জন্ম তারিখ / লিঙ্গ</th><td>${escapeHtml(d.dob)} / ${escapeHtml(d.gender)}</td></tr><tr><th>ঠিকানা</th><td>${escapeHtml(d.holdingBn||'')}, ${escapeHtml(d.villageBn)}, ${escapeHtml(d.postOfficeBn)}, ওয়ার্ড: ${escapeHtml(d.wardNo)}, ${escapeHtml(d.unionPourashava)}, ${escapeHtml(d.upazila)}, ${escapeHtml(d.district)}</td></tr><tr><th>পিতার তথ্য</th><td>${escapeHtml(d.fatherNameBn)} (${escapeHtml(d.fatherNameEn)}) · BRN: ${escapeHtml(d.fatherBrn||'-')} · NID: ${escapeHtml(d.fatherNid||'-')}</td></tr><tr><th>মাতার তথ্য</th><td>${escapeHtml(d.motherNameBn)} (${escapeHtml(d.motherNameEn)}) · BRN: ${escapeHtml(d.motherBrn||'-')} · NID: ${escapeHtml(d.motherNid||'-')}</td></tr></table>`,
+    'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap'
+  );
+  }
 let bcAdminAppsCache=[], bcAdminUsersCache=[], bcAdminFilter='all';
 async function bcAdminLoadApps(){
   if(!['staff','admin','superadmin'].includes(currentUserRole))return;
@@ -2102,8 +2139,13 @@ function nidPrintPdf(docId) {
   const fname = nidSanitizeFileName(r.pdfFileName, `NID_${r.data?.nidNo || r.docId}`);
   const w = window.open('', '_blank'); if (!w) { alert('Popup allow করুন।'); return; }
   const sheetHtml = nidBuildSheetHtml(r, 'nidPrintBarcode');
-  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(fname)}</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:8mm}body{margin:0;padding:10px;background:#fff;font-family:'Hind Siliguri',Arial,sans-serif}.nid-a4-sheet{width:196mm;padding:6mm 4mm;margin:auto;box-sizing:border-box}.nid-cards-pair{display:flex;justify-content:center;align-items:flex-start;gap:4.5mm}.nid-card-frame{width:88.5mm;height:51.5mm;border:1px solid #1f2937;background:#fff;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}.nid-front-head{height:12.6mm;border-bottom:1px solid #374151;display:flex;align-items:center;padding:1mm 2mm;gap:1.8mm;flex-shrink:0}.nid-front-head-txt{flex:1;text-align:center;line-height:1.15}.nid-front-body{flex:1;display:flex;padding:1.8mm 2mm;gap:2.2mm;position:relative}.nid-watermark{position:absolute;right:8mm;top:3.5mm;width:33mm;height:33mm;opacity:.17}.nid-photo-col{width:19.5mm;display:flex;flex-direction:column;align-items:center;z-index:1;flex-shrink:0}.nid-photo-box{width:18.5mm;height:22.5mm;border:.4px solid #94a3b8;overflow:hidden;display:grid;place-items:center}.nid-photo-box img{width:100%;height:100%;object-fit:cover}.nid-holder-sign{margin-top:1.5mm;width:18.5mm;height:7mm;display:flex;align-items:center;justify-content:center;overflow:hidden}.nid-holder-sign img{max-width:100%;max-height:100%;object-fit:contain}.nid-info-col{flex:1;z-index:1;font-size:8pt;line-height:1.35;color:#000}.nid-info-grid{display:grid;grid-template-columns:11.5mm 1fr;row-gap:.7mm}.nid-info-inline{display:flex;gap:4px;margin-top:.8mm;white-space:nowrap}.nid-back-top{padding:1.4mm 2.4mm;border-bottom:1px solid #374151;font-size:6.5pt;line-height:1.28}.nid-back-addr{padding:1.2mm 2.4mm;border-bottom:1px solid #374151;font-size:6.6pt;line-height:1.3;min-height:11.5mm}.nid-back-meta{display:flex;align-items:center;justify-content:space-between;padding:.8mm 0 .8mm 2.4mm;border-bottom:1px solid #374151;font-size:6.5pt}.nid-print-pill{background:#000;color:#fff;padding:.5mm 2mm;font-size:6.2pt;font-weight:700}.nid-back-signs{display:flex;justify-content:space-between;align-items:flex-end;padding:.8mm 2.4mm .4mm;font-size:6.6pt}.nid-barcode-wrap{padding:.6mm 2.2mm 1.4mm;margin-top:auto}.nid-barcode-wrap canvas{width:100%;height:9.5mm;display:block}.np{text-align:center;margin-bottom:10px}@media print{.np{display:none}body{padding:0}}</style></head><body><div class="np"><button onclick="window.print()" style="padding:8px 18px;background:#1e3a8a;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer">🖨️ Print / Save as PDF (${escapeHtml(fname)}.pdf)</button></div>${sheetHtml}</body></html>`);
-  w.document.close();
+  buildSafePrintDoc(
+    w,
+    fname,
+    `@page{size:A4;margin:8mm}body{margin:0;padding:10px;background:#fff;font-family:'Hind Siliguri',Arial,sans-serif}.nid-a4-sheet{width:196mm;padding:6mm 4mm;margin:auto;box-sizing:border-box}.nid-cards-pair{display:flex;justify-content:center;align-items:flex-start;gap:4.5mm}.nid-card-frame{width:88.5mm;height:51.5mm;border:1px solid #1f2937;background:#fff;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}.nid-front-head{height:12.6mm;border-bottom:1px solid #374151;display:flex;align-items:center;padding:1mm 2mm;gap:1.8mm;flex-shrink:0}.nid-front-head-txt{flex:1;text-align:center;line-height:1.15}.nid-front-body{flex:1;display:flex;padding:1.8mm 2mm;gap:2.2mm;position:relative}.nid-watermark{position:absolute;right:8mm;top:3.5mm;width:33mm;height:33mm;opacity:.17}.nid-photo-col{width:19.5mm;display:flex;flex-direction:column;align-items:center;z-index:1;flex-shrink:0}.nid-photo-box{width:18.5mm;height:22.5mm;border:.4px solid #94a3b8;overflow:hidden;display:grid;place-items:center}.nid-photo-box img{width:100%;height:100%;object-fit:cover}.nid-holder-sign{margin-top:1.5mm;width:18.5mm;height:7mm;display:flex;align-items:center;justify-content:center;overflow:hidden}.nid-holder-sign img{max-width:100%;max-height:100%;object-fit:contain}.nid-info-col{flex:1;z-index:1;font-size:8pt;line-height:1.35;color:#000}.nid-info-grid{display:grid;grid-template-columns:11.5mm 1fr;row-gap:.7mm}.nid-info-inline{display:flex;gap:4px;margin-top:.8mm;white-space:nowrap}.nid-back-top{padding:1.4mm 2.4mm;border-bottom:1px solid #374151;font-size:6.5pt;line-height:1.28}.nid-back-addr{padding:1.2mm 2.4mm;border-bottom:1px solid #374151;font-size:6.6pt;line-height:1.3;min-height:11.5mm}.nid-back-meta{display:flex;align-items:center;justify-content:space-between;padding:.8mm 0 .8mm 2.4mm;border-bottom:1px solid #374151;font-size:6.5pt}.nid-print-pill{background:#000;color:#fff;padding:.5mm 2mm;font-size:6.2pt;font-weight:700}.nid-back-signs{display:flex;justify-content:space-between;align-items:flex-end;padding:.8mm 2.4mm .4mm;font-size:6.6pt}.nid-barcode-wrap{padding:.6mm 2.2mm 1.4mm;margin-top:auto}.nid-barcode-wrap canvas{width:100%;height:9.5mm;display:block}.np{text-align:center;margin-bottom:10px}@media print{.np{display:none}body{padding:0}}`,
+    `<div class="np"><button onclick="window.print()" style="padding:8px 18px;background:#1e3a8a;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer">🖨️ Print / Save as PDF (${escapeHtml(fname)}.pdf)</button></div>${sheetHtml}`,
+    'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap'
+  );
   setTimeout(() => { try { const c = w.document.getElementById('nidPrintBarcode'); if (c) nidDrawBarcodeFallback(c, `${r.data?.nidNo||''}|${r.data?.nameEn||''}`); } catch {} }, 150);
 }
 
@@ -2277,7 +2319,16 @@ async function nidAdminDelete(docId) { if (!confirm(`Delete ${docId}?`)) return;
 
 /* ==================== TOOLS ==================== */
 $$('.tool-item').forEach(i=>i.addEventListener('click',()=>{$$('.tool-item').forEach(x=>x.classList.remove('active'));$$('.tool-pane').forEach(p=>p.classList.remove('active'));i.classList.add('active');$('#pane-'+i.dataset.tool).classList.add('active');}));
-function printPaper(id,title){ const w=window.open('','_blank'); if(!w){alert('Allow pop-ups.');return;} w.document.write(`<html><head><title>${escapeHtml(title)}</title><style>body{font-family:Arial,sans-serif;padding:30px;line-height:1.6}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:left}</style></head><body>${$('#'+id).innerHTML}</body></html>`); w.document.close();w.focus();w.print(); }
+function printPaper(id,title){
+  const w=window.open('','_blank'); if(!w){alert('Allow pop-ups.');return;}
+  buildSafePrintDoc(
+    w,
+    title,
+    `body{font-family:Arial,sans-serif;padding:30px;line-height:1.6}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:left}`,
+    $('#'+id).innerHTML
+  );
+  w.focus(); w.print();
+  }
 $('#cvForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget).entries());$('#cvPreviewWrap').style.display='block';$('#cvPreview').innerHTML=`<h1>${escapeHtml(d.cvname)}</h1><p>${escapeHtml(d.cvphone)} · ${escapeHtml(d.cvemail)} · ${escapeHtml(d.cvaddress)}</p><hr><h3>Objective</h3><p>${escapeHtml(d.objective).replace(/\n/g,'<br>')}</p><h3>Education</h3><p>${escapeHtml(d.education).replace(/\n/g,'<br>')}</p><h3>Skills</h3><p>${escapeHtml(d.skills).replace(/\n/g,'<br>')}</p>`;});
 $('#appForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget).entries());$('#appPreviewWrap').style.display='block';$('#appPreview').innerHTML=`<p>Date: ${escapeHtml(d.appdate||new Date().toLocaleDateString())}</p><p>To,<br><b>${escapeHtml(d.appto)}</b><br>${escapeHtml(d.apporg)}</p><p><b>Subject: ${escapeHtml(d.appsub)}</b></p><p>${escapeHtml(d.appbody).replace(/\n/g,'<br>')}</p><p>Sincerely,<br><b>${escapeHtml(d.appfrom)}</b></p>`;});
 $('#receiptForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget).entries());$('#receiptPreviewWrap').style.display='block';$('#receiptPreview').innerHTML=`<h2>MONEY RECEIPT (${escapeHtml(d.rno)})</h2><p>Date: ${escapeHtml(d.rdate||new Date().toLocaleDateString())}</p><p>Received From: <b>${escapeHtml(d.rfrom)}</b></p><p>Amount: <b>BDT ${escapeHtml(d.ramount)}/-</b> (${escapeHtml(d.rmethod)})</p><p>For: ${escapeHtml(d.rfor)}</p>`;});
@@ -2795,19 +2846,24 @@ window.nidPrintPdf = async function(docId) {
     const r = await fetchReqAndCheck(docId);
     const fname = cleanName(r.pdfFileName, `NID_${r.data?.nidNo || r.docId}`);
     const sheetHtml = buildSheet(r, 'nidPrintBarcode');
-    w.document.open();
-    w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(fname)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:8mm}body{margin:0;padding:10px;background:#fff;font-family:'Noto Sans Bengali',Arial,sans-serif}.nid-a4-sheet{width:196mm;padding:6mm 4mm;margin:auto;box-sizing:border-box}.nid-cards-pair{display:flex;justify-content:center;align-items:flex-start;gap:3.5mm}.nid-card-frame{width:88mm;height:51.5mm;border:1.1px solid #000;background:#fff;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}.nid-front-head{height:12.4mm;border-bottom:1px solid #000;display:flex;align-items:center;padding:.8mm 2mm;gap:1.5mm;flex-shrink:0}.nid-front-head-txt{flex:1;text-align:center;line-height:1.16}.nid-front-body{flex:1;display:flex;padding:1.8mm 2mm;gap:2.2mm;position:relative;overflow:hidden}.nid-watermark{position:absolute;right:10mm;top:2.5mm;width:29mm;height:29mm;opacity:.18}.nid-photo-col{width:18mm;display:flex;flex-direction:column;align-items:center;z-index:1;flex-shrink:0}.nid-photo-box{width:17.5mm;height:21.5mm;border:.5px solid #94a3b8;overflow:hidden;display:grid;place-items:center}.nid-photo-box img{width:100%;height:100%;object-fit:cover}.nid-holder-sign{margin-top:1.4mm;width:17.5mm;height:6.5mm;display:flex;align-items:center;justify-content:center;overflow:hidden}.nid-holder-sign img{max-width:100%;max-height:100%;object-fit:contain}.nid-info-col{flex:1;z-index:1;font-size:7.6pt;line-height:1.38;color:#000}.nid-info-grid{display:grid;grid-template-columns:10.5mm 1fr;row-gap:.6mm}.nid-info-inline{display:flex;gap:4px;margin-top:.8mm;white-space:nowrap}.nid-back-top{padding:1.4mm 2.4mm;border-bottom:1px solid #000;font-size:6.2pt;line-height:1.3}.nid-back-addr{padding:1.3mm 2.4mm;border-bottom:1px solid #000;font-size:6.3pt;line-height:1.34;min-height:12mm}.nid-back-meta{display:flex;align-items:flex-end;justify-content:space-between;padding:1mm 0 0 2.4mm;border-bottom:1px solid #000;font-size:6.2pt}.nid-print-pill{background:#000;color:#fff;padding:.5mm 2mm;font-size:5.9pt;font-weight:700}.nid-back-signs{display:flex;justify-content:space-between;align-items:flex-end;padding:.7mm 2.4mm .3mm;font-size:6.4pt}.nid-barcode-wrap{padding:.5mm 2mm 1.3mm;margin-top:auto}.nid-barcode-wrap canvas{width:100%;height:10.5mm;display:block;image-rendering:pixelated}.np{text-align:center;margin-bottom:10px}@media print{.np{display:none}body{padding:0}}</style></head><body><div class="np"><button onclick="window.print()" style="padding:8px 18px;background:#1e3a8a;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer">🖨️ Print / Save as PDF (${esc(fname)}.pdf)</button></div>${sheetHtml}</body></html>`);
-    w.document.close();
+    window.buildSafePrintDoc(
+      w,
+      fname,
+      `@page{size:A4;margin:8mm}body{margin:0;padding:10px;background:#fff;font-family:'Noto Sans Bengali',Arial,sans-serif}.nid-a4-sheet{width:196mm;padding:6mm 4mm;margin:auto;box-sizing:border-box}.nid-cards-pair{display:flex;justify-content:center;align-items:flex-start;gap:3.5mm}.nid-card-frame{width:88mm;height:51.5mm;border:1.1px solid #000;background:#fff;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}.nid-front-head{height:12.4mm;border-bottom:1px solid #000;display:flex;align-items:center;padding:.8mm 2mm;gap:1.5mm;flex-shrink:0}.nid-front-head-txt{flex:1;text-align:center;line-height:1.16}.nid-front-body{flex:1;display:flex;padding:1.8mm 2mm;gap:2.2mm;position:relative;overflow:hidden}.nid-watermark{position:absolute;right:10mm;top:2.5mm;width:29mm;height:29mm;opacity:.18}.nid-photo-col{width:18mm;display:flex;flex-direction:column;align-items:center;z-index:1;flex-shrink:0}.nid-photo-box{width:17.5mm;height:21.5mm;border:.5px solid #94a3b8;overflow:hidden;display:grid;place-items:center}.nid-photo-box img{width:100%;height:100%;object-fit:cover}.nid-holder-sign{margin-top:1.4mm;width:17.5mm;height:6.5mm;display:flex;align-items:center;justify-content:center;overflow:hidden}.nid-holder-sign img{max-width:100%;max-height:100%;object-fit:contain}.nid-info-col{flex:1;z-index:1;font-size:7.6pt;line-height:1.38;color:#000}.nid-info-grid{display:grid;grid-template-columns:10.5mm 1fr;row-gap:.6mm}.nid-info-inline{display:flex;gap:4px;margin-top:.8mm;white-space:nowrap}.nid-back-top{padding:1.4mm 2.4mm;border-bottom:1px solid #000;font-size:6.2pt;line-height:1.3}.nid-back-addr{padding:1.3mm 2.4mm;border-bottom:1px solid #000;font-size:6.3pt;line-height:1.34;min-height:12mm}.nid-back-meta{display:flex;align-items:flex-end;justify-content:space-between;padding:1mm 0 0 2.4mm;border-bottom:1px solid #000;font-size:6.2pt}.nid-print-pill{background:#000;color:#fff;padding:.5mm 2mm;font-size:5.9pt;font-weight:700}.nid-back-signs{display:flex;justify-content:space-between;align-items:flex-end;padding:.7mm 2.4mm .3mm;font-size:6.4pt}.nid-barcode-wrap{padding:.5mm 2mm 1.3mm;margin-top:auto}.nid-barcode-wrap canvas{width:100%;height:10.5mm;display:block;image-rendering:pixelated}.np{text-align:center;margin-bottom:10px}@media print{.np{display:none}body{padding:0}}`,
+      `<div class="np"><button onclick="window.print()" style="padding:8px 18px;background:#1e3a8a;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer">🖨️ Print / Save as PDF (${esc(fname)}.pdf)</button></div>${sheetHtml}`,
+      'https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap'
+    );
     setTimeout(() => { try { drawBarcode(w.document.getElementById('nidPrintBarcode'), r); } catch {} }, 180);
   } catch (err) { w.close(); alert(err.message); }
 };
   </script>
   <script src="./pwa-app.js"></script>
   <script src="./photo-studio.js"></script>
-</body>
   <script type="module" src="echallan.js"></script>
-<script type="module" src="cms-editor.js"></script>
-<script type="module" src="birth-portal-v2.js"></script>
-<script type="module" src="nid-portal-v2.js"></script>
-<script type="module" src="dream-chat.js"></script>
+  <script type="module" src="cms-editor.js"></script>
+  <script type="module" src="birth-portal-v2.js"></script>
+  <script type="module" src="nid-portal-v2.js"></script>
+  <script type="module" src="dream-chat.js"></script>
+  <script type="module" src="design-studio.js"></script>
+</body>
 </html>
