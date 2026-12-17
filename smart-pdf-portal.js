@@ -1,6 +1,6 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, getDoc, doc, query, where, orderBy, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, getDoc, doc, query, where, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import { PDFDocument, StandardFonts, rgb } from "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm";
 
 const firebaseConfig = {
@@ -32,7 +32,9 @@ async function cloudUpload(file, max=25*1024*1024){
   return {url:d.secure_url,publicId:d.public_id||'',name:file.name,size:file.size};
 }
 async function loadPdfJs(){
-  return await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.mjs');
+  const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.mjs';
+  return pdfjs;
 }
 async function extractPdf(file){
   const pdfjs=await loadPdfJs(), bytes=new Uint8Array(await file.arrayBuffer());
@@ -66,7 +68,6 @@ function detectFields(pages){
   return fields;
 }
 async function tryOcr(file){
-  // OCR is best-effort and only used to help the admin identify possible labels.
   try{
     const pdfjs=await loadPdfJs(), bytes=new Uint8Array(await file.arrayBuffer()), pdf=await pdfjs.getDocument({data:bytes}).promise;
     const script=document.createElement('script'); script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; document.head.appendChild(script);
@@ -140,6 +141,7 @@ async function saveTemplate(){
 }
 async function loadPublicForms(){
   const el=$('spfPublicForms');if(!el)return;
+  if(!currentUser){el.innerHTML='<p class="muted">ফর্ম দেখতে অনুগ্রহ করে Login করুন।</p>';return;}
   try{
     const snap=await getDocs(query(collection(db,'smartPdfTemplates'),where('active','==',true)));
     const forms=snap.docs.map(d=>({id:d.id,...d.data()}));
@@ -227,11 +229,11 @@ onAuthStateChanged(auth,async user=>{
   currentUser=user;role='customer';
   if(user) await isPrivileged(user);
   const adminTools=$('spfAdminTools');if(adminTools)adminTools.style.display=['admin','superadmin'].includes(role)?'block':'none';
+  await loadPublicForms();
   if(user){await loadMySubmissions();if(['admin','superadmin'].includes(role))await loadAdminSubmissions();}
 });
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-page="pdf-studio"]');
+  const b=e.target.closest('[data-page="pdf-studio"],[onclick*="pdf-studio"]');
   if(b){loadPublicForms();if(currentUser)loadMySubmissions();}
 });
 window.addEventListener('hashchange',()=>{if(location.hash==='#pdf-studio'){loadPublicForms();if(currentUser)loadMySubmissions();}});
-loadPublicForms();
